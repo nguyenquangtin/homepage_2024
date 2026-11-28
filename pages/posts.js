@@ -17,7 +17,10 @@ const MUTED = PALETTES.sc2.muted
 const NEW_COUNT = 3
 
 const Posts = ({ posts, error }) => (
-  <Layout title="Posts">
+  <Layout
+    title="Posts"
+    description="Coder Horizon by Tony Tin Nguyen: 60+ newsletter issues in Vietnamese on developer careers, AI tools and building software products."
+  >
     <Container>
       <Sc2SectionHeader as="h1" mt={0} subtitle={PLAIN_LABELS.posts}>
         {PROTOSS_LABELS.posts}
