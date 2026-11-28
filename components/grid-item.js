@@ -16,7 +16,11 @@ import {
 } from '../lib/site-theme-context'
 
 // Tier accent colors — one-off, not part of the shared token table (LotV pass)
-const TIER_COLORS = { legendary: KHALA_GOLD, epic: '#bb77ff', rare: PROTOSS_CYAN }
+const TIER_COLORS = {
+  legendary: KHALA_GOLD,
+  epic: '#bb77ff',
+  rare: PROTOSS_CYAN
+}
 
 const cardTitleProps = {
   mt: 2,
@@ -28,7 +32,12 @@ const cardTitleProps = {
   color: '#c0e8ff'
 }
 
-const cardDescProps = { fontFamily: 'body', fontSize: '13px', color: '#7090a8', mt: 1 }
+const cardDescProps = {
+  fontFamily: 'body',
+  fontSize: '13px',
+  color: '#7090a8',
+  mt: 1
+}
 
 // SC2 unit-card frame shared by GridItem + WorkGridItem: TL+BR chamfer, gold
 // gradient frame, left tier bar, portrait slot, tags row, hover scan + lift,
@@ -40,11 +49,14 @@ const UnitCardFrame = ({
   title,
   tags = [],
   titleOverlay,
+  footerLabel = 'VIEW UNIT',
   children
 }) => {
   const accent = TIER_COLORS[tier] || TIER_COLORS.rare
   const frame = a =>
-    `linear-gradient(150deg, rgba(${KHALA_GOLD_RGB}, ${a}), rgba(${KHALA_GOLD_RGB}, ${a * 0.45}) 55%, ${PROTOSS_DEEP_GOLD})`
+    `linear-gradient(150deg, rgba(${KHALA_GOLD_RGB}, ${a}), rgba(${KHALA_GOLD_RGB}, ${
+      a * 0.45
+    }) 55%, ${PROTOSS_DEEP_GOLD})`
   // The outer Box is the unclipped positioning root: it hosts the selection
   // brackets, which sit at -2px and were being cut away inside the card's
   // clip-path, and carries role="group" for every hover reveal (LotV pass).
@@ -64,9 +76,10 @@ const UnitCardFrame = ({
         // the focus ring rides an overlay above the body: an inset shadow on
         // the LinkBox itself is painted over by the opaque panel (LotV pass)
         sx={{
-          '&:focus-visible .unit-card-focus, &:has(:focus-visible) .unit-card-focus': {
-            boxShadow: `inset 0 0 0 2px rgba(${PROTOSS_CYAN_RGB}, 0.9)`
-          }
+          '&:focus-visible .unit-card-focus, &:has(:focus-visible) .unit-card-focus':
+            {
+              boxShadow: `inset 0 0 0 2px rgba(${PROTOSS_CYAN_RGB}, 0.9)`
+            }
         }}
         {...linkBoxProps}
       >
@@ -80,13 +93,37 @@ const UnitCardFrame = ({
           py={3}
           textAlign="left"
         >
-          <Box aria-hidden position="absolute" top={0} left={0} bottom={0} w="3px" bg={accent} />
+          <Box
+            aria-hidden
+            position="absolute"
+            top={0}
+            left={0}
+            bottom={0}
+            w="3px"
+            bg={accent}
+          />
           {/* one-shot cyan scan sweep, see protoss-global.js */}
-          <Box aria-hidden className="protoss-scan" position="absolute" inset={0} />
+          <Box
+            aria-hidden
+            className="protoss-scan"
+            position="absolute"
+            inset={0}
+          />
 
           {/* portrait slot */}
-          <Box position="relative" overflow="hidden" borderRadius="2px" border={`1px solid ${PROTOSS_DEEP_GOLD}`}>
-            <Image src={thumbnail} alt={title} className="grid-item-thumbnail" placeholder="blur" loading="lazy" />
+          <Box
+            position="relative"
+            overflow="hidden"
+            borderRadius="2px"
+            border={`1px solid ${PROTOSS_DEEP_GOLD}`}
+          >
+            <Image
+              src={thumbnail}
+              alt={title}
+              className="grid-item-thumbnail"
+              placeholder="blur"
+              loading="lazy"
+            />
           </Box>
 
           {titleOverlay}
@@ -112,7 +149,7 @@ const UnitCardFrame = ({
             transition="opacity 0.15s"
             _groupHover={{ opacity: 1 }}
           >
-            &#9670; VIEW UNIT
+            &#9670; {footerLabel}
           </Text>
         </Box>
         <Box
@@ -128,23 +165,42 @@ const UnitCardFrame = ({
   )
 }
 
-export const GridItem = ({ children, href, title, thumbnail, tier, tags }) => (
-  <UnitCardFrame
-    tier={tier}
-    thumbnail={thumbnail}
-    title={title}
-    tags={tags}
-    titleOverlay={
-      <LinkOverlay href={href} target="_blank">
-        <Text {...cardTitleProps}>{title}</Text>
-      </LinkOverlay>
-    }
-  >
-    <Text {...cardDescProps}>{children}</Text>
-  </UnitCardFrame>
-)
+// External-link card. Without `href` it renders as a static, non-clickable
+// card (e.g. a retired product whose domain is gone).
+export const GridItem = ({ children, href, title, thumbnail, tier, tags }) => {
+  const titleText = <Text {...cardTitleProps}>{title}</Text>
+  return (
+    <UnitCardFrame
+      tier={tier}
+      thumbnail={thumbnail}
+      title={title}
+      tags={tags}
+      footerLabel={href ? 'VISIT SITE' : 'ARCHIVED'}
+      linkBoxProps={href ? undefined : { cursor: 'default' }}
+      titleOverlay={
+        href ? (
+          <LinkOverlay href={href} target="_blank" rel="noopener noreferrer">
+            {titleText}
+          </LinkOverlay>
+        ) : (
+          titleText
+        )
+      }
+    >
+      <Text {...cardDescProps}>{children}</Text>
+    </UnitCardFrame>
+  )
+}
 
-export const WorkGridItem = ({ children, category = 'works', id, title, thumbnail, tier, tags }) => (
+export const WorkGridItem = ({
+  children,
+  category = 'works',
+  id,
+  title,
+  thumbnail,
+  tier,
+  tags
+}) => (
   <UnitCardFrame
     linkBoxProps={{ as: NextLink, href: `/${category}/${id}`, scroll: false }}
     tier={tier}

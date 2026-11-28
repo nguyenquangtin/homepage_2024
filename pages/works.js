@@ -1,7 +1,7 @@
 import { Container, SimpleGrid, Box } from '@chakra-ui/react'
 import Layout from '../components/layouts/article'
 import Section from '../components/section'
-import { WorkGridItem } from '../components/grid-item'
+import { GridItem, WorkGridItem } from '../components/grid-item'
 import Sc2SectionHeader from '../components/sc2/sc2-section-header'
 import { ProtossCrystalGem } from '../components/sc2/protoss-ornament'
 import { PROTOSS_LABELS } from '../lib/protoss-terminology'
@@ -13,6 +13,9 @@ import thumbLaravue from '../public/images/works/laravue.png'
 import thumbVtve from '../public/images/works/vtv_giaitri.png'
 import thumbShopware6 from '../public/images/works/shopware6.png'
 import thumbEcomdyOffice from '../public/images/works/ecomdy-office.png'
+import thumbPody from '../public/images/works/pody-ai.png'
+import thumbEcomdyAiSuite from '../public/images/works/ecomdy-ai-suite.png'
+import thumbSellGrow from '../public/images/works/sell-grow-ai.png'
 
 // Gold seam with a centered khaydarin gem, replacing the plain Divider
 // between chronicle tiers (LotV pass)
@@ -36,6 +39,54 @@ const Works = () => (
       <Sc2SectionHeader as="h1" mt={0}>
         {PROTOSS_LABELS.works}
       </Sc2SectionHeader>
+
+      {/* AI products first: they back the "AI agent builder" positioning */}
+      <Sc2SectionHeader>{PROTOSS_LABELS.aiProducts}</Sc2SectionHeader>
+
+      <SimpleGrid columns={[1, 1, 2]} gap={6}>
+        <Section>
+          <GridItem
+            href="https://pody.ai/"
+            title="Pody.ai"
+            thumbnail={thumbPody}
+            tier="legendary"
+            tags={['AI Video', 'Dubbing', 'TikTok Ads', 'SaaS']}
+          >
+            AI video ads generator: remake winning TikTok ads with your own
+            product, remove captions, translate and dub into 13+ languages.
+          </GridItem>
+        </Section>
+
+        <Section>
+          <GridItem
+            href="https://aisuite.ecomdymedia.com/"
+            title="Ecomdy AI Suite"
+            thumbnail={thumbEcomdyAiSuite}
+            tier="epic"
+            tags={['LLM', 'Analytics', 'TikTok API', 'SaaS']}
+          >
+            TikTok Ads AI for brands and agencies: multi-account reporting, an
+            AI analyzer that explains what changed, creative scoring and
+            WhatsApp alerts.
+          </GridItem>
+        </Section>
+
+        <Section>
+          <GridItem
+            title="Sell-grow.ai"
+            thumbnail={thumbSellGrow}
+            tier="rare"
+            tags={['AI', 'SaaS', 'Retired']}
+          >
+            Ecomdy AI product that reached 20K+ users. Now retired; the old
+            domain belongs to another company.
+          </GridItem>
+        </Section>
+      </SimpleGrid>
+
+      <Section delay={0.05}>
+        <SeamDivider />
+      </Section>
 
       <SimpleGrid columns={[1, 1, 2]} gap={6}>
         <Section>
