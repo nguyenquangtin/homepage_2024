@@ -166,8 +166,16 @@ const UnitCardFrame = ({
 }
 
 // External-link card. Without `href` it renders as a static, non-clickable
-// card (e.g. a retired product whose domain is gone).
-export const GridItem = ({ children, href, title, thumbnail, tier, tags }) => {
+// card; `status` labels it (default ARCHIVED, e.g. PRIVATE BUILD).
+export const GridItem = ({
+  children,
+  href,
+  title,
+  thumbnail,
+  tier,
+  tags,
+  status = 'ARCHIVED'
+}) => {
   const titleText = <Text {...cardTitleProps}>{title}</Text>
   return (
     <UnitCardFrame
@@ -175,7 +183,7 @@ export const GridItem = ({ children, href, title, thumbnail, tier, tags }) => {
       thumbnail={thumbnail}
       title={title}
       tags={tags}
-      footerLabel={href ? 'VISIT SITE' : 'ARCHIVED'}
+      footerLabel={href ? 'VISIT SITE' : status}
       linkBoxProps={href ? undefined : { cursor: 'default' }}
       titleOverlay={
         href ? (
