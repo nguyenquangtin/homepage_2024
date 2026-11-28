@@ -14,8 +14,8 @@ import thumbVtve from '../public/images/works/vtv_giaitri.png'
 import thumbShopware6 from '../public/images/works/shopware6.png'
 import thumbEcomdyOffice from '../public/images/works/ecomdy-office.png'
 import thumbPody from '../public/images/works/pody-ai.png'
-import thumbEcomdyAiSuite from '../public/images/works/ecomdy-ai-suite.png'
 import thumbSellGrow from '../public/images/works/sell-grow-ai.png'
+import thumbMultiTenantAds from '../public/images/works/multi-tenant-ads.png'
 
 // Gold seam with a centered khaydarin gem, replacing the plain Divider
 // between chronicle tiers (LotV pass)
@@ -36,7 +36,7 @@ const SeamDivider = () => (
 const Works = () => (
   <Layout
     title="Works"
-    description="Selected work by Tony Tin Nguyen: AI products like Pody.ai and Ecomdy AI Suite, TikTok ad-tech platforms, Shopware 6 open source and side projects."
+    description="Selected work by Tony Tin Nguyen: AI video ads with Pody.ai, TikTok ad-tech platforms at Ecomdy Media, Shopware 6 open source and side projects."
   >
     <Container>
       <Sc2SectionHeader as="h1" mt={0} subtitle={PLAIN_LABELS.works}>
@@ -64,29 +64,18 @@ const Works = () => (
 
         <Section>
           <GridItem
-            href="https://aisuite.ecomdymedia.com/"
-            title="Ecomdy AI Suite"
-            thumbnail={thumbEcomdyAiSuite}
+            title="Multi-Tenant Ads Platform"
+            thumbnail={thumbMultiTenantAds}
             tier="epic"
-            tags={['LLM', 'Analytics', 'TikTok API', 'SaaS']}
+            status="PRIVATE BUILD"
+            tags={['TypeScript', 'Express', 'Prisma', 'PostgreSQL', 'Stripe']}
           >
-            TikTok Ads AI for brands and agencies: multi-account reporting, an
-            AI analyzer that explains what changed, creative scoring and
-            WhatsApp alerts.
+            Multi-tenant ads platform with token-based tenant isolation, Stripe
+            billing and a Next.js partner portal.
           </GridItem>
         </Section>
 
-        <Section>
-          <GridItem
-            title="Sell-grow.ai"
-            thumbnail={thumbSellGrow}
-            tier="rare"
-            tags={['AI', 'E-commerce', 'Fulfillment', 'Retired']}
-          >
-            All-in-one platform for sellers, fulfillment and advertisers. Now
-            retired; the old domain belongs to another company.
-          </GridItem>
-        </Section>
+
       </SimpleGrid>
 
       <Section delay={0.05}>
@@ -117,6 +106,18 @@ const Works = () => (
             The Whitelable system for TikTok Management. You want to be a TikTok
             Agency? This is the right choice.
           </WorkGridItem>
+        </Section>
+
+        <Section>
+          <GridItem
+            title="Sell-grow.ai"
+            thumbnail={thumbSellGrow}
+            tier="rare"
+            tags={['E-commerce', 'Fulfillment', 'Ads', 'Retired']}
+          >
+            All-in-one platform for sellers, fulfillment and advertisers. Now
+            retired; the old domain belongs to another company.
+          </GridItem>
         </Section>
       </SimpleGrid>
 
