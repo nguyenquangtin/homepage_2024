@@ -7,6 +7,13 @@ import PlanetHorizon from '../planet-horizon'
 import { Box, Container } from '@chakra-ui/react'
 import Footer from '../footer'
 import { useSiteTheme } from '../../lib/site-theme-context'
+import {
+  LINKEDIN_URL,
+  GITHUB_URL,
+  TWITTER_URL,
+  INSTAGRAM_URL,
+  BLOG_URL
+} from '../../lib/social-profile-urls'
 
 // LotV pass: the 3D pylon/sword slot above the fold is retired — the hero
 // commander frame owns it now. Those component files stay on disk.
@@ -85,16 +92,23 @@ const Main = ({ children, router }) => {
               '@type': 'Person',
               name: 'Tony Tin Nguyen',
               url: 'https://www.nguyenquangtin.com',
-              jobTitle: 'Technical Architect',
+              jobTitle: 'Head of Tech Partnership',
+              worksFor: {
+                '@type': 'Organization',
+                name: 'Ecomdy Media',
+                url: 'https://ecomdymedia.com/'
+              },
               address: {
                 '@type': 'PostalAddress',
                 addressLocality: 'Da Nang',
                 addressCountry: 'VN'
               },
               sameAs: [
-                'https://github.com/nguyenquangtin',
-                'https://twitter.com/nguyenquangtin',
-                'https://coderhorizon.com'
+                LINKEDIN_URL,
+                GITHUB_URL,
+                TWITTER_URL,
+                INSTAGRAM_URL,
+                BLOG_URL
               ]
             })
           }}
