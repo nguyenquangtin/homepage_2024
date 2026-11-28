@@ -1,4 +1,4 @@
-import { Box, Heading } from '@chakra-ui/react'
+import { Flex, Heading, Text } from '@chakra-ui/react'
 import {
   CHAMFER,
   chamferClip,
@@ -31,12 +31,26 @@ export const sectionTabStyle = {
   _before: { content: '"\\25B8  "' }
 }
 
-const Sc2SectionHeader = ({ children, as = 'h2', ...rest }) => (
-  <Box mt={6} mb={4} {...rest}>
+// `subtitle` = plain-language gloss rendered beside the themed tab
+const Sc2SectionHeader = ({ children, subtitle, as = 'h2', ...rest }) => (
+  <Flex
+    mt={6}
+    mb={4}
+    align="center"
+    wrap="wrap"
+    columnGap={3}
+    rowGap={1}
+    {...rest}
+  >
     <Heading as={as} {...sectionTabStyle}>
       {children}
     </Heading>
-  </Box>
+    {subtitle && (
+      <Text fontSize="xs" color={PALETTES.sc2.muted} letterSpacing="0.04em">
+        {subtitle}
+      </Text>
+    )}
+  </Flex>
 )
 
 export default Sc2SectionHeader

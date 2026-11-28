@@ -15,14 +15,15 @@ const THEME_DATA = {
     ],
   },
   sc2: {
-    header: 'Loadout',
+    header: 'Tech Stack',
     footer: '◇ All upgrades researched',
+    // bonus column = real years of use, not game stats
     items: [
-      { slot: 'AMP', name: 'React / Next.js', bonus: '+24 PSI', color: '#00ddff' },
-      { slot: 'MOD', name: 'TypeScript',      bonus: '+16 INT', color: '#00aaff' },
-      { slot: 'CORE', name: 'System Design',  bonus: '+20 INT', color: '#00aaff' },
-      { slot: 'SHD', name: 'Node.js',         bonus: '+12 SPD', color: '#ffcc00' },
-      { slot: 'LINK', name: 'TikTok API',     bonus: '+15 PSI', color: '#00ddff' },
+      { slot: 'AMP', name: 'React / Next.js', bonus: '8+ yrs', color: '#00ddff' },
+      { slot: 'MOD', name: 'TypeScript',      bonus: '5+ yrs', color: '#00aaff' },
+      { slot: 'CORE', name: 'System Design',  bonus: 'ex-CTO', color: '#00aaff' },
+      { slot: 'SHD', name: 'Node.js',         bonus: '10+ yrs', color: '#ffcc00' },
+      { slot: 'LINK', name: 'TikTok API',     bonus: '3+ yrs', color: '#00ddff' },
     ],
   },
 }

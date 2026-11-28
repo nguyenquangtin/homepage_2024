@@ -11,7 +11,7 @@ import {
   formatDate
 } from '../components/sc2/transmission-row'
 import { PALETTES } from '../lib/site-theme-context'
-import { PROTOSS_LABELS } from '../lib/protoss-terminology'
+import { PROTOSS_LABELS, PLAIN_LABELS } from '../lib/protoss-terminology'
 
 const MUTED = PALETTES.sc2.muted
 const NEW_COUNT = 3
@@ -19,7 +19,7 @@ const NEW_COUNT = 3
 const Posts = ({ posts, error }) => (
   <Layout title="Posts">
     <Container>
-      <Sc2SectionHeader as="h1" mt={0}>
+      <Sc2SectionHeader as="h1" mt={0} subtitle={PLAIN_LABELS.posts}>
         {PROTOSS_LABELS.posts}
       </Sc2SectionHeader>
 

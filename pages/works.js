@@ -4,7 +4,7 @@ import Section from '../components/section'
 import { WorkGridItem } from '../components/grid-item'
 import Sc2SectionHeader from '../components/sc2/sc2-section-header'
 import { ProtossCrystalGem } from '../components/sc2/protoss-ornament'
-import { PROTOSS_LABELS } from '../lib/protoss-terminology'
+import { PROTOSS_LABELS, PLAIN_LABELS } from '../lib/protoss-terminology'
 import { KHALA_GOLD_RGB } from '../lib/site-theme-context'
 
 import thumbTTM from '../public/images/works/ttm.png'
@@ -33,7 +33,7 @@ const SeamDivider = () => (
 const Works = () => (
   <Layout title="Works">
     <Container>
-      <Sc2SectionHeader as="h1" mt={0}>
+      <Sc2SectionHeader as="h1" mt={0} subtitle={PLAIN_LABELS.works}>
         {PROTOSS_LABELS.works}
       </Sc2SectionHeader>
 
@@ -67,7 +67,9 @@ const Works = () => (
       <Section delay={0.1}>
         <SeamDivider />
 
-        <Sc2SectionHeader>{PROTOSS_LABELS.personalWorks}</Sc2SectionHeader>
+        <Sc2SectionHeader subtitle={PLAIN_LABELS.personalWorks}>
+          {PROTOSS_LABELS.personalWorks}
+        </Sc2SectionHeader>
       </Section>
 
       <SimpleGrid columns={[1, 1, 2]} gap={6}>
@@ -88,7 +90,9 @@ const Works = () => (
       <Section delay={0.2}>
         <SeamDivider />
 
-        <Sc2SectionHeader>{PROTOSS_LABELS.contribute}</Sc2SectionHeader>
+        <Sc2SectionHeader subtitle={PLAIN_LABELS.contribute}>
+          {PROTOSS_LABELS.contribute}
+        </Sc2SectionHeader>
       </Section>
 
       <SimpleGrid columns={[1, 1, 2]} gap={6}>
@@ -121,7 +125,9 @@ const Works = () => (
       <Section delay={0.4}>
         <SeamDivider />
 
-        <Sc2SectionHeader>{PROTOSS_LABELS.oldWorks}</Sc2SectionHeader>
+        <Sc2SectionHeader subtitle={PLAIN_LABELS.oldWorks}>
+          {PROTOSS_LABELS.oldWorks}
+        </Sc2SectionHeader>
       </Section>
 
       <SimpleGrid columns={[1, 1, 2]} gap={6}>

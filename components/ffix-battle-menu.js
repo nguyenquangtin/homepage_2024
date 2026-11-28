@@ -25,7 +25,7 @@ const INTEREST_ITEMS = [
 
 const TITLES = {
   ffix: { tech: 'Tech Arsenal', interests: 'Interests' },
-  sc2:  { tech: 'Khala Protocols', interests: 'Pylon Network' },
+  sc2:  { tech: 'Core Skills', interests: 'Interests' },
 }
 
 const MenuItem = ({ label, desc, selected, onClick, accent, text, muted }) => (
