@@ -1,8 +1,10 @@
 import NextLink from 'next/link'
 import { Box, Flex, Heading, Link, Text } from '@chakra-ui/react'
 import CommanderFrame, { PortraitSlot } from './commander-portrait-frame'
+import { IoLogoLinkedin } from 'react-icons/io5'
 import Sc2Button from './sc2-button'
 import { PROTOSS_LABELS } from '../../lib/protoss-terminology'
+import { LINKEDIN_URL } from '../../lib/social-profile-urls'
 import {
   PALETTES,
   KHALA_GOLD,
@@ -80,7 +82,7 @@ const IdentityBlock = () => (
       letterSpacing="0.1em"
       color={sc2.muted}
     >
-      technical architect · AI agent builder · master phase-smith
+      head of tech partnership · technical architect · AI agent builder
     </Text>
 
     <Text
@@ -96,9 +98,13 @@ const IdentityBlock = () => (
     </Text>
 
     <Text mt={3} fontSize={{ base: '13px', md: '14px' }} color={sc2.text}>
-      Ex-CTO who scaled an ad tech platform to 8-figure ads annual spend. Now
-      designing scalable platforms and building with AI agents (Claude Code, LLM
-      systems). Co-founder of{' '}
+      Head of Tech Partnership at{' '}
+      <Link href="https://ecomdymedia.com/" isExternal color={KHALA_GOLD}>
+        Ecomdy Media
+      </Link>
+      , a TikTok Marketing Partner. I turn partner and client needs into
+      platform architecture and AI-agent products. Previously CTO, scaling an ad
+      tech platform to 8-figure annual ad spend. Co-founder of{' '}
       <Link href="https://gdgmientrung.com/" isExternal color={KHALA_GOLD}>
         GDG Mien Trung
       </Link>
@@ -144,8 +150,19 @@ const CommanderPortrait = () => (
       </Flex>
     </CommanderFrame>
 
+    {/* Primary CTA = contact; portfolio + blog are secondary */}
     <Flex mt={6} gap={3} wrap="wrap" justify="center">
-      <Sc2Button as={NextLink} href="/works" scroll={false} variant="gold">
+      <Sc2Button
+        as="a"
+        href={LINKEDIN_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        variant="gold"
+        leftIcon={<IoLogoLinkedin />}
+      >
+        Connect on LinkedIn
+      </Sc2Button>
+      <Sc2Button as={NextLink} href="/works" scroll={false} variant="cyan">
         {PROTOSS_LABELS.viewPortfolio}
       </Sc2Button>
       <Sc2Button as={NextLink} href="/posts" scroll={false} variant="cyan">

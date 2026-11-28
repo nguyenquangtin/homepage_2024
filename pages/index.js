@@ -8,11 +8,19 @@ import {
   useColorModeValue
 } from '@chakra-ui/react'
 import {
+  IoLogoLinkedin,
   IoLogoTwitter,
   IoLogoInstagram,
   IoLogoGithub,
   IoLogoRss
 } from 'react-icons/io5'
+import {
+  LINKEDIN_URL,
+  GITHUB_URL,
+  TWITTER_URL,
+  INSTAGRAM_URL,
+  BLOG_URL
+} from '../lib/social-profile-urls'
 import Paragraph from '../components/paragraph'
 import Layout from '../components/layouts/article'
 import Section from '../components/section'
@@ -96,26 +104,11 @@ const career = [
 ]
 
 const socialLinks = [
-  {
-    icon: <IoLogoGithub />,
-    label: '@nguyenquangtin',
-    href: 'https://github.com/nguyenquangtin'
-  },
-  {
-    icon: <IoLogoTwitter />,
-    label: '@nguyenquangtin',
-    href: 'https://twitter.com/nguyenquangtin'
-  },
-  {
-    icon: <IoLogoInstagram />,
-    label: '@tonytinnguyen',
-    href: 'https://instagram.com/tonytinnguyen'
-  },
-  {
-    icon: <IoLogoRss />,
-    label: 'Blog · coderhorizon.com',
-    href: 'https://coderhorizon.com/'
-  }
+  { icon: <IoLogoLinkedin />, label: 'LinkedIn', href: LINKEDIN_URL },
+  { icon: <IoLogoGithub />, label: '@nguyenquangtin', href: GITHUB_URL },
+  { icon: <IoLogoTwitter />, label: '@nguyenquangtin', href: TWITTER_URL },
+  { icon: <IoLogoInstagram />, label: '@tonytinnguyen', href: INSTAGRAM_URL },
+  { icon: <IoLogoRss />, label: 'Blog · coderhorizon.com', href: BLOG_URL }
 ]
 
 const SECTION_LABELS = {
