@@ -48,15 +48,13 @@ import {
 
 // Resume timeline entries — keeps JSX clean
 const career = [
+  // Multiple roles at one company share one entry (newest role first)
   {
-    year: 'Jan 2026 to now',
-    role: 'Head of Tech Partnership',
-    company: 'Ecomdy Media',
-    url: 'https://ecomdymedia.com/'
-  },
-  {
-    year: 'Sep 2022 to Jan 2026',
-    role: 'CTO',
+    year: 'Sep 2022 to now',
+    roles: [
+      { role: 'Head of Tech Partnership', years: '2026 to now' },
+      { role: 'CTO', years: '2022 to 2026' }
+    ],
     company: 'Ecomdy Media',
     url: 'https://ecomdymedia.com/'
   },
@@ -79,14 +77,11 @@ const career = [
     url: null
   },
   {
-    year: '2014 to 2017',
-    role: 'Branch Manager Vietnam',
-    company: 'Webpuppies Singapore',
-    url: 'https://webpuppies.com.sg/'
-  },
-  {
-    year: '2010 to 2014',
-    role: 'Senior Interactive Developer',
+    year: '2010 to 2017',
+    roles: [
+      { role: 'Branch Manager Vietnam', years: '2014 to 2017' },
+      { role: 'Senior Interactive Developer', years: '2010 to 2014' }
+    ],
     company: 'Webpuppies Singapore',
     url: 'https://webpuppies.com.sg/'
   },
@@ -141,9 +136,23 @@ const Home = () => {
             <Text fontSize="xs" color={mutedText} fontFamily="mono" mb={0.5}>
               {entry.year}
             </Text>
-            <Text fontWeight={600} fontSize="sm" lineHeight={1.3}>
-              {entry.role}
-            </Text>
+            {(entry.roles || [{ role: entry.role }]).map(r => (
+              <Text key={r.role} fontWeight={600} fontSize="sm" lineHeight={1.3}>
+                {r.role}
+                {r.years && (
+                  <Text
+                    as="span"
+                    fontWeight={400}
+                    fontSize="xs"
+                    color={mutedText}
+                    fontFamily="mono"
+                  >
+                    {' '}
+                    · {r.years}
+                  </Text>
+                )}
+              </Text>
+            ))}
             <Text fontSize="xs" color={mutedText}>
               {(entry.companies || [entry]).map((c, j) => {
                 const name = c.name || c.company
