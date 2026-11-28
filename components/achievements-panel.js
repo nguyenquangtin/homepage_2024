@@ -1,45 +1,45 @@
 import { Box, Text, SimpleGrid } from '@chakra-ui/react'
 import { motion } from 'framer-motion'
 import {
-  PROTOSS_CYAN,
   PROTOSS_CYAN_RGB,
   KHALA_GOLD,
   PALETTES
 } from '../lib/site-theme-context'
 import Sc2Panel from './sc2/sc2-panel'
 
-// Featured projects as an SC2 achievements panel (#19) — icon medallion,
-// tier, gold point count, cyan progress bar (ref: LotV achievements grid).
+// Career relics as an SC2 achievements panel (#19): icon medallion, role,
+// and one real accomplishment per tile (replaces the old made-up points and
+// progress bars).
 const MUTED = PALETTES.sc2.muted
 
 const ACHIEVEMENTS = [
   {
     name: 'Ecomdy Media',
-    tier: 'LEGENDARY',
+    role: 'CTO → HEAD OF TECH PARTNERSHIP',
     glow: '#aa66ff',
-    points: 3200,
-    progress: 90 // percent of campaign complete
-  },
-  {
-    name: 'Coder Horizon',
-    tier: 'EPIC',
-    glow: '#44ccff',
-    points: 2900,
-    progress: 80
-  },
-  {
-    name: 'GDG Mien Trung',
-    tier: 'EPIC',
-    glow: '#00cc55',
-    points: 2900,
-    progress: 90
+    feat: 'Scaled a TikTok-API ad platform to 8-figure annual ad spend',
+    years: '2022–now'
   },
   {
     name: 'NFQ Asia · Shopware',
-    tier: 'RARE',
+    role: 'TECH LEAD / CORE DEV',
     glow: '#ffcc00',
-    points: 2900,
-    progress: 70
+    feat: 'Core developer on the open-source Shopware 6 commerce platform',
+    years: '2020–2022'
+  },
+  {
+    name: 'GDG Mien Trung',
+    role: 'CO-FOUNDER',
+    glow: '#00cc55',
+    feat: 'Co-founded the Google Developer Group for Central Vietnam',
+    years: 'Community'
+  },
+  {
+    name: 'Coder Horizon',
+    role: 'AUTHOR',
+    glow: '#44ccff',
+    feat: '60+ newsletter issues on dev careers and AI, in Vietnamese',
+    years: 'Ongoing'
   }
 ]
 
@@ -76,10 +76,15 @@ const Medallion = ({ glow }) => (
   </Box>
 )
 
-// Single achievement tile: medallion, name, tier, points, progress bar
+// Single achievement tile: medallion, name, role, accomplishment, years
 const AchievementTile = ({ a }) => (
-  <motion.div whileHover={{ scale: 1.04 }} transition={{ duration: 0.2 }}>
+  <motion.div
+    whileHover={{ scale: 1.03 }}
+    transition={{ duration: 0.2 }}
+    style={{ height: '100%' }}
+  >
     <Box
+      h="100%"
       bg="rgba(6, 12, 28, 0.85)"
       border={`1px solid rgba(${PROTOSS_CYAN_RGB}, 0.25)`}
       borderRadius="4px"
@@ -102,29 +107,20 @@ const AchievementTile = ({ a }) => (
       >
         {a.name}
       </Text>
-      <Text fontSize="9px" color={`${a.glow}cc`} letterSpacing="0.12em" mb={1}>
-        {a.tier}
+      <Text fontSize="9px" color={`${a.glow}cc`} letterSpacing="0.1em" mb={1.5}>
+        {a.role}
       </Text>
-      {/* Gold point count (medal style) */}
-      <Text fontSize="12px" fontWeight="bold" color={KHALA_GOLD}>
-        ⬢ {a.points}
-      </Text>
-      {/* Cyan progress bar on dark track */}
-      <Box
-        mt={1.5}
-        h="5px"
-        bg="rgba(2, 6, 16, 0.9)"
-        borderRadius="2px"
-        border={`1px solid rgba(${PROTOSS_CYAN_RGB}, 0.2)`}
+      <Text
+        fontSize="11px"
+        fontFamily="body"
+        color={PALETTES.sc2.text}
+        lineHeight={1.4}
       >
-        <Box
-          h="100%"
-          w={`${a.progress}%`}
-          bg={PROTOSS_CYAN}
-          borderRadius="2px"
-          boxShadow={`0 0 6px rgba(${PROTOSS_CYAN_RGB}, 0.7)`}
-        />
-      </Box>
+        {a.feat}
+      </Text>
+      <Text mt={1.5} fontSize="10px" color={KHALA_GOLD} letterSpacing="0.08em">
+        ⬢ {a.years}
+      </Text>
     </Box>
   </motion.div>
 )
@@ -135,21 +131,21 @@ const AchievementsPanel = () => (
     title="Achievements — Service Record"
     meta={
       <Box as="span" color={KHALA_GOLD}>
-        ⬢ {ACHIEVEMENTS.reduce((s, a) => s + a.points, 0)}
+        ⬢ {ACHIEVEMENTS.length} UNLOCKED
       </Box>
     }
     unpadded
     dense
   >
     <Box fontFamily="monospace">
-      <SimpleGrid columns={{ base: 2, sm: 4 }} gap={3} p={3}>
+      <SimpleGrid columns={{ base: 1, sm: 2, md: 4 }} gap={3} p={3}>
         {ACHIEVEMENTS.map(a => (
           <AchievementTile key={a.name} a={a} />
         ))}
       </SimpleGrid>
       <Box px={3} pb={2}>
         <Text fontSize="9px" color={MUTED} letterSpacing="0.08em">
-          CAMPAIGN PROGRESS ACROSS ACTIVE OPERATIONS
+          COMPANIES AND COMMUNITIES ACROSS 19+ YEARS
         </Text>
       </Box>
     </Box>
