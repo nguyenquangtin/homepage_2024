@@ -41,7 +41,9 @@ const Works = () => (
       </Sc2SectionHeader>
 
       {/* AI products first: they back the "AI agent builder" positioning */}
-      <Sc2SectionHeader>{PROTOSS_LABELS.aiProducts}</Sc2SectionHeader>
+      <Sc2SectionHeader subtitle={PLAIN_LABELS.aiProducts}>
+        {PROTOSS_LABELS.aiProducts}
+      </Sc2SectionHeader>
 
       <SimpleGrid columns={[1, 1, 2]} gap={6}>
         <Section>
