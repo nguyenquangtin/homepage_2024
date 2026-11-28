@@ -1,3 +1,4 @@
+import { Fragment } from 'react'
 import {
   Link,
   Heading,
@@ -88,19 +89,16 @@ const career = [
     company: 'Webpuppies Singapore',
     url: 'https://webpuppies.com.sg/'
   },
+  // First jobs folded into one line so the sticky sidebar fits short laptop
+  // screens (~720px tall) without clipping
   {
-    year: '2008 to 2010',
-    role: 'Interactive Web Developer',
-    company: 'Clearpath Development',
-    url: 'https://clearpathdevelopment.com/'
-  },
-  {
-    year: '2007 to 2008',
-    role: 'Frontend Web Developer',
-    company: 'Success Software',
-    url: 'https://successsoftware.global/'
-  },
-  { year: '1987', role: 'Born', company: 'Buon Ho, Daklak, Vietnam', url: null }
+    year: '2007 to 2010',
+    role: 'Early career: Frontend & Interactive Web Dev',
+    companies: [
+      { name: 'Success Software', url: 'https://successsoftware.global/' },
+      { name: 'Clearpath Development', url: 'https://clearpathdevelopment.com/' }
+    ]
+  }
 ]
 
 const socialLinks = [
@@ -129,7 +127,7 @@ const Home = () => {
     <Sc2Panel dense>
       <Box borderLeft="2px solid" borderColor={timelineLine} pl={4}>
         {career.map((entry, i) => (
-          <Box key={i} mb={i < career.length - 1 ? 4 : 0} position="relative">
+          <Box key={i} mb={i < career.length - 1 ? 2.5 : 0} position="relative">
             <Box
               position="absolute"
               left="-21px"
@@ -146,13 +144,21 @@ const Home = () => {
               {entry.role}
             </Text>
             <Text fontSize="xs" color={mutedText}>
-              {entry.url ? (
-                <Link href={entry.url} isExternal>
-                  {entry.company}
-                </Link>
-              ) : (
-                entry.company
-              )}
+              {(entry.companies || [entry]).map((c, j) => {
+                const name = c.name || c.company
+                return (
+                  <Fragment key={name}>
+                    {j > 0 && ' · '}
+                    {c.url ? (
+                      <Link href={c.url} isExternal>
+                        {name}
+                      </Link>
+                    ) : (
+                      name
+                    )}
+                  </Fragment>
+                )
+              })}
             </Text>
           </Box>
         ))}
