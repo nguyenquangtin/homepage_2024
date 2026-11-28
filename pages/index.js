@@ -18,7 +18,7 @@ import Layout from '../components/layouts/article'
 import Section from '../components/section'
 import { FfixMoogleFlying } from '../components/ffix-moogle'
 import FfixCharSheet from '../components/ffix-char-sheet'
-import { FfixTechMenu, FfixInterestTags } from '../components/ffix-battle-menu'
+import { FfixTechMenu } from '../components/ffix-battle-menu'
 import FfixEquipment from '../components/ffix-equipment'
 import FfixStatusEffects from '../components/ffix-status-effects'
 import FfixMognet from '../components/ffix-mognet'
@@ -231,10 +231,6 @@ const Home = () => {
                 <FfixTechMenu />
                 <FfixEquipment />
               </SimpleGrid>
-              {/* Interest pills — full-width row below */}
-              <Box mt={4}>
-                <FfixInterestTags />
-              </Box>
             </Section>
 
             {/* TETRA MASTER CARDS */}
