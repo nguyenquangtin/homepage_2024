@@ -34,7 +34,10 @@ const Battle = () => {
   }, [])
 
   return (
-    <Layout title="Battle">
+    <Layout
+      title="Battle"
+      description="A StarCraft-inspired browser mini-game on Tony Tin Nguyen's homepage: scout a random Zerg threat, then engage as a Protoss Phase-Smith."
+    >
       <Container maxW="container.md">
         <Sc2SectionHeader as="h1" mt={0} subtitle={PLAIN_LABELS.battle}>
           {PROTOSS_LABELS.battle}

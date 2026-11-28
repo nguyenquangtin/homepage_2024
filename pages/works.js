@@ -34,7 +34,10 @@ const SeamDivider = () => (
 )
 
 const Works = () => (
-  <Layout title="Works">
+  <Layout
+    title="Works"
+    description="Selected work by Tony Tin Nguyen: AI products like Pody.ai and Ecomdy AI Suite, TikTok ad-tech platforms, Shopware 6 open source and side projects."
+  >
     <Container>
       <Sc2SectionHeader as="h1" mt={0} subtitle={PLAIN_LABELS.works}>
         {PROTOSS_LABELS.works}

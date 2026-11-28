@@ -27,9 +27,11 @@ const Main = ({ children, router }) => {
   const { theme } = useSiteTheme()
   return (
     <Box as="main" pb={8}>
+      {/* Tags with a `key` can be overridden per page (see layouts/article.js) */}
       <Head>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta
+          key="description"
           name="description"
           content="Building products that scale. Technical architect and AI applied engineer, ex-CTO. 19+ years shipping web platforms, now building with AI agents (Claude Code, LLM systems). Co-founder of GDG Mien Trung. Da Nang, Vietnam."
         />
@@ -48,10 +50,12 @@ const Main = ({ children, router }) => {
         <meta name="twitter:site" content="@nguyenquangtin" />
         <meta name="twitter:creator" content="@nguyenquangtin" />
         <meta
+          key="twitter:title"
           name="twitter:title"
           content="Tony Tin Nguyen · Building products that scale."
         />
         <meta
+          key="twitter:description"
           name="twitter:description"
           content="Building products that scale. Technical architect and AI applied engineer, ex-CTO. Building with AI agents and LLM systems. Co-founder of GDG Mien Trung."
         />
@@ -63,10 +67,12 @@ const Main = ({ children, router }) => {
         {/* Open Graph */}
         <meta property="og:site_name" content="Tony Tin Nguyen" />
         <meta
+          key="og:title"
           property="og:title"
           content="Tony Tin Nguyen · Building products that scale."
         />
         <meta
+          key="og:description"
           property="og:description"
           content="Building products that scale. Technical architect and AI applied engineer, ex-CTO. Building with AI agents and LLM systems. Co-founder of GDG Mien Trung."
         />

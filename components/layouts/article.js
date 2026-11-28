@@ -8,7 +8,9 @@ const variants = {
   exit: { opacity: 0, x: -0, y: 20 }
 }
 
-const Layout = ({ children, title }) => {
+// `title` and optional `description` override the site-wide defaults in
+// layouts/main.js; matching `key`s make next/head keep only these tags
+const Layout = ({ children, title, description }) => {
   const t = `${title} - Tony Tin Nguyen`
   return (
     <motion.article
@@ -23,8 +25,23 @@ const Layout = ({ children, title }) => {
         {title && (
           <Head>
             <title>{t}</title>
-            <meta name="twitter:title" content={t} />
-            <meta property="og:title" content={t} />
+            <meta key="twitter:title" name="twitter:title" content={t} />
+            <meta key="og:title" property="og:title" content={t} />
+          </Head>
+        )}
+        {description && (
+          <Head>
+            <meta key="description" name="description" content={description} />
+            <meta
+              key="twitter:description"
+              name="twitter:description"
+              content={description}
+            />
+            <meta
+              key="og:description"
+              property="og:description"
+              content={description}
+            />
           </Head>
         )}
         {children}
