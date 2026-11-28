@@ -54,7 +54,7 @@ const MenuItem = ({ label, desc, selected, onClick, accent, text, muted }) => (
 )
 
 // Self-contained panel — owns its own selection state
-const MenuPanel = ({ title, items }) => {
+const MenuPanel = ({ title, items, footer }) => {
   const [selected, setSelected] = useState(0)
   const { palette } = useSiteTheme()
   const { accent, text, muted } = palette
@@ -74,48 +74,40 @@ const MenuPanel = ({ title, items }) => {
             muted={muted}
           />
         ))}
+        {footer}
       </Box>
     </Sc2Panel>
   )
 }
 
+// Interests folded into the skills panel as one compact "off-duty" line
+// (replaces the separate full-width interests panel)
+const OffDutyLine = () => {
+  const { palette } = useSiteTheme()
+  const { accent, muted } = palette
+  return (
+    <Box mt={2} pt={2} px={2} borderTop={`1px solid ${accent}33`}>
+      <Text fontSize="10px" color={muted} letterSpacing="0.12em" mb={1}>
+        ◇ OFF-DUTY
+      </Text>
+      <Flex wrap="wrap" columnGap={3} rowGap={1}>
+        {INTEREST_ITEMS.map(({ label, desc }) => (
+          <Text key={label} fontSize="10px" color={muted} whiteSpace="nowrap">
+            <Text as="span" color={accent} mr={1}>{desc}</Text>
+            {label}
+          </Text>
+        ))}
+      </Flex>
+    </Box>
+  )
+}
+
 export const FfixTechMenu = () => {
   const { theme } = useSiteTheme()
-  return <MenuPanel title={TITLES[theme].tech} items={TECH_ITEMS} />
+  return <MenuPanel title={TITLES[theme].tech} items={TECH_ITEMS} footer={<OffDutyLine />} />
 }
 
 export const FfixInterestMenu = () => {
   const { theme } = useSiteTheme()
   return <MenuPanel title={TITLES[theme].interests} items={INTEREST_ITEMS} />
-}
-
-// Horizontal pill badge variant
-export const FfixInterestTags = () => {
-  const { theme, palette } = useSiteTheme()
-  const { accent, text } = palette
-
-  return (
-    <Sc2Panel tone="cyan" title={TITLES[theme].interests} unpadded dense>
-      <Flex px={3} py={3} gap={2} wrap="wrap" fontFamily="monospace">
-        {INTEREST_ITEMS.map(({ label, desc }) => (
-          <Flex
-            key={label}
-            align="center"
-            gap={1.5}
-            px={3}
-            py={1.5}
-            bg={palette.itemBg}
-            border={`1px solid ${palette.itemBorder}`}
-            borderRadius="full"
-            cursor="default"
-            _hover={{ bg: `${accent}24`, borderColor: `${accent}66` }}
-            transition="all 0.15s"
-          >
-            <Text fontSize="10px" color={accent} lineHeight={1}>{desc}</Text>
-            <Text fontSize="xs" color={text} fontFamily="monospace">{label}</Text>
-          </Flex>
-        ))}
-      </Flex>
-    </Sc2Panel>
-  )
 }

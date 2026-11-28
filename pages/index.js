@@ -1,3 +1,4 @@
+import { Fragment } from 'react'
 import {
   Link,
   Heading,
@@ -8,17 +9,25 @@ import {
   useColorModeValue
 } from '@chakra-ui/react'
 import {
+  IoLogoLinkedin,
   IoLogoTwitter,
   IoLogoInstagram,
   IoLogoGithub,
   IoLogoRss
 } from 'react-icons/io5'
+import {
+  LINKEDIN_URL,
+  GITHUB_URL,
+  TWITTER_URL,
+  INSTAGRAM_URL,
+  BLOG_URL
+} from '../lib/social-profile-urls'
 import Paragraph from '../components/paragraph'
 import Layout from '../components/layouts/article'
 import Section from '../components/section'
 import { FfixMoogleFlying } from '../components/ffix-moogle'
 import FfixCharSheet from '../components/ffix-char-sheet'
-import { FfixTechMenu, FfixInterestTags } from '../components/ffix-battle-menu'
+import { FfixTechMenu } from '../components/ffix-battle-menu'
 import FfixEquipment from '../components/ffix-equipment'
 import FfixStatusEffects from '../components/ffix-status-effects'
 import FfixMognet from '../components/ffix-mognet'
@@ -81,42 +90,24 @@ const career = [
     company: 'Webpuppies Singapore',
     url: 'https://webpuppies.com.sg/'
   },
+  // First jobs folded into one line so the sticky sidebar fits short laptop
+  // screens (~720px tall) without clipping
   {
-    year: '2008 to 2010',
-    role: 'Interactive Web Developer',
-    company: 'Clearpath Development',
-    url: 'https://clearpathdevelopment.com/'
-  },
-  {
-    year: '2007 to 2008',
-    role: 'Frontend Web Developer',
-    company: 'Success Software',
-    url: 'https://successsoftware.global/'
-  },
-  { year: '1987', role: 'Born', company: 'Buon Ho, Daklak, Vietnam', url: null }
+    year: '2007 to 2010',
+    role: 'Early career: Frontend & Interactive Web Dev',
+    companies: [
+      { name: 'Success Software', url: 'https://successsoftware.global/' },
+      { name: 'Clearpath Development', url: 'https://clearpathdevelopment.com/' }
+    ]
+  }
 ]
 
 const socialLinks = [
-  {
-    icon: <IoLogoGithub />,
-    label: '@nguyenquangtin',
-    href: 'https://github.com/nguyenquangtin'
-  },
-  {
-    icon: <IoLogoTwitter />,
-    label: '@nguyenquangtin',
-    href: 'https://twitter.com/nguyenquangtin'
-  },
-  {
-    icon: <IoLogoInstagram />,
-    label: '@tonytinnguyen',
-    href: 'https://instagram.com/tonytinnguyen'
-  },
-  {
-    icon: <IoLogoRss />,
-    label: 'Blog · coderhorizon.com',
-    href: 'https://coderhorizon.com/'
-  }
+  { icon: <IoLogoLinkedin />, label: 'LinkedIn', href: LINKEDIN_URL },
+  { icon: <IoLogoGithub />, label: '@nguyenquangtin', href: GITHUB_URL },
+  { icon: <IoLogoTwitter />, label: '@nguyenquangtin', href: TWITTER_URL },
+  { icon: <IoLogoInstagram />, label: '@tonytinnguyen', href: INSTAGRAM_URL },
+  { icon: <IoLogoRss />, label: 'Blog · coderhorizon.com', href: BLOG_URL }
 ]
 
 const SECTION_LABELS = {
@@ -137,7 +128,7 @@ const Home = () => {
     <Sc2Panel dense>
       <Box borderLeft="2px solid" borderColor={timelineLine} pl={4}>
         {career.map((entry, i) => (
-          <Box key={i} mb={i < career.length - 1 ? 4 : 0} position="relative">
+          <Box key={i} mb={i < career.length - 1 ? 2.5 : 0} position="relative">
             <Box
               position="absolute"
               left="-21px"
@@ -154,13 +145,21 @@ const Home = () => {
               {entry.role}
             </Text>
             <Text fontSize="xs" color={mutedText}>
-              {entry.url ? (
-                <Link href={entry.url} isExternal>
-                  {entry.company}
-                </Link>
-              ) : (
-                entry.company
-              )}
+              {(entry.companies || [entry]).map((c, j) => {
+                const name = c.name || c.company
+                return (
+                  <Fragment key={name}>
+                    {j > 0 && ' · '}
+                    {c.url ? (
+                      <Link href={c.url} isExternal>
+                        {name}
+                      </Link>
+                    ) : (
+                      name
+                    )}
+                  </Fragment>
+                )
+              })}
             </Text>
           </Box>
         ))}
@@ -232,10 +231,6 @@ const Home = () => {
                 <FfixTechMenu />
                 <FfixEquipment />
               </SimpleGrid>
-              {/* Interest pills — full-width row below */}
-              <Box mt={4}>
-                <FfixInterestTags />
-              </Box>
             </Section>
 
             {/* TETRA MASTER CARDS */}
