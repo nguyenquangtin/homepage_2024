@@ -80,6 +80,11 @@ const Works = () => (
 
       <Section delay={0.05}>
         <SeamDivider />
+
+        {/* Ecomdy Media products: TikTok ad-tech platforms + Sell-grow */}
+        <Sc2SectionHeader subtitle={PLAIN_LABELS.ecomdy}>
+          {PROTOSS_LABELS.ecomdy}
+        </Sc2SectionHeader>
       </Section>
 
       <SimpleGrid columns={[1, 1, 2]} gap={6}>
