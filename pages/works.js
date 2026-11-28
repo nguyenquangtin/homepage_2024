@@ -76,10 +76,10 @@ const Works = () => (
             title="Sell-grow.ai"
             thumbnail={thumbSellGrow}
             tier="rare"
-            tags={['AI', 'SaaS', 'Retired']}
+            tags={['AI', 'E-commerce', 'Fulfillment', 'Retired']}
           >
-            Ecomdy AI product that reached 20K+ users. Now retired; the old
-            domain belongs to another company.
+            All-in-one platform for sellers, fulfillment and advertisers. Now
+            retired; the old domain belongs to another company.
           </GridItem>
         </Section>
       </SimpleGrid>
