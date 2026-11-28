@@ -38,7 +38,8 @@ import ProtossWarpIn from '../components/protoss-warp-in'
 import CommanderPortrait from '../components/sc2/commander-portrait'
 import PhaseSmithHeroBanner from '../components/sc2/phase-smith-hero-banner'
 import Sc2Panel from '../components/sc2/sc2-panel'
-import { PROTOSS_LABELS } from '../lib/protoss-terminology'
+import { PROTOSS_LABELS, PLAIN_LABELS } from '../lib/protoss-terminology'
+import Sc2SectionHeader from '../components/sc2/sc2-section-header'
 import {
   useSiteTheme,
   PROTOSS_CYAN,
@@ -210,9 +211,9 @@ const Home = () => {
 
             {/* FFIX CHARACTER SHEET */}
             <Section delay={0.15}>
-              <Heading as="h3" variant="section-title">
+              <Sc2SectionHeader as="h3" subtitle={PLAIN_LABELS.charSheet}>
                 {SECTION_LABELS[theme].charSheet}
-              </Heading>
+              </Sc2SectionHeader>
               <FfixStatusEffects />
               {/* 3-column row: CharSheet | Tech | Equipment */}
               <SimpleGrid
@@ -234,35 +235,35 @@ const Home = () => {
 
             {/* TETRA MASTER CARDS */}
             <Section delay={0.25}>
-              <Heading as="h3" variant="section-title">
+              <Sc2SectionHeader as="h3" subtitle={PLAIN_LABELS.featured}>
                 {PROTOSS_LABELS.featured}
-              </Heading>
+              </Sc2SectionHeader>
               <AchievementsPanel />
             </Section>
 
             {/* CAREER — mobile only (shows inline in stack) */}
             <Box display={{ base: 'block', lg: 'none' }}>
               <Section delay={0.2}>
-                <Heading as="h3" variant="section-title">
+                <Sc2SectionHeader as="h3" subtitle={PLAIN_LABELS.career}>
                   {PROTOSS_LABELS.career}
-                </Heading>
+                </Sc2SectionHeader>
                 {CareerPanel}
               </Section>
             </Box>
 
             {/* WORLD MAP */}
             <Section delay={0.3}>
-              <Heading as="h3" variant="section-title">
+              <Sc2SectionHeader as="h3" subtitle={PLAIN_LABELS.location}>
                 {PROTOSS_LABELS.location}
-              </Heading>
+              </Sc2SectionHeader>
               <FfixWorldMap />
             </Section>
 
             {/* SOCIAL LINKS */}
             <Section delay={0.35}>
-              <Heading as="h3" variant="section-title">
+              <Sc2SectionHeader as="h3" subtitle={PLAIN_LABELS.onTheWeb}>
                 {PROTOSS_LABELS.onTheWeb}
-              </Heading>
+              </Sc2SectionHeader>
               <Flex gap={3} wrap="wrap" mt={2}>
                 {socialLinks.map(({ icon, label, href }) => (
                   <Link
@@ -303,9 +304,9 @@ const Home = () => {
 
             {/* MOGNET — newsletter CTA */}
             <Section delay={0.4}>
-              <Heading as="h3" variant="section-title">
+              <Sc2SectionHeader as="h3" subtitle={PLAIN_LABELS.mognet}>
                 {SECTION_LABELS[theme].mognet}
-              </Heading>
+              </Sc2SectionHeader>
               <FfixMognet />
             </Section>
           </Box>
@@ -320,9 +321,9 @@ const Home = () => {
             alignSelf="flex-start"
           >
             <Section delay={0.2}>
-              <Heading as="h3" variant="section-title">
+              <Sc2SectionHeader as="h3" subtitle={PLAIN_LABELS.career}>
                 {PROTOSS_LABELS.career}
-              </Heading>
+              </Sc2SectionHeader>
               {CareerPanel}
             </Section>
           </Box>

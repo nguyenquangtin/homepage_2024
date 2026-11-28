@@ -2,6 +2,13 @@ import { Box, Text, Flex } from '@chakra-ui/react'
 import { motion } from 'framer-motion'
 import { useSiteTheme } from '../lib/site-theme-context'
 import Sc2Panel from './sc2/sc2-panel'
+import {
+  MineralIcon,
+  GasIcon,
+  SupplyIcon,
+  AlliedIcon,
+  PylonIcon
+} from './sc2/sc2-resource-icons'
 
 // Animated stat bar (fills on mount)
 const StatBar = ({ label, value, max = 100, color, accent, text }) => (
@@ -40,6 +47,25 @@ const CyclingBar = ({ label, color, gradient, duration, symbol, times }) => (
   </Flex>
 )
 
+// SC2 resource-bar rows over real career numbers: icon + themed label + value,
+// with a plain caption underneath so non-gamers can read it
+const RecordRows = ({ rows, muted }) => (
+  <Box>
+    {rows.map(({ icon: Icon, label, value, caption, color }) => (
+      <Box key={label} py={1.5} borderBottom="1px solid rgba(255,255,255,0.06)">
+        <Flex justify="space-between" align="center" gap={3}>
+          <Flex align="center" gap="6px" flexShrink={0}>
+            <Icon />
+            <Text fontSize="10px" color={muted} letterSpacing="0.1em">{label}</Text>
+          </Flex>
+          <Text fontSize="11px" color={color} fontWeight="bold" textAlign="right">{value}</Text>
+        </Flex>
+        <Text fontSize="10px" color={muted} opacity={0.75} pl="16px" mt={0.5} fontFamily="body">{caption}</Text>
+      </Box>
+    ))}
+  </Box>
+)
+
 const THEME_DATA = {
   ffix: {
     header: 'Character',
@@ -62,23 +88,15 @@ const THEME_DATA = {
   sc2: {
     header: 'Commander',
     job: 'PHASE-SMITH',
-    hp: { current: 4000, max: 4000, color: '#00cc55', gradient: 'linear-gradient(90deg,#009933,#00ff55)' },
-    resource: { label: 'NRG', current: 150, max: 200, color: '#00ddff', gradient: 'linear-gradient(90deg,#0088aa,#00ddff)' },
-    atb: { label: 'CDN', color: '#00ddff', gradient: '#00ddff', duration: 3.2 },
-    surge: { label: 'PSI', color: '#00aaff', gradient: 'linear-gradient(90deg,#0055aa,#00bbff)', duration: 12, symbol: '⚡', times: [0, 0.78, 0.92, 1] },
-    stats: [
-      { label: 'PSI', value: 95, color: '#00ddff' },
-      { label: 'INT', value: 88, color: '#00aaff' },
-      { label: 'SPD', value: 76, color: '#ffcc00' },
-      { label: 'CON', value: 64, color: '#00cc55' },
-      { label: 'STR', value: 55, color: '#ff8844' },
+    // Real numbers only (replaces the old HP/NRG/PSI game stats)
+    // SC2 resource framing over real numbers; `caption` is the plain reading
+    record: [
+      { icon: MineralIcon, label: 'MINERALS MINED', value: '19+ YRS', caption: 'years shipping since 2007', color: '#ffcc00' },
+      { icon: GasIcon, label: 'VESPENE HARVESTED', value: '8-FIGURE/YR', caption: 'ad spend scaled', color: '#00ddff' },
+      { icon: SupplyIcon, label: 'SUPPLY COMMANDED', value: '3+ YRS', caption: 'CTO, Ecomdy Media', color: '#ffcc00' },
+      { icon: AlliedIcon, label: 'ALLIED FORCES', value: 'BREADTALK · COOPERVISION', caption: 'global brand clients', color: '#00ddff' },
+      { icon: PylonIcon, label: 'PYLON RAISED', value: 'GDG MIEN TRUNG', caption: 'community co-founder', color: '#ffcc00' },
     ],
-    currency: 'MIN',
-    currencyValue: '8,888',
-    currencyColor: '#00ddff',
-    currency2: 'GAS',
-    currency2Value: '4,444',
-    currency2Color: '#22cc66',
   },
 }
 
@@ -104,6 +122,13 @@ const FfixCharSheet = () => {
           </Box>
         </Flex>
 
+        {d.record ? (
+          <>
+            <Text fontSize="10px" color={muted} letterSpacing="0.12em" mb={1}>◆ SERVICE RECORD</Text>
+            <RecordRows rows={d.record} muted={muted} />
+          </>
+        ) : (
+          <>
         {/* HP + Resource row */}
         <Flex gap={3} mb={3}>
           <Box flex={1}>
@@ -136,13 +161,17 @@ const FfixCharSheet = () => {
           <StatBar key={s.label} {...s} accent={accent} text={textColor} />
         ))}
 
+          </>
+        )}
+
         {/* LV + EXP */}
         <Flex justify="space-between" mt={3} pt={2} borderTop={`1px solid ${accent}33`}>
           <Text fontSize="10px" color={accent}>LV <Text as="span" color={textColor}>39</Text></Text>
           <Text fontSize="10px" color={muted}>EXP <Text as="span" color={textColor}>19 YRS</Text></Text>
         </Flex>
 
-        {/* Currency */}
+        {/* Currency (FFIX only) */}
+        {d.currency && (
         <Flex justify="flex-end" mt={1.5} gap={3}>
           <Text fontSize="10px" color={accent} letterSpacing="0.05em">
             {d.currency} <Text as="span" color={d.currencyColor} fontWeight="bold">{d.currencyValue}</Text>
@@ -153,6 +182,7 @@ const FfixCharSheet = () => {
             </Text>
           )}
         </Flex>
+        )}
       </Box>
     </Sc2Panel>
   )

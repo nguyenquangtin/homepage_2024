@@ -6,7 +6,7 @@ import Sc2SectionHeader from '../components/sc2/sc2-section-header'
 import Sc2Panel from '../components/sc2/sc2-panel'
 import BattleArenaLobby from '../components/battle/battle-arena-lobby'
 import { getRandomEnemy } from '../components/battle/battle-enemies'
-import { PROTOSS_LABELS } from '../lib/protoss-terminology'
+import { PROTOSS_LABELS, PLAIN_LABELS } from '../lib/protoss-terminology'
 import { PALETTES } from '../lib/site-theme-context'
 
 // BattleScene mounts a Three.js-free but still client-only canvas of motion
@@ -36,7 +36,7 @@ const Battle = () => {
   return (
     <Layout title="Battle">
       <Container maxW="container.md">
-        <Sc2SectionHeader as="h1" mt={0}>
+        <Sc2SectionHeader as="h1" mt={0} subtitle={PLAIN_LABELS.battle}>
           {PROTOSS_LABELS.battle}
         </Sc2SectionHeader>
 
