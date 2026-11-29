@@ -63,7 +63,7 @@ const Main = ({ children, router }) => {
         />
         <meta
           name="twitter:image"
-          content="https://www.nguyenquangtin.com/social-card.jpg"
+          content="https://www.nguyenquangtin.com/social-card-v2.jpg"
         />
 
         {/* Open Graph */}
@@ -87,13 +87,13 @@ const Main = ({ children, router }) => {
         />
         <meta
           property="og:image"
-          content="https://www.nguyenquangtin.com/social-card.jpg"
+          content="https://www.nguyenquangtin.com/social-card-v2.jpg"
         />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
         <meta
           property="og:image:alt"
-          content="Tony Tin Nguyen, Head of Tech Partnership at Ecomdy Media"
+          content="Tony Tin Nguyen, technical architect and AI agent builder, ex-CTO"
         />
         <meta property="og:locale" content="en_US" />
 
@@ -106,12 +106,7 @@ const Main = ({ children, router }) => {
               '@type': 'Person',
               name: 'Tony Tin Nguyen',
               url: 'https://www.nguyenquangtin.com',
-              jobTitle: 'Head of Tech Partnership',
-              worksFor: {
-                '@type': 'Organization',
-                name: 'Ecomdy Media',
-                url: 'https://ecomdymedia.com/'
-              },
+              jobTitle: 'Technical Architect & AI Agent Builder',
               address: {
                 '@type': 'PostalAddress',
                 addressLocality: 'Da Nang',

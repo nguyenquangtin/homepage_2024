@@ -1,3 +1,4 @@
+import { forwardRef } from 'react'
 import { Button } from '@chakra-ui/react'
 import {
   CHAMFER,
@@ -40,7 +41,11 @@ const SIZES = {
   sm: { h: 7, px: 3, fontSize: '10px', chamfer: 8 }
 }
 
-const Sc2Button = ({ variant = 'cyan', size = 'md', children, ...rest }) => {
+// forwardRef so callers can move focus to the button (e.g. live-scene-embed)
+const Sc2Button = forwardRef(function Sc2Button(
+  { variant = 'cyan', size = 'md', children, ...rest },
+  ref
+) {
   const v = VARIANTS[variant] || VARIANTS.cyan
   const s = SIZES[size] || SIZES.md
   const bevel = `inset 0 1px 0 rgba(${PROTOSS_GOLD_LIGHT_RGB}, ${
@@ -48,6 +53,7 @@ const Sc2Button = ({ variant = 'cyan', size = 'md', children, ...rest }) => {
   })`
   return (
     <Button
+      ref={ref}
       fontFamily="mono"
       fontSize={s.fontSize}
       fontWeight="bold"
@@ -82,6 +88,6 @@ const Sc2Button = ({ variant = 'cyan', size = 'md', children, ...rest }) => {
       {children}
     </Button>
   )
-}
+})
 
 export default Sc2Button

@@ -53,9 +53,9 @@ import {
 const career = [
   // Multiple roles at one company share one entry (newest role first)
   {
-    year: 'Sep 2022 to now',
+    year: 'Sep 2022 to Nov 2026',
     roles: [
-      { role: 'Head of Tech Partnership', years: '2026 to now' },
+      { role: 'Head of Tech Partnership', years: '2026' },
       { role: 'CTO', years: '2022 to 2026' }
     ],
     company: 'Ecomdy Media',
