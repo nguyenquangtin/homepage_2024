@@ -1,8 +1,10 @@
 import { Container, Link, List, ListItem } from '@chakra-ui/react'
 import { ExternalLinkIcon } from '@chakra-ui/icons'
-import { Title, WorkImage, Meta } from '../../components/work'
+import { Title, Meta } from '../../components/work'
 import P from '../../components/paragraph'
 import Layout from '../../components/layouts/article'
+import LiveSceneEmbed from '../../components/sc2/live-scene-embed'
+import posterEcomdyOffice from '../../public/images/works/ecomdy-office.png'
 
 const Work = () => (
   <Layout
@@ -39,7 +41,11 @@ const Work = () => (
         </ListItem>
       </List>
 
-      <WorkImage src="/images/works/ecomdy-office.png" alt="Ecomdy Office 3D" />
+      <LiveSceneEmbed
+        src="https://ecomdy-office.vercel.app/"
+        poster={posterEcomdyOffice}
+        title="Ecomdy Office 3D"
+      />
     </Container>
   </Layout>
 )
