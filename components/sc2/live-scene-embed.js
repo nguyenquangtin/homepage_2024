@@ -29,11 +29,22 @@ const Viewport = ({ isFullscreen, children }) =>
 // Controls: fullscreen (where supported), open in new tab, disengage.
 const LiveSceneEmbed = ({ src, poster, title }) => {
   const frameRef = useRef(null)
+  const iframeRef = useRef(null)
+  const engageRef = useRef(null)
+  // Engage/Disengage unmount the focused button; move focus on purpose
+  // (into the scene, or back to Engage) instead of dropping it to <body>
+  const focusAfter = useRef(null)
   const reduceMotion = useReducedMotion()
   const [status, setStatus] = useState('standby')
   const [isFullscreen, setIsFullscreen] = useState(false)
   const [canFullscreen, setCanFullscreen] = useState(false)
   const engaged = status !== 'standby'
+
+  useEffect(() => {
+    if (focusAfter.current === 'scene') iframeRef.current?.focus()
+    if (focusAfter.current === 'engage') engageRef.current?.focus()
+    focusAfter.current = null
+  }, [engaged])
 
   useEffect(() => {
     // Element fullscreen is missing on iPhone Safari; hide the control there
@@ -57,6 +68,7 @@ const LiveSceneEmbed = ({ src, poster, title }) => {
   const disengage = async () => {
     if (document.fullscreenElement)
       await document.exitFullscreen().catch(() => {})
+    focusAfter.current = 'engage'
     setStatus('standby')
   }
 
@@ -89,6 +101,7 @@ const LiveSceneEmbed = ({ src, poster, title }) => {
           <Viewport isFullscreen={isFullscreen}>
             {engaged ? (
               <iframe
+                ref={iframeRef}
                 src={src}
                 title={title}
                 allow="fullscreen"
@@ -121,7 +134,14 @@ const LiveSceneEmbed = ({ src, poster, title }) => {
               justifyContent="center"
               bg={`repeating-linear-gradient(0deg, rgba(${PROTOSS_CYAN_RGB}, 0.06) 0 1px, transparent 1px 3px), rgba(5, 4, 12, 0.45)`}
             >
-              <Sc2Button variant="gold" onClick={() => setStatus('warping')}>
+              <Sc2Button
+                ref={engageRef}
+                variant="gold"
+                onClick={() => {
+                  focusAfter.current = 'scene'
+                  setStatus('warping')
+                }}
+              >
                 Engage 3D Office
               </Sc2Button>
             </Box>
