@@ -1,4 +1,5 @@
 import NextLink from 'next/link'
+import Head from 'next/head'
 import { Box, Heading, Text, Container } from '@chakra-ui/react'
 import Sc2Panel from '../components/sc2/sc2-panel'
 import Sc2Button from '../components/sc2/sc2-button'
@@ -8,6 +9,16 @@ import { PROTOSS_CYAN_RGB, PALETTES } from '../lib/site-theme-context'
 const NotFound = () => {
   return (
     <Container pt={10}>
+      {/* Own title + noindex instead of the site-wide homepage tags */}
+      <Head>
+        <title>404 · Sector not found - Tony Tin Nguyen</title>
+        <meta
+          key="description"
+          name="description"
+          content="This page does not exist on Tony Tin Nguyen's homepage."
+        />
+        <meta name="robots" content="noindex" />
+      </Head>
       <Sc2Panel title="signal lost" meta="ERR-404">
         <Heading
           as="h1"
