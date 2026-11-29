@@ -5,7 +5,10 @@ import P from '../../components/paragraph'
 import Layout from '../../components/layouts/article'
 
 const Work = () => (
-  <Layout title="Ecomdy Office 3D">
+  <Layout
+    title="Ecomdy Office 3D"
+    description="Ecomdy Office 3D, a personal project: an interactive 3D model of the Ecomdy Media office in Da Nang with floors, rooftop, night mode and event layouts."
+  >
     <Container>
       <Title>
         Ecomdy Office 3D <Meta>2026</Meta>

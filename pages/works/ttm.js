@@ -11,7 +11,10 @@ import P from '../../components/paragraph'
 import Layout from '../../components/layouts/article'
 
 const Work = () => (
-  <Layout title="Tiktok Management System">
+  <Layout
+    title="TikTok Management System"
+    description="TikTok Management (TTM), a SaaS by Ecomdy Media for managing TikTok ad accounts and moving funds between them. Built with Vue, Laravel and the TikTok API."
+  >
     <Container>
       <Title>
         TikTok Management (TTM) <Meta>2021-</Meta>

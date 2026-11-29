@@ -11,7 +11,10 @@ import P from '../../components/paragraph'
 import Layout from '../../components/layouts/article'
 
 const Work = () => (
-  <Layout title="Shopware 6">
+  <Layout
+    title="Laravue"
+    description="Laravue, an open-source admin dashboard combining Laravel, Vue.js and the Element UI toolkit as a full-stack starting point."
+  >
     <Container>
       <Title>
         Laravue <Meta>2020-2021</Meta>

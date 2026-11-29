@@ -5,7 +5,10 @@ import P from '../../components/paragraph'
 import Layout from '../../components/layouts/article'
 
 const Work = () => (
-  <Layout title="Shopware 6">
+  <Layout
+    title="VTV Giải Trí"
+    description="VTV Giải Trí (VTV Entertainment), the Vietnam Television app for exclusive entertainment content, later merged into VTV Go."
+  >
     <Container>
       <Title>
         VTV Giải Trí<Meta>2018-2019</Meta>

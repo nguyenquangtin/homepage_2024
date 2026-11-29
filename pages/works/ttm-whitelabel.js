@@ -11,7 +11,10 @@ import P from '../../components/paragraph'
 import Layout from '../../components/layouts/article'
 
 const Work = () => (
-  <Layout title="Tiktok Management White Label System">
+  <Layout
+    title="TikTok Management White Label System"
+    description="TTM White Label: the TikTok ads management system from Ecomdy Media, rebranded for marketing agencies that run TikTok ads for their own clients."
+  >
     <Container>
       <Title>
         TikTok Management White Label System (TTM White Label){' '}
