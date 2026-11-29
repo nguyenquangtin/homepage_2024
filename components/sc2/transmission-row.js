@@ -118,8 +118,11 @@ export const TransmissionRow = ({ post, index, isNew, isLast }) => {
 
         <Box minW={0}>
           <Flex align="center" gap={2} mb={1}>
-            <LinkOverlay href={link} isExternal>
+            {/* Coder Horizon is written in Vietnamese: lang lets screen
+                readers switch pronunciation (page itself is lang="en") */}
+            <LinkOverlay href={link} isExternal hrefLang="vi">
               <Text
+                lang="vi"
                 fontFamily="body"
                 fontWeight={500}
                 fontSize="14px"
@@ -147,6 +150,7 @@ export const TransmissionRow = ({ post, index, isNew, isLast }) => {
           </Flex>
           {contentSnippet && (
             <Text
+              lang="vi"
               fontFamily="mono"
               fontSize="11px"
               color={sc2.muted}
