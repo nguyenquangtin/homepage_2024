@@ -13,14 +13,17 @@ import {
   IoLogoTwitter,
   IoLogoInstagram,
   IoLogoGithub,
-  IoLogoRss
+  IoLogoRss,
+  IoMail
 } from 'react-icons/io5'
 import {
   LINKEDIN_URL,
   GITHUB_URL,
   TWITTER_URL,
   INSTAGRAM_URL,
-  BLOG_URL
+  BLOG_URL,
+  EMAIL,
+  EMAIL_URL
 } from '../lib/social-profile-urls'
 import Paragraph from '../components/paragraph'
 import Layout from '../components/layouts/article'
@@ -102,7 +105,8 @@ const socialLinks = [
   { icon: <IoLogoGithub />, label: '@nguyenquangtin', href: GITHUB_URL },
   { icon: <IoLogoTwitter />, label: '@nguyenquangtin', href: TWITTER_URL },
   { icon: <IoLogoInstagram />, label: '@tonytinnguyen', href: INSTAGRAM_URL },
-  { icon: <IoLogoRss />, label: 'Blog · coderhorizon.com', href: BLOG_URL }
+  { icon: <IoLogoRss />, label: 'Blog · coderhorizon.com', href: BLOG_URL },
+  { icon: <IoMail />, label: EMAIL, href: EMAIL_URL }
 ]
 
 const SECTION_LABELS = {
@@ -278,7 +282,7 @@ const Home = () => {
                   <Link
                     key={href}
                     href={href}
-                    isExternal
+                    isExternal={!href.startsWith('mailto:')}
                     _hover={{ textDecoration: 'none' }}
                   >
                     <Flex
