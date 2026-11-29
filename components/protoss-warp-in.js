@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
 import { useSiteTheme, PROTOSS_CYAN_RGB } from '../lib/site-theme-context'
+import { isFirstLoad } from '../lib/first-load-flag'
 
 // Resting state of the warp-in — also what reduced-motion users land on.
 const SETTLED = {
@@ -30,11 +31,18 @@ const ProtossWarpIn = ({ children, delay = 0 }) => {
 
   return (
     <motion.div
-      initial={{
-        opacity: 0,
-        scale: 1.04,
-        filter: 'blur(10px) brightness(2.4) saturate(1.6)'
-      }}
+      // First load: content is visible in the SSR HTML (no blank hero before
+      // hydration); only the glow flare below plays. Theme switches remount
+      // via `key` after the first load and get the full warp-in.
+      initial={
+        isFirstLoad()
+          ? false
+          : {
+              opacity: 0,
+              scale: 1.04,
+              filter: 'blur(10px) brightness(2.4) saturate(1.6)'
+            }
+      }
       animate={SETTLED}
       transition={
         still ? instant : { duration: 0.9, delay, ease: [0.16, 1, 0.3, 1] }

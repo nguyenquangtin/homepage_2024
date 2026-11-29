@@ -61,7 +61,7 @@ const Main = ({ children, router }) => {
         />
         <meta
           name="twitter:image"
-          content="https://www.nguyenquangtin.com/card.png"
+          content="https://www.nguyenquangtin.com/social-card.jpg"
         />
 
         {/* Open Graph */}
@@ -85,7 +85,13 @@ const Main = ({ children, router }) => {
         />
         <meta
           property="og:image"
-          content="https://www.nguyenquangtin.com/card.png"
+          content="https://www.nguyenquangtin.com/social-card.jpg"
+        />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta
+          property="og:image:alt"
+          content="Tony Tin Nguyen, Head of Tech Partnership at Ecomdy Media"
         />
         <meta property="og:locale" content="en_US" />
 
