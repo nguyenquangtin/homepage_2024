@@ -1,4 +1,5 @@
-import { Box, Text, Flex } from '@chakra-ui/react'
+import { Box, Text, Flex, Link } from '@chakra-ui/react'
+import { EMAIL, EMAIL_URL } from '../lib/social-profile-urls'
 import { motion } from 'framer-motion'
 import {
   KHALA_GOLD,
@@ -84,6 +85,17 @@ const Footer = () => {
         >
           ⟡ PYLON BEACON — EN TARO ADUN ⟡
         </Text>
+        {/* Direct contact line (mailto) */}
+        <Link
+          href={EMAIL_URL}
+          fontFamily="monospace"
+          fontSize="10px"
+          color={KHALA_GOLD}
+          letterSpacing="0.08em"
+          _hover={{ color: PROTOSS_CYAN }}
+        >
+          ✉ {EMAIL}
+        </Link>
         <Text
           fontFamily="monospace"
           fontSize="9px"
