@@ -12,9 +12,24 @@ import {
 } from '../components/sc2/transmission-row'
 import { PALETTES } from '../lib/site-theme-context'
 import { PROTOSS_LABELS, PLAIN_LABELS } from '../lib/protoss-terminology'
+import { BLOG_URL, NEWSLETTER_SUBSCRIBE_URL } from '../lib/social-profile-urls'
 
 const MUTED = PALETTES.sc2.muted
 const NEW_COUNT = 3
+
+const SubscribeButton = () => (
+  <Sc2Button
+    as="a"
+    href={NEWSLETTER_SUBSCRIBE_URL}
+    target="_blank"
+    rel="noopener"
+    variant="gold"
+    size="sm"
+    flexShrink={0}
+  >
+    SUBSCRIBE TO CODER HORIZON
+  </Sc2Button>
+)
 
 const Posts = ({ posts, error }) => (
   <Layout
@@ -25,6 +40,22 @@ const Posts = ({ posts, error }) => (
       <Sc2SectionHeader as="h1" mt={0} subtitle={PLAIN_LABELS.posts}>
         {PROTOSS_LABELS.posts}
       </Sc2SectionHeader>
+
+      {/* Subscribe CTA: the list only links to single issues */}
+      <Flex
+        mb={5}
+        gap={3}
+        align="center"
+        justify="space-between"
+        direction={{ base: 'column', sm: 'row' }}
+        textAlign={{ base: 'center', sm: 'left' }}
+      >
+        <Text fontSize="sm" color={MUTED}>
+          New issues on developer careers and AI, in Vietnamese, straight to
+          your inbox.
+        </Text>
+        <SubscribeButton />
+      </Flex>
 
       <Sc2Panel
         tone="cyan"
@@ -78,13 +109,14 @@ const Posts = ({ posts, error }) => (
       </Sc2Panel>
 
       <Section delay={0.2}>
-        <Flex justify="center">
+        <Flex justify="center" gap={3} wrap="wrap">
+          <SubscribeButton />
           <Sc2Button
             as="a"
-            href="https://coderhorizon.com/"
+            href={BLOG_URL}
             target="_blank"
             rel="noopener"
-            variant="gold"
+            variant="cyan"
             size="sm"
           >
             OPEN CHANNEL →
