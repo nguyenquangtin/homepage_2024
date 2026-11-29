@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion'
 import Head from 'next/head'
 import { GridItemStyle } from '../grid-item'
+import { isFirstLoad } from '../../lib/first-load-flag'
 
 const variants = {
   hidden: { opacity: 0, x: 0, y: 20 },
@@ -14,7 +15,7 @@ const Layout = ({ children, title, description }) => {
   const t = `${title} - Tony Tin Nguyen`
   return (
     <motion.article
-      initial="hidden"
+      initial={isFirstLoad() ? false : 'hidden'}
       animate="enter"
       exit="exit"
       variants={variants}

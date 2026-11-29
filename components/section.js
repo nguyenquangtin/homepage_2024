@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion'
 import { chakra, shouldForwardProp } from '@chakra-ui/react'
+import { isFirstLoad } from '../lib/first-load-flag'
 
 const StyledDiv = chakra(motion.div, {
   shouldForwardProp: prop => {
@@ -9,7 +10,7 @@ const StyledDiv = chakra(motion.div, {
 
 const Section = ({ children, delay = 0 }) => (
   <StyledDiv
-    initial={{ y: 10, opacity: 0 }}
+    initial={isFirstLoad() ? false : { y: 10, opacity: 0 }}
     animate={{ y: 0, opacity: 1 }}
     transition={{ duration: 0.8, delay }}
     mb={6}
