@@ -61,21 +61,6 @@ const Works = () => (
             product, remove captions, translate and dub into 13+ languages.
           </GridItem>
         </Section>
-
-        <Section>
-          <GridItem
-            title="Multi-Tenant Ads Platform"
-            thumbnail={thumbMultiTenantAds}
-            tier="epic"
-            status="PRIVATE BUILD"
-            tags={['TypeScript', 'Express', 'Prisma', 'PostgreSQL', 'Stripe']}
-          >
-            Multi-tenant ads platform with token-based tenant isolation, Stripe
-            billing and a Next.js partner portal.
-          </GridItem>
-        </Section>
-
-
       </SimpleGrid>
 
       <Section delay={0.05}>
@@ -111,6 +96,19 @@ const Works = () => (
             The Whitelable system for TikTok Management. You want to be a TikTok
             Agency? This is the right choice.
           </WorkGridItem>
+        </Section>
+
+        <Section>
+          <GridItem
+            title="Multi-Tenant Ads Platform"
+            thumbnail={thumbMultiTenantAds}
+            tier="epic"
+            status="PRIVATE BUILD"
+            tags={['TypeScript', 'Express', 'Prisma', 'PostgreSQL', 'Stripe']}
+          >
+            Multi-tenant ads platform with token-based tenant isolation, Stripe
+            billing and a Next.js partner portal.
+          </GridItem>
         </Section>
 
         <Section>
