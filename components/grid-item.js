@@ -123,6 +123,9 @@ const UnitCardFrame = ({
               className="grid-item-thumbnail"
               placeholder="blur"
               loading="lazy"
+              // cards render ~270-300px wide at every breakpoint; without
+              // sizes the browser fetched the 1920/3840px variants
+              sizes="(max-width: 480px) 80vw, 300px"
             />
           </Box>
 
