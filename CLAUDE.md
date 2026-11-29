@@ -18,13 +18,12 @@ No test suite is configured.
 - **Next.js 13** (Pages Router) with React 18
 - **Chakra UI v2** for components and theming
 - **Framer Motion** for page transition animations
-- **Three.js** for the interactive 3D voxel dog on the homepage
 - **Vercel Analytics** for usage tracking
 
 ## Architecture
 
 ### Pages Router structure
-All routes live in `pages/`. Dynamic subpages (e.g. individual work items) are plain files under `pages/works/` and `pages/wallpapers/` — not using Next.js dynamic routes.
+All routes live in `pages/`. Dynamic subpages (e.g. individual work items) are plain files under `pages/works/` — not using Next.js dynamic routes.
 
 ### Theme & Styling
 - Global theme defined in `lib/theme.js` — extends Chakra with custom colors, fonts, and component variants.
@@ -33,22 +32,18 @@ All routes live in `pages/`. Dynamic subpages (e.g. individual work items) are p
 
 ### Layout
 `components/layouts/main.js` is the single shared layout wrapping all pages. It renders:
-1. `NavBar` (top navigation)
-2. `LazyVoxelDog` — Three.js canvas, loaded client-side only (`ssr: false`) with a spinner fallback
+1. SC2 background layers (Protoss glow, planet horizon, psionic background, shield layer)
+2. `NavBar` (top navigation)
 3. Page content (`children`)
 4. `Footer`
 
-`_app.js` wraps everything in `<Chakra>`, `<Fonts>`, `<Payhip>` (embed script), and `<AnimatePresence>` for page transitions.
-
-### 3D Model
-`components/voxel-dog.js` renders a `.glb` model via Three.js with mouse-drag orbit. `components/voxel-dog-loader.js` is the spinner shown while it loads. The model file lives in `public/`.
+`_app.js` wraps everything in `<Chakra>`, `<SiteThemeProvider>`, `<Fonts>` and `<AnimatePresence>` for page transitions. Enter animations start settled on the first load (`lib/first-load-flag.js`) so SSR HTML is visible before hydration.
 
 ### Content pages
 - `pages/index.js` — homepage/bio
 - `pages/works.js` — works listing using `components/work.js` grid items
 - `pages/works/*.js` — individual work detail pages using `components/layouts/article.js`
 - `pages/posts.js` — blog posts (external links)
-- `pages/wallpapers/` — wallpaper gallery pages
 
 ### Deployment
 Deployed to Vercel. `vercel.json` is present for any custom config.
