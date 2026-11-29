@@ -16,7 +16,7 @@ function Website({ Component, pageProps, router }) {
   useEffect(() => markFirstLoadDone(), [])
 
   return (
-    <Chakra cookies={pageProps.cookies}>
+    <Chakra>
       <SiteThemeProvider>
         <Fonts />
         <Layout router={router}>

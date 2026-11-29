@@ -1,27 +1,20 @@
-import {
-  ChakraProvider,
-  cookieStorageManagerSSR,
-  localStorageManager
-} from '@chakra-ui/react'
+import { ChakraProvider } from '@chakra-ui/react'
 import theme from '../lib/theme'
 
-export default function Chakra({ cookies, children }) {
-  const colorModeManager =
-    typeof cookies === 'string'
-      ? cookieStorageManagerSSR(cookies)
-      : localStorageManager
+// The site is dark-only (no color-mode toggle). A fixed manager keeps pages
+// static (no per-request cookie read) and ignores any stale "light" value a
+// returning visitor may still have saved from the old toggle.
+const darkOnlyColorModeManager = {
+  type: 'localStorage',
+  ssr: true,
+  get: () => 'dark',
+  set: () => {}
+}
 
+export default function Chakra({ children }) {
   return (
-    <ChakraProvider theme={theme} colorModeManager={colorModeManager}>
+    <ChakraProvider theme={theme} colorModeManager={darkOnlyColorModeManager}>
       {children}
     </ChakraProvider>
   )
-}
-
-export async function getServerSideProps({ req }) {
-  return {
-    props: {
-      cookies: req.headers.cookie ?? ''
-    }
-  }
 }
