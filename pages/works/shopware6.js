@@ -7,6 +7,7 @@ import {
 } from '@chakra-ui/react'
 import { ExternalLinkIcon } from '@chakra-ui/icons'
 import { Title, WorkImage, Meta } from '../../components/work'
+import imgShopware6 from '../../public/images/works/shopware6.png'
 import P from '../../components/paragraph'
 import Layout from '../../components/layouts/article'
 
@@ -53,7 +54,7 @@ const Work = () => (
         </ListItem>
       </List>
 
-      <WorkImage src="/images/works/shopware6.png" alt="Shopware 6" />
+      <WorkImage src={imgShopware6} alt="Shopware 6" />
       {/* <AspectRatio maxW="640px" ratio={1.7} my={4}>
         <iframe
           src="https://www.youtube.com/embed/-qBavwqc_mY"
