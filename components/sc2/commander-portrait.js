@@ -82,7 +82,7 @@ const IdentityBlock = () => (
       letterSpacing="0.1em"
       color={sc2.muted}
     >
-      head of tech partnership · technical architect · AI agent builder
+      technical architect · AI agent builder · ex-CTO
     </Text>
 
     <Text
@@ -98,17 +98,17 @@ const IdentityBlock = () => (
     </Text>
 
     <Text mt={3} fontSize={{ base: '13px', md: '14px' }} color={sc2.text}>
-      Head of Tech Partnership at{' '}
+      I turn business needs into platform architecture and AI-agent products.
+      Most recently Head of Tech Partnership at{' '}
       <Link href="https://ecomdymedia.com/" isExternal color={KHALA_GOLD}>
         Ecomdy Media
       </Link>
-      , a TikTok Marketing Partner. I turn partner and client needs into
-      platform architecture and AI-agent products. Previously CTO, scaling an ad
-      tech platform to 8-figure annual ad spend. Co-founder of{' '}
+      , a TikTok Marketing Partner, after 3+ years as CTO scaling its ad tech
+      platform to 8-figure annual ad spend. Co-founder of{' '}
       <Link href="https://gdgmientrung.com/" isExternal color={KHALA_GOLD}>
         GDG Mien Trung
       </Link>
-      .
+      . Open to new roles and partnerships.
     </Text>
 
     <Text

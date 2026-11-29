@@ -18,7 +18,7 @@ const ACHIEVEMENTS = [
     role: 'CTO → HEAD OF TECH PARTNERSHIP',
     glow: '#aa66ff',
     feat: 'Scaled a TikTok-API ad platform to 8-figure annual ad spend',
-    years: '2022–now'
+    years: '2022–2026'
   },
   {
     name: 'NFQ Asia · Shopware',
