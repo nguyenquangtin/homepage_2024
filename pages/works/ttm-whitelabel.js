@@ -7,6 +7,7 @@ import {
 } from '@chakra-ui/react'
 import { ExternalLinkIcon } from '@chakra-ui/icons'
 import { Title, WorkImage, Meta } from '../../components/work'
+import imgTTMW from '../../public/images/works/ttm_w.png'
 import P from '../../components/paragraph'
 import Layout from '../../components/layouts/article'
 
@@ -58,7 +59,7 @@ const Work = () => (
       </List>
 
       <WorkImage
-        src="/images/works/ttm.png"
+        src={imgTTMW}
         alt="TikTok Ads Management by Ecomdy"
       />
       {/* <AspectRatio maxW="640px" ratio={1.7} my={4}>

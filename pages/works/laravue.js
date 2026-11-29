@@ -7,6 +7,7 @@ import {
 } from '@chakra-ui/react'
 import { ExternalLinkIcon } from '@chakra-ui/icons'
 import { Title, WorkImage, Meta } from '../../components/work'
+import imgLaravue from '../../public/images/works/laravue.png'
 import P from '../../components/paragraph'
 import Layout from '../../components/layouts/article'
 
@@ -53,7 +54,7 @@ const Work = () => (
         </ListItem>
       </List>
 
-      <WorkImage src="/images/works/laravue.png" alt="Laravue" />
+      <WorkImage src={imgLaravue} alt="Laravue" />
       {/* <AspectRatio maxW="640px" ratio={1.7} my={4}>
         <iframe
           src="https://www.youtube.com/embed/-qBavwqc_mY"

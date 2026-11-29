@@ -1,6 +1,7 @@
 import { Container, Link, List, ListItem, AspectRatio } from '@chakra-ui/react'
 import { ExternalLinkIcon } from '@chakra-ui/icons'
 import { Title, WorkImage, Meta } from '../../components/work'
+import imgVtv from '../../public/images/works/vtv_giaitri.png'
 import P from '../../components/paragraph'
 import Layout from '../../components/layouts/article'
 
@@ -53,7 +54,7 @@ const Work = () => (
         </ListItem>
       </List>
 
-      <WorkImage src="/images/works/vtv_giaitri.png" alt="VTV Giatri" />
+      <WorkImage src={imgVtv} alt="VTV Giatri" />
       <AspectRatio maxW="640px" ratio={1.7} my={4}>
         <iframe
           src="https://www.youtube.com/embed/QpfRsqTVwf0?si=iSvdL7BK_cuwDJGR"

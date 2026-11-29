@@ -1,4 +1,5 @@
 import NextLink from 'next/link'
+import NextImage from 'next/image'
 import { Heading, Box, Image, Link, Badge, Text } from '@chakra-ui/react'
 import {
   CHAMFER,
@@ -55,7 +56,19 @@ export const WorkImage = ({ src, alt }) => (
     mb={4}
   >
     <Box clipPath={chamferClip(CHAMFER.md - 1)} bg="rgba(10, 8, 24, 0.97)" p="2px">
-      <Image w="full" src={src} alt={alt} />
+      {/* Static imports go through next/image (resized WebP + blur
+          placeholder); plain string paths fall back to the raw file */}
+      {typeof src === 'string' ? (
+        <Image w="full" src={src} alt={alt} />
+      ) : (
+        <NextImage
+          src={src}
+          alt={alt}
+          placeholder="blur"
+          sizes="(max-width: 768px) 100vw, 720px"
+          style={{ width: '100%', height: 'auto', display: 'block' }}
+        />
+      )}
     </Box>
   </Box>
 )
