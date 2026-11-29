@@ -30,6 +30,8 @@ const Main = ({ children, router }) => {
       {/* Tags with a `key` can be overridden per page (see layouts/article.js) */}
       <Head>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
+        {/* Mobile browser bar matches the dark page background (lib/theme.js) */}
+        <meta name="theme-color" content="#05080f" />
         <meta
           key="description"
           name="description"
