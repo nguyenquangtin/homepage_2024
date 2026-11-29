@@ -65,7 +65,7 @@ const career = [
     year: '2020 to 2022',
     role: 'Technical Leader / Core Dev',
     company: 'NFQ Asia · Shopware',
-    url: 'https://nfq.asia/'
+    url: 'https://www.nfq.com/'
   },
   {
     year: '2019 to 2020',
