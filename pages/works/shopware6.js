@@ -11,7 +11,10 @@ import P from '../../components/paragraph'
 import Layout from '../../components/layouts/article'
 
 const Work = () => (
-  <Layout title="Shopware 6">
+  <Layout
+    title="Shopware 6"
+    description="Shopware 6, the open headless commerce platform on Symfony and Vue.js. Tony contributed to the Admin Panel and premium themes with the core team in Germany."
+  >
     <Container>
       <Title>
         Shopware 6<Meta>2020-2022</Meta>
