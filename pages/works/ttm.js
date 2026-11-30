@@ -18,11 +18,12 @@ const Work = () => (
   >
     <Container>
       <Title>
-        TikTok Management (TTM) <Meta>2021-</Meta>
+        TikTok Management (TTM) <Meta>2021–present</Meta>
       </Title>
       <P>
         TikTok Ads Management (TTM) is a SaaS tool for managing TikTok accounts
-        and fund management between your Ads accounts.
+        and fund management between your Ads accounts. It is still in continuous
+        development in 2026.
       </P>
       <List ml={4} my={4}>
         <ListItem>
