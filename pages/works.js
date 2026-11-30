@@ -79,22 +79,23 @@ const Works = () => (
             title="TikTok Management"
             thumbnail={thumbTTM}
             tier="legendary"
-            tags={['Vue', 'Laravel', 'TikTok API', 'SaaS']}
+            tags={['Vue', 'Node.js', 'TikTok API', 'SaaS']}
           >
-            A SaaS tool for managing TikTok accounts and Fund management
+            A SaaS tool for managing TikTok ad accounts and moving funds between
+            them.
           </WorkGridItem>
         </Section>
 
         <Section>
           <WorkGridItem
             id="ttm-whitelabel"
-            title="TikTok Management Whitelabel"
+            title="TikTok Management White Label"
             thumbnail={thumbTTMW}
             tier="legendary"
-            tags={['Vue', 'Laravel', 'Whitelabel']}
+            tags={['Vue', 'Node.js', 'White label']}
           >
-            The Whitelable system for TikTok Management. You want to be a TikTok
-            Agency? This is the right choice.
+            TikTok Management rebranded for marketing agencies that run TikTok
+            ads for their own clients.
           </WorkGridItem>
         </Section>
 
@@ -162,10 +163,10 @@ const Works = () => (
             thumbnail={thumbShopware6}
             title="Shopware 6"
             tier="epic"
-            tags={['PHP', 'Symfony', 'Vue 3', 'OSS']}
+            tags={['PHP', 'Symfony', 'Vue 2', 'OSS']}
           >
-            Shopware 6 is an open headless commerce platform powered by Symfony
-            7 and Vue.js 3.
+            Contributed to the Admin Panel and premium themes of the open
+            headless commerce platform, with the core team in Germany.
           </WorkGridItem>
         </Section>
         <Section delay={0.3}>
@@ -176,8 +177,8 @@ const Works = () => (
             tier="epic"
             tags={['Laravel', 'Vue', 'Element', 'OSS']}
           >
-            Laravue is a beautiful dashboard combination of Laravel, Vue.js and
-            the UI toolkit Element a.
+            Open-source admin dashboard on Laravel, Vue.js and Element UI. Tony
+            was a contributor.
           </WorkGridItem>
         </Section>
       </SimpleGrid>
@@ -195,12 +196,12 @@ const Works = () => (
           <WorkGridItem
             id="vtv_giaitri"
             thumbnail={thumbVtve}
-            title="VTV GiaiTri"
+            title="VTV Giải Trí"
             tier="rare"
-            tags={['Web', 'Media', '2014']}
+            tags={['Web', 'Mobile', 'Media', '2018']}
           >
-            VTV Entertainment is an application that provides exclusive
-            entertainment content from Vietnam Television Station.
+            Vietnam Television&apos;s entertainment app. Tony led product and
+            frontend at Dotmark Connect (ADT Group).
           </WorkGridItem>
         </Section>
       </SimpleGrid>
