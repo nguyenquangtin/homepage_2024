@@ -1,11 +1,10 @@
 import { forwardRef } from 'react'
 import NextLink from 'next/link'
-import { Box, Link, MenuItem } from '@chakra-ui/react'
+import { Link, MenuItem } from '@chakra-ui/react'
 import {
   PROTOSS_CYAN,
   PROTOSS_CYAN_RGB,
   PROTOSS_CYAN_BRIGHT,
-  PROTOSS_BRONZE,
   PROTOSS_NAVY_RAISED,
   PROTOSS_GOLD_LIGHT_RGB,
   CHAMFER,
@@ -22,8 +21,8 @@ export const focusRing = {
 
 const ACTIVE_SHADOW = `inset 0 2px 0 rgba(${PROTOSS_CYAN_RGB}, .9), inset 0 0 24px rgba(${PROTOSS_CYAN_RGB}, .18), 0 0 14px rgba(${PROTOSS_CYAN_RGB}, .25)`
 
-// LotV pass: chamfered tab. Inactive = bronze hairline + dim gold text;
-// hover = gold fill + cyan glow + scan sweep; active = raised navy block.
+// LotV pass: chamfered tab. Inactive = dim gold text;
+// hover = cursor only; active = raised navy block.
 export const LinkItem = ({ href, path, target, children, ...props }) => {
   const active = path === href
   return (
@@ -31,9 +30,6 @@ export const LinkItem = ({ href, path, target, children, ...props }) => {
       as={NextLink}
       href={href}
       scroll={false}
-      className="protoss-scan-host"
-      position="relative"
-      overflow="hidden"
       display="flex"
       alignItems="center"
       h="100%"
@@ -48,30 +44,17 @@ export const LinkItem = ({ href, path, target, children, ...props }) => {
       // inactive tabs: light gold @0.7 ≈ 8:1 on the navy bar; 0.5 khala gold
       // measured ~3.5:1, under AA for 14px bold (LotV pass)
       color={active ? '#ffffff' : `rgba(${PROTOSS_GOLD_LIGHT_RGB}, 0.7)`}
-      borderBottom={active ? 'none' : `1px solid ${PROTOSS_BRONZE}`}
       boxShadow={active ? ACTIVE_SHADOW : 'none'}
       textShadow={active ? `0 0 12px rgba(${PROTOSS_CYAN_RGB}, .8)` : 'none'}
-      _hover={{
-        textDecoration: 'none',
-        bg: active ? undefined : `rgba(${KHALA_GOLD_RGB}, 0.08)`,
-        color: active ? '#ffffff' : PROTOSS_CYAN_BRIGHT,
-        textShadow: `0 0 10px rgba(${PROTOSS_CYAN_RGB}, 0.6)`
-      }}
+      // hover only swaps the cursor: no underline, fill, glow or sweep
+      cursor="pointer"
+      _hover={{ textDecoration: 'none' }}
       _focusVisible={focusRing}
       transition="all 0.15s"
       target={target}
       {...props}
     >
       {children}
-      {/* one-shot cyan sweep, decorative, never intercepts clicks */}
-      <Box
-        as="span"
-        className="protoss-scan"
-        aria-hidden="true"
-        pointerEvents="none"
-        position="absolute"
-        inset={0}
-      />
     </Link>
   )
 }
