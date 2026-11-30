@@ -31,7 +31,7 @@ const Work = () => (
         <ListItem>
           <Meta>Website</Meta>
           <Link href="https://vtvgo.vn/" isExternal>
-            https://vtvgo.vn/ <ExternalLinkIcon mx="2px" />
+            vtvgo.vn <ExternalLinkIcon mx="2px" />
           </Link>
         </ListItem>
 
