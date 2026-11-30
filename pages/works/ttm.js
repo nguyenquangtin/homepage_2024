@@ -14,7 +14,7 @@ import Layout from '../../components/layouts/article'
 const Work = () => (
   <Layout
     title="TikTok Management System"
-    description="TikTok Management (TTM), a SaaS by Ecomdy Media for managing TikTok ad accounts and moving funds between them. Built with Vue, Laravel and the TikTok API."
+    description="TikTok Management (TTM), a SaaS by Ecomdy Media for managing TikTok ad accounts and moving funds between them. Built with Node.js, Vue.js and the TikTok API."
   >
     <Container>
       <Title>
@@ -25,13 +25,6 @@ const Work = () => (
         and fund management between your Ads accounts.
       </P>
       <List ml={4} my={4}>
-        <ListItem>
-          <Meta>Product Info Website</Meta>
-          <Link href="https://ecomdymedia.com/ecomdy-platform">
-            https://ecomdymedia.com/ecomdy-platform{' '}
-            <ExternalLinkIcon mx="2px" />
-          </Link>
-        </ListItem>
         <ListItem>
           <Meta>Website</Meta>
           <Link href="https://tiktok.ecomdymedia.com/">
@@ -46,7 +39,7 @@ const Work = () => (
         <ListItem>
           <Meta>Stack</Meta>
           <span>
-            NodeJs, Vue.js, Stripe, TikTok API, Docker, Kubernetes, Nginx
+            Node.js, Vue.js, Stripe, TikTok API, Docker, Kubernetes, Nginx
           </span>
         </ListItem>
         <ListItem>
@@ -58,10 +51,7 @@ const Work = () => (
         </ListItem>
       </List>
 
-      <WorkImage
-        src={imgTTM}
-        alt="TikTok Ads Management by Ecomdy"
-      />
+      <WorkImage src={imgTTM} alt="TikTok Ads Management by Ecomdy" />
       {/* <AspectRatio maxW="640px" ratio={1.7} my={4}>
         <iframe
           src="https://www.youtube.com/embed/-qBavwqc_mY"

@@ -26,8 +26,8 @@ const Work = () => (
         worldwide community of developers, agencies and merchants.
       </P>
       <P>
-        Tony used to contribute to the Admin Panel and some premium themes for
-        Shopware 6 while working with the Core team in Schöppingen, German.
+        Tony contributed to the Admin Panel and some premium themes for Shopware
+        6 while working with the Core team in Schöppingen, Germany.
       </P>
       <List ml={4} my={4}>
         <ListItem>
@@ -50,7 +50,7 @@ const Work = () => (
         </ListItem>
         <ListItem>
           <Meta>Stack</Meta>
-          <span>Symfony 7, Vue.js 3</span>
+          <span>PHP, Symfony 5, Vue.js 2</span>
         </ListItem>
       </List>
 
