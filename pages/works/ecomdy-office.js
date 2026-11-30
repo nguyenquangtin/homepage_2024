@@ -17,8 +17,9 @@ const Work = () => (
       </Title>
       <P>
         A personal project: an interactive 3D model of the Ecomdy Media office
-        at 55 Le Quang Hoa, Da Nang. Orbit, zoom and click through each floor,
-        the rooftop, the front yard with its koi pond and the event courtyard.
+        at 55 Le Quang Hoa, Hoa Xuan, Da Nang, Vietnam. Orbit, zoom and click
+        through each floor, the rooftop, the front yard with its koi pond and
+        the event courtyard.
       </P>
       <P>
         It also includes night mode, an event layout, a Mid-Autumn theme and
