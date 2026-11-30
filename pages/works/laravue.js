@@ -25,18 +25,11 @@ const Work = () => (
         combination of Laravel, Vue.js and the UI toolkit Element.
       </P>
       <P>
-        It is inspired by vue-element-admin with our love on top of that. With
-        the the Laravel framework for the backend and Vue.js for the frontend,
-        Laravue aims to be a full-stack solution.
+        Inspired by vue-element-admin, it uses Laravel for the backend and
+        Vue.js for the frontend as a full-stack starting point. Tony was an
+        open-source contributor to the project.
       </P>
       <List ml={4} my={4}>
-        <ListItem>
-          <Meta>Website</Meta>
-          <Link href="https://doc.laravue.dev/">
-            https://doc.laravue.dev/ <ExternalLinkIcon mx="2px" />
-          </Link>
-        </ListItem>
-
         <ListItem>
           <Meta>Source code</Meta>
           <Link href="https://github.com/tuandm/laravue">

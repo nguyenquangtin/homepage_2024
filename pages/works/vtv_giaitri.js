@@ -30,8 +30,8 @@ const Work = () => (
       <List ml={4} my={4}>
         <ListItem>
           <Meta>Website</Meta>
-          <Link href="https://doc.laravue.dev/">
-            https://doc.laravue.dev/ <ExternalLinkIcon mx="2px" />
+          <Link href="https://vtvgo.vn/" isExternal>
+            https://vtvgo.vn/ <ExternalLinkIcon mx="2px" />
           </Link>
         </ListItem>
 
@@ -54,7 +54,7 @@ const Work = () => (
         </ListItem>
       </List>
 
-      <WorkImage src={imgVtv} alt="VTV Giatri" />
+      <WorkImage src={imgVtv} alt="VTV Giải Trí" />
       <AspectRatio maxW="640px" ratio={1.7} my={4}>
         <iframe
           src="https://www.youtube.com/embed/QpfRsqTVwf0?si=iSvdL7BK_cuwDJGR"

@@ -26,13 +26,6 @@ const Work = () => (
       </P>
       <List ml={4} my={4}>
         <ListItem>
-          <Meta>Product Info Website</Meta>
-          <Link href="https://ecomdymedia.com/ecomdy-platform">
-            https://ecomdymedia.com/ecomdy-platform{' '}
-            <ExternalLinkIcon mx="2px" />
-          </Link>
-        </ListItem>
-        <ListItem>
           <Meta>Website</Meta>
           <Link href="https://tiktok.ecomdymedia.com/">
             https://tiktok.ecomdymedia.com <ExternalLinkIcon mx="2px" />
@@ -58,10 +51,7 @@ const Work = () => (
         </ListItem>
       </List>
 
-      <WorkImage
-        src={imgTTMW}
-        alt="TikTok Ads Management by Ecomdy"
-      />
+      <WorkImage src={imgTTMW} alt="TikTok Ads Management by Ecomdy" />
       {/* <AspectRatio maxW="640px" ratio={1.7} my={4}>
         <iframe
           src="https://www.youtube.com/embed/-qBavwqc_mY"
