@@ -1,10 +1,14 @@
 import NextLink from 'next/link'
 import { Box, Flex, Heading, Link, Text } from '@chakra-ui/react'
 import CommanderFrame, { PortraitSlot } from './commander-portrait-frame'
-import { IoLogoLinkedin, IoMail } from 'react-icons/io5'
+import { IoDocumentText, IoLogoLinkedin, IoMail } from 'react-icons/io5'
 import Sc2Button from './sc2-button'
 import { PROTOSS_LABELS } from '../../lib/protoss-terminology'
-import { EMAIL_URL, LINKEDIN_URL } from '../../lib/social-profile-urls'
+import {
+  CV_URL,
+  EMAIL_URL,
+  LINKEDIN_URL
+} from '../../lib/social-profile-urls'
 import {
   PALETTES,
   KHALA_GOLD,
@@ -170,6 +174,16 @@ const CommanderPortrait = () => (
         leftIcon={<IoMail />}
       >
         Email me
+      </Sc2Button>
+      <Sc2Button
+        as="a"
+        href={CV_URL}
+        target="_blank"
+        rel="noopener"
+        variant="cyan"
+        leftIcon={<IoDocumentText />}
+      >
+        Download CV
       </Sc2Button>
       <Sc2Button as={NextLink} href="/works" scroll={false} variant="cyan">
         {PROTOSS_LABELS.viewPortfolio}

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Tony Tin Nguyen - CV</title>
+<style>
+  /* Harvard OCS resume conventions: serif, centred header, ruled section
+     heads, organisation left / location right, italic title / dates */
+  @page { size: Letter; margin: 0.36in 0.5in; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Times New Roman", Times, serif; font-size: 9.6pt; line-height: 1.16; color: #000;
+         /* no ligatures: keeps "Officer" etc. intact in the PDF text layer for ATS parsing */
+         font-variant-ligatures: none; font-feature-settings: "liga" 0, "clig" 0; }
+  header { text-align: center; margin-bottom: 4pt; }
+  h1 { font-size: 16pt; margin: 0 0 1pt; letter-spacing: 0.02em; }
+  .contact { font-size: 9.6pt; }
+  .contact a { color: #000; text-decoration: none; }
+  .summary { margin: 4pt 0 0; text-align: justify; }
+  h2 { font-size: 10pt; text-transform: uppercase; letter-spacing: 0.06em; text-align: center;
+       border-bottom: 0.75pt solid #000; padding-bottom: 1pt; margin: 5pt 0 2.5pt; }
+  .entry { margin-bottom: 3pt; break-inside: avoid; }
+  .row { display: flex; justify-content: space-between; gap: 10pt; }
+  .org { font-weight: bold; }
+  .title { font-style: italic; }
+  ul { margin: 0.5pt 0 0; padding-left: 14pt; }
+  li { margin: 0.3pt 0; }
+  .sub { margin-top: 1.5pt; }
+  p.line { margin: 1pt 0; }
+</style></head>
+<body>
+<header>
+  <h1>TONY TIN NGUYEN</h1>
+  <div class="contact">Da Nang, Vietnam &bull; <a href="mailto:nguyenquangtin@gmail.com">nguyenquangtin@gmail.com</a> &bull; <a href="https://www.linkedin.com/in/tonytinnguyen">linkedin.com/in/tonytinnguyen</a> &bull; <a href="https://www.nguyenquangtin.com">nguyenquangtin.com</a></div>
+</header>
+<p class="summary">Technical architect and former CTO, 19+ years across Vietnam and Singapore. Led 20+ engineers and scaled three SaaS products to 80,000+ users as annual ad spend grew from $200K to eight figures; delivered streaming at 298K peak concurrent users. Builds multi-tenant API platforms and AI-agent products.</p>
+
+<h2>Experience</h2>
+
+<div class="entry">
+  <div class="row"><span><span class="org">ECOMDY MEDIA</span>, TikTok certified Marketing Partner, Southeast Asia</span><span>Da Nang, Vietnam</span></div>
+  <div class="row sub"><span class="title">Head of Tech Partnership &amp; Platform Solutions</span><span>Jan 2026 &ndash; Nov 2026</span></div>
+  <ul>
+    <li>Architected and shipped a white-label multi-tenant API platform with Stripe usage-based billing, letting partners launch AI-powered advertising products without rebuilding auth, billing or tenant isolation.</li>
+    <li>Led Ecomdy Marketing API: a B2B platform wrapping TikTok Symphony for AI dubbing and video generation for APAC agencies (TypeScript SDK, OAuth2).</li>
+  </ul>
+  <div class="row sub"><span class="title">Chief Technology Officer</span><span>Sep 2022 &ndash; Jan 2026</span></div>
+  <ul>
+    <li>Set technical direction across backend, frontend, mobile and DevOps for TikTok Management, Pody.ai and Sell-grow.ai, scaling from zero to 80,000+ users globally.</li>
+    <li>Owned architecture and roadmap while annual ad spend through the platforms grew from $200K to eight figures by 2025.</li>
+    <li>Led and managed 20+ engineers: hiring, 1-on-1s, performance reviews, growing engineers into technical leads.</li>
+    <li>Brought AI into products (AI video production, AI-assisted ads automation) and led an AI agent rollout across company operations.</li>
+  </ul>
+</div>
+
+<div class="entry">
+  <div class="row"><span class="org">NFQ ASIA (SHOPWARE)</span><span>Da Nang, Vietnam</span></div>
+  <div class="row"><span class="title">Frontend Technical Leader / Core Developer</span><span>Jan 2020 &ndash; Sep 2022</span></div>
+  <ul>
+    <li>Led the Shopware 6 core team in Da Nang with the German core team; built admin features and premium storefront themes (PHP, Symfony, Vue.js).</li>
+  </ul>
+</div>
+
+<div class="entry">
+  <div class="row"><span class="org">YLINKEE</span><span>Da Nang, Vietnam</span></div>
+  <div class="row"><span class="title">Technical Leader</span><span>Aug 2019 &ndash; Jan 2020</span></div>
+  <ul>
+    <li>Took Xetot, a used-car marketplace, from concept to App Store and Google Play in 2 months (React Native, Node.js, MongoDB), with CI/CD from day one.</li>
+  </ul>
+</div>
+
+<div class="entry">
+  <div class="row"><span><span class="org">DOTMARK CONNECT</span>, subsidiary of ADT Group Holdings</span><span>Ho Chi Minh City, Vietnam</span></div>
+  <div class="row"><span class="title">Tech Lead / Product Manager (promoted from Senior Developer)</span><span>Feb 2017 &ndash; Aug 2019</span></div>
+  <ul>
+    <li>Led product and frontend for ZAZU, a national internet TV platform peaking at 298,000 concurrent users, and the VTV Gi&#7843;i Tr&iacute; app launch.</li>
+  </ul>
+</div>
+
+<div class="entry">
+  <div class="row"><span class="org">WEBPUPPIES</span><span>Singapore &amp; Da Nang</span></div>
+  <div class="row"><span class="title">Branch Manager, Vietnam (2014&ndash;17); Senior Interactive Developer, Singapore (2010&ndash;14)</span><span>Apr 2010 &ndash; Feb 2017</span></div>
+  <ul>
+    <li>Founded and led the Vietnam branch (team of 5); delivered platforms for BreadTalk Group brands (Din Tai Fung, Toast Box, Food Republic) and CooperVision APAC.</li>
+  </ul>
+</div>
+
+<div class="entry">
+  <div class="row"><span><span class="org">EARLIER ROLES</span> &ndash; Clearpath, Success Software, Tien Hoang: full-stack C# .NET, Java, PHP</span><span>Jun 2006 &ndash; Feb 2010</span></div>
+</div>
+
+<h2>Selected Projects</h2>
+<p class="line"><b>TikTok Management (TTM)</b>, Ecomdy, 2021 &ndash; SaaS for managing TikTok ad accounts and moving funds between them, later offered as a white-label system for marketing agencies (Node.js, Vue.js, Stripe, TikTok API, Docker, Kubernetes).</p>
+<p class="line"><b>Pody.ai</b>, Ecomdy &ndash; AI video ads SaaS: remakes winning TikTok ads with a user&rsquo;s own product, removes captions, and translates and dubs into 13+ languages.</p>
+<p class="line"><b>Agent Console</b>, personal, 2026 &ndash; self-hosted AI coding agent runner: tickets from any device run Claude Code headless against a scoped repo and stream logs to a web console (Next.js, Node.js, SQLite, Tailscale).</p>
+
+<h2>Education &amp; Certifications</h2>
+<div class="row"><span><b>University of Greenwich</b> &ndash; BTech Computer Science, First Class Honours</span><span>2019</span></div>
+<div class="row"><span><b>Aptech</b> &ndash; Advanced Diploma in Computer Software Engineering</span><span>2007</span></div>
+<div class="row"><span><b>Anthropic</b> &ndash; Claude Partner Badge (Claude Code); Claude Code in Action; Claude 101</span><span>2026</span></div>
+
+<h2>Leadership &amp; Community</h2>
+<p class="line"><b>GDG Mien Trung</b> &ndash; <span class="title">Co-founder</span> (2015), Google Developer Group for Central Vietnam: DevFest and Google I/O Extended for 700+ developers yearly.</p>
+<p class="line"><b>AI Riser Vietnam 2026</b> &ndash; <span class="title">Judge</span>; mentor to 50+ hackathon teams. <b>Coder Horizon</b> &ndash; <span class="title">Author</span>, 60+ newsletter issues on developer careers and AI (in Vietnamese).</p>
+
+<h2>Skills</h2>
+<p class="line"><b>Architecture &amp; leadership:</b> microservices, event-driven systems, multi-tenant SaaS, API design, non-functional requirements, SDLC ownership, build vs buy, hiring and mentoring</p>
+<p class="line"><b>Technical:</b> Node.js, TypeScript, React, Next.js, Vue.js, React Native, PHP (Symfony), Python (Django), PostgreSQL, MongoDB, Redis, Elasticsearch, RabbitMQ, Google Cloud, Docker, CI/CD, Stripe, OAuth2, TikTok Marketing API</p>
+<p class="line"><b>Applied AI:</b> AI agents, LLM-powered products, AI video generation, Claude Code, MCP &nbsp;&bull;&nbsp; <b>Languages:</b> English (fluent), Vietnamese (native)</p>
+</body></html>
