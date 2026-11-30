@@ -74,9 +74,9 @@ const career = [
     url: 'https://www.facebook.com/Ylinkee/'
   },
   {
-    year: '2018 to 2019',
+    year: '2017 to 2019',
     role: 'Tech Lead / Product Manager',
-    company: 'Dotmark Connect',
+    company: 'Dotmark Connect · ADT Group (ZAZU, VTV Giải Trí)',
     url: null
   },
   {
