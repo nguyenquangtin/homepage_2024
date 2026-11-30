@@ -1,10 +1,10 @@
 import NextLink from 'next/link'
 import { Box, Flex, Heading, Link, Text } from '@chakra-ui/react'
 import CommanderFrame, { PortraitSlot } from './commander-portrait-frame'
-import { IoLogoLinkedin } from 'react-icons/io5'
+import { IoLogoLinkedin, IoMail } from 'react-icons/io5'
 import Sc2Button from './sc2-button'
 import { PROTOSS_LABELS } from '../../lib/protoss-terminology'
-import { LINKEDIN_URL } from '../../lib/social-profile-urls'
+import { EMAIL_URL, LINKEDIN_URL } from '../../lib/social-profile-urls'
 import {
   PALETTES,
   KHALA_GOLD,
@@ -128,8 +128,9 @@ const IdentityBlock = () => (
       wrap="wrap"
       justify={{ base: 'center', md: 'flex-start' }}
     >
-      <StatusChip color="#ffcc00" label="ENERGIZED" />
-      <StatusChip color="#30d860" label="DANANG, VIETNAM" dot />
+      {/* Availability first: what recruiters and partners scan for */}
+      <StatusChip color="#30d860" label="OPEN TO ROLES" dot />
+      <StatusChip color={PROTOSS_CYAN} label="DANANG, VIETNAM" />
     </Flex>
   </Box>
 )
@@ -161,6 +162,14 @@ const CommanderPortrait = () => (
         leftIcon={<IoLogoLinkedin />}
       >
         Connect on LinkedIn
+      </Sc2Button>
+      <Sc2Button
+        as="a"
+        href={EMAIL_URL}
+        variant="cyan"
+        leftIcon={<IoMail />}
+      >
+        Email me
       </Sc2Button>
       <Sc2Button as={NextLink} href="/works" scroll={false} variant="cyan">
         {PROTOSS_LABELS.viewPortfolio}
