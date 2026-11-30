@@ -13,7 +13,7 @@ import Layout from '../../components/layouts/article'
 
 const Work = () => (
   <Layout
-    title="TikTok Management System"
+    title="TikTok Management (TTM)"
     description="TikTok Management (TTM), a SaaS by Ecomdy Media for managing TikTok ad accounts and moving funds between them. Built with Node.js, Vue.js and the TikTok API."
   >
     <Container>
@@ -28,7 +28,7 @@ const Work = () => (
       <List ml={4} my={4}>
         <ListItem>
           <Meta>Website</Meta>
-          <Link href="https://tiktok.ecomdymedia.com/">
+          <Link href="https://tiktok.ecomdymedia.com/" isExternal>
             tiktok.ecomdymedia.com <ExternalLinkIcon mx="2px" />
           </Link>
         </ListItem>
@@ -45,7 +45,10 @@ const Work = () => (
         </ListItem>
         <ListItem>
           <Meta>Features</Meta>
-          <Link href="https://www.tiktok.com/business/en-US/inspiration/ecomdy-media">
+          <Link
+            href="https://www.tiktok.com/business/en-US/inspiration/ecomdy-media"
+            isExternal
+          >
             Ecomdy Media | TikTok for Business Case Study
             <ExternalLinkIcon mx="2px" />
           </Link>

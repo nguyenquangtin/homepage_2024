@@ -13,13 +13,12 @@ import Layout from '../../components/layouts/article'
 
 const Work = () => (
   <Layout
-    title="TikTok Management White Label System"
+    title="TikTok Management White Label"
     description="TTM White Label: the TikTok ads management system from Ecomdy Media, rebranded for marketing agencies that run TikTok ads for their own clients."
   >
     <Container>
       <Title>
-        TikTok Management White Label System (TTM White Label){' '}
-        <Meta>2022–present</Meta>
+        TikTok Management White Label <Meta>2022–present</Meta>
       </Title>
       <P>
         TikTok Management rebranded for marketing agencies that run TikTok ads
@@ -29,7 +28,7 @@ const Work = () => (
       <List ml={4} my={4}>
         <ListItem>
           <Meta>Website</Meta>
-          <Link href="https://tiktok.ecomdymedia.com/">
+          <Link href="https://tiktok.ecomdymedia.com/" isExternal>
             tiktok.ecomdymedia.com <ExternalLinkIcon mx="2px" />
           </Link>
         </ListItem>
@@ -46,7 +45,10 @@ const Work = () => (
         </ListItem>
         <ListItem>
           <Meta>Features</Meta>
-          <Link href="https://www.tiktok.com/business/en-US/inspiration/ecomdy-media">
+          <Link
+            href="https://www.tiktok.com/business/en-US/inspiration/ecomdy-media"
+            isExternal
+          >
             Ecomdy Media | TikTok for Business Case Study
             <ExternalLinkIcon mx="2px" />
           </Link>

@@ -1,4 +1,4 @@
-import { Container, Link, List, ListItem, AspectRatio } from '@chakra-ui/react'
+import { Container, Link, List, ListItem } from '@chakra-ui/react'
 import { ExternalLinkIcon } from '@chakra-ui/icons'
 import { Title, WorkImage, Meta } from '../../components/work'
 import imgVtv from '../../public/images/works/vtv_giaitri.png'
@@ -12,20 +12,17 @@ const Work = () => (
   >
     <Container>
       <Title>
-        VTV Giải Trí<Meta>2018-2019</Meta>
+        VTV Giải Trí <Meta>2018–2019</Meta>
       </Title>
       <P>
-        VTV Entertainment is an application that provides exclusive
-        entertainment content from Vietnam Television Station. With the latest
-        flat design interface, Full HD standard transmission technology, daily
-        updated content, optimized for each individual and device, suitable for
-        all ages; VTV Entertainment promises to bring the audience interesting
-        experiences.
+        VTV Giải Trí (VTV Entertainment) was Vietnam Television&apos;s app for
+        its entertainment shows, dramas and exclusive content, on the web, iOS,
+        Android and Samsung Tizen smart TVs.
       </P>
-
       <P>
-        In 2023, VTV Entertainment was merged into VTV Go - Vietnamese National
-        Television&apos;s official application.
+        Tony led product and frontend for the app at Dotmark Connect (ADT
+        Group). In 2023 it was merged into VTV Go, Vietnam Television&apos;s
+        official app.
       </P>
       <List ml={4} my={4}>
         <ListItem>
@@ -37,7 +34,10 @@ const Work = () => (
 
         <ListItem>
           <Meta>Youtube</Meta>
-          <Link href="https://www.youtube.com/channel/UCuJ5k3GndbHnXLYyiIR6Z8Q">
+          <Link
+            href="https://www.youtube.com/channel/UCuJ5k3GndbHnXLYyiIR6Z8Q"
+            isExternal
+          >
             VTV Giải Trí Official <ExternalLinkIcon mx="2px" />
           </Link>
         </ListItem>
@@ -55,15 +55,6 @@ const Work = () => (
       </List>
 
       <WorkImage src={imgVtv} alt="VTV Giải Trí" />
-      <AspectRatio maxW="640px" ratio={1.7} my={4}>
-        <iframe
-          src="https://www.youtube.com/embed/QpfRsqTVwf0?si=iSvdL7BK_cuwDJGR"
-          title="YouTube video player"
-          frameBorder="0"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-          allowFullScreen
-        ></iframe>
-      </AspectRatio>
     </Container>
   </Layout>
 )
