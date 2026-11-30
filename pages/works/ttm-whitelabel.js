@@ -19,10 +19,11 @@ const Work = () => (
     <Container>
       <Title>
         TikTok Management White Label System (TTM White Label){' '}
-        <Meta>2022-</Meta>
+        <Meta>2022–present</Meta>
       </Title>
       <P>
         TikTok Ads Management White label System for other marketing agencies.
+        It is still in continuous development in 2026.
       </P>
       <List ml={4} my={4}>
         <ListItem>

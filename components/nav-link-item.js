@@ -24,7 +24,8 @@ const ACTIVE_SHADOW = `inset 0 2px 0 rgba(${PROTOSS_CYAN_RGB}, .9), inset 0 0 24
 // LotV pass: chamfered tab. Inactive = dim gold text;
 // hover = cursor only; active = raised navy block.
 export const LinkItem = ({ href, path, target, children, ...props }) => {
-  const active = path === href
+  // a section tab stays active on its sub-pages (e.g. /works/ttm)
+  const active = path === href || path?.startsWith(`${href}/`)
   return (
     <Link
       as={NextLink}
