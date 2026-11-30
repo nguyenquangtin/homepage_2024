@@ -21,9 +21,9 @@ const Work = () => (
         Shopware 6<Meta>2020-2022</Meta>
       </Title>
       <P>
-        Shopware 6 is an open headless commerce platform powered by Symfony 7
-        and Vue.js 3 that is used by thousands of shops and supported by a huge,
-        worldwide community of developers, agencies and merchants.
+        Shopware 6 is an open headless commerce platform, now powered by Symfony
+        7 and Vue.js 3, that is used by thousands of shops and supported by a
+        huge, worldwide community of developers, agencies and merchants.
       </P>
       <P>
         Tony contributed to the Admin Panel and some premium themes for Shopware
@@ -33,14 +33,14 @@ const Work = () => (
         <ListItem>
           <Meta>Website</Meta>
           <Link href="https://www.shopware.com/en/">
-            https://www.shopware.com/ <ExternalLinkIcon mx="2px" />
+            shopware.com <ExternalLinkIcon mx="2px" />
           </Link>
         </ListItem>
 
         <ListItem>
           <Meta>Source code</Meta>
           <Link href="https://github.com/shopware/shopware">
-            https://github.com/shopware/shopware <ExternalLinkIcon mx="2px" />
+            github.com/shopware/shopware <ExternalLinkIcon mx="2px" />
           </Link>
         </ListItem>
 

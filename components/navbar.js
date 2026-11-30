@@ -118,10 +118,18 @@ const Navbar = props => {
                 fontSize="sm"
                 py={1}
               >
-                <MobileMenuItem href="/">About</MobileMenuItem>
-                <MobileMenuItem href="/works">Works</MobileMenuItem>
-                <MobileMenuItem href="/posts">Blog</MobileMenuItem>
-                <MobileMenuItem href="/battle">Battle</MobileMenuItem>
+                <MobileMenuItem href="/" path={path}>
+                  About
+                </MobileMenuItem>
+                <MobileMenuItem href="/works" path={path}>
+                  Works
+                </MobileMenuItem>
+                <MobileMenuItem href="/posts" path={path}>
+                  Blog
+                </MobileMenuItem>
+                <MobileMenuItem href="/battle" path={path}>
+                  Battle
+                </MobileMenuItem>
               </MenuList>
             </Menu>
           </Box>

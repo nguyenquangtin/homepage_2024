@@ -29,7 +29,7 @@ const Work = () => (
         <ListItem>
           <Meta>Website</Meta>
           <Link href="https://ecomdy-office.vercel.app/" isExternal>
-            https://ecomdy-office.vercel.app/ <ExternalLinkIcon mx="2px" />
+            ecomdy-office.vercel.app <ExternalLinkIcon mx="2px" />
           </Link>
         </ListItem>
         <ListItem>

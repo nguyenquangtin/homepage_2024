@@ -22,14 +22,15 @@ const Work = () => (
         <Meta>2022–present</Meta>
       </Title>
       <P>
-        TikTok Ads Management White label System for other marketing agencies.
-        It is still in continuous development in 2026.
+        TikTok Management rebranded for marketing agencies that run TikTok ads
+        for their own clients, under their own name. It is still in continuous
+        development in 2026.
       </P>
       <List ml={4} my={4}>
         <ListItem>
           <Meta>Website</Meta>
           <Link href="https://tiktok.ecomdymedia.com/">
-            https://tiktok.ecomdymedia.com <ExternalLinkIcon mx="2px" />
+            tiktok.ecomdymedia.com <ExternalLinkIcon mx="2px" />
           </Link>
         </ListItem>
 

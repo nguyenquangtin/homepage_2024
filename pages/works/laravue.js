@@ -33,7 +33,7 @@ const Work = () => (
         <ListItem>
           <Meta>Source code</Meta>
           <Link href="https://github.com/tuandm/laravue">
-            https://github.com/tuandm/laravue <ExternalLinkIcon mx="2px" />
+            github.com/tuandm/laravue <ExternalLinkIcon mx="2px" />
           </Link>
         </ListItem>
 

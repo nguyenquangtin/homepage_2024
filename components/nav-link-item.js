@@ -23,14 +23,19 @@ const ACTIVE_SHADOW = `inset 0 2px 0 rgba(${PROTOSS_CYAN_RGB}, .9), inset 0 0 24
 
 // LotV pass: chamfered tab. Inactive = dim gold text;
 // hover = cursor only; active = raised navy block.
+// A section is current on its own page and its sub-pages (e.g. /works/ttm);
+// "/" only matches the homepage itself.
+export const isCurrentSection = (href, path = '') =>
+  path === href || (href !== '/' && path.startsWith(`${href}/`))
+
 export const LinkItem = ({ href, path, target, children, ...props }) => {
-  // a section tab stays active on its sub-pages (e.g. /works/ttm)
-  const active = path === href || path?.startsWith(`${href}/`)
+  const active = isCurrentSection(href, path)
   return (
     <Link
       as={NextLink}
       href={href}
       scroll={false}
+      aria-current={active ? 'page' : undefined}
       display="flex"
       alignItems="center"
       h="100%"
@@ -71,25 +76,34 @@ const menuItemHoverProps = {
   _before: { opacity: 1 }
 }
 
-// LotV pass: mono uppercase item, `▸` prefix fades in on hover/focus
-// (kept in _before so it never shifts layout at rest).
-export const MobileMenuItem = ({ href, children }) => (
-  <MenuItem
-    as={MenuLink}
-    href={href}
-    bg="transparent"
-    color="#c0e8ff"
-    textTransform="uppercase"
-    letterSpacing="0.1em"
-    _before={{
-      content: '"▸ "',
-      color: PROTOSS_CYAN,
-      opacity: 0,
-      transition: 'opacity 0.15s'
-    }}
-    _hover={menuItemHoverProps}
-    _focus={menuItemHoverProps}
-  >
-    {children}
-  </MenuItem>
-)
+// LotV pass: mono uppercase item, `▸` prefix fades in on hover/keyboard
+// focus (kept in _before so it never shifts layout at rest). The current
+// section keeps the `▸`, white text and a cyan edge. Keyboard focus uses
+// _focusVisible: the menu focuses its first item on open, and plain _focus
+// made "About" look current on every page.
+export const MobileMenuItem = ({ href, path, children }) => {
+  const active = isCurrentSection(href, path)
+  return (
+    <MenuItem
+      as={MenuLink}
+      href={href}
+      aria-current={active ? 'page' : undefined}
+      bg={active ? `rgba(${PROTOSS_CYAN_RGB}, 0.1)` : 'transparent'}
+      color={active ? '#ffffff' : '#c0e8ff'}
+      boxShadow={active ? `inset 2px 0 0 ${PROTOSS_CYAN}` : 'none'}
+      textTransform="uppercase"
+      letterSpacing="0.1em"
+      _before={{
+        content: '"▸ "',
+        color: PROTOSS_CYAN,
+        opacity: active ? 1 : 0,
+        transition: 'opacity 0.15s'
+      }}
+      _hover={menuItemHoverProps}
+      _focus={{ bg: undefined }}
+      _focusVisible={menuItemHoverProps}
+    >
+      {children}
+    </MenuItem>
+  )
+}
