@@ -18,7 +18,7 @@ const Work = () => (
   >
     <Container>
       <Title>
-        Shopware 6<Meta>2020-2022</Meta>
+        Shopware 6 <Meta>2020–2022</Meta>
       </Title>
       <P>
         Shopware 6 is an open headless commerce platform, now powered by Symfony
@@ -32,14 +32,14 @@ const Work = () => (
       <List ml={4} my={4}>
         <ListItem>
           <Meta>Website</Meta>
-          <Link href="https://www.shopware.com/en/">
+          <Link href="https://www.shopware.com/en/" isExternal>
             shopware.com <ExternalLinkIcon mx="2px" />
           </Link>
         </ListItem>
 
         <ListItem>
           <Meta>Source code</Meta>
-          <Link href="https://github.com/shopware/shopware">
+          <Link href="https://github.com/shopware/shopware" isExternal>
             github.com/shopware/shopware <ExternalLinkIcon mx="2px" />
           </Link>
         </ListItem>

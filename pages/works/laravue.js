@@ -18,11 +18,11 @@ const Work = () => (
   >
     <Container>
       <Title>
-        Laravue <Meta>2020-2021</Meta>
+        Laravue <Meta>2020–2021</Meta>
       </Title>
       <P>
-        Laravue (pronounced /&apos;larəvjuː/) is a beautiful dashboard
-        combination of Laravel, Vue.js and the UI toolkit Element.
+        Laravue (pronounced /&apos;larəvjuː/) is an admin dashboard that
+        combines Laravel, Vue.js and the Element UI toolkit.
       </P>
       <P>
         Inspired by vue-element-admin, it uses Laravel for the backend and
@@ -32,7 +32,7 @@ const Work = () => (
       <List ml={4} my={4}>
         <ListItem>
           <Meta>Source code</Meta>
-          <Link href="https://github.com/tuandm/laravue">
+          <Link href="https://github.com/tuandm/laravue" isExternal>
             github.com/tuandm/laravue <ExternalLinkIcon mx="2px" />
           </Link>
         </ListItem>
