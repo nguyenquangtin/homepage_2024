@@ -35,7 +35,7 @@ const Main = ({ children, router }) => {
         <meta
           key="description"
           name="description"
-          content="Building products that scale. Technical architect and AI applied engineer, ex-CTO. 19+ years shipping web platforms, now building with AI agents (Claude Code, LLM systems). Co-founder of GDG Mien Trung. Da Nang, Vietnam."
+          content="Building products that scale. Technical architect and AI agent builder, ex-CTO. 19+ years shipping web platforms, now building with AI agents (Claude Code, LLM systems). Co-founder of GDG Mien Trung. Da Nang, Vietnam."
         />
         <meta name="author" content="Tony Tin Nguyen" />
         <meta name="robots" content="index, follow" />
@@ -59,7 +59,7 @@ const Main = ({ children, router }) => {
         <meta
           key="twitter:description"
           name="twitter:description"
-          content="Building products that scale. Technical architect and AI applied engineer, ex-CTO. Building with AI agents and LLM systems. Co-founder of GDG Mien Trung."
+          content="Building products that scale. Technical architect and AI agent builder, ex-CTO. Building with AI agents and LLM systems. Co-founder of GDG Mien Trung."
         />
         <meta
           name="twitter:image"
@@ -76,7 +76,7 @@ const Main = ({ children, router }) => {
         <meta
           key="og:description"
           property="og:description"
-          content="Building products that scale. Technical architect and AI applied engineer, ex-CTO. Building with AI agents and LLM systems. Co-founder of GDG Mien Trung."
+          content="Building products that scale. Technical architect and AI agent builder, ex-CTO. Building with AI agents and LLM systems. Co-founder of GDG Mien Trung."
         />
         <meta property="og:type" content="website" />
         <meta
