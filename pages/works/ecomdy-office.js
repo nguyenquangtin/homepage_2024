@@ -8,6 +8,7 @@ import posterEcomdyOffice from '../../public/images/works/ecomdy-office.png'
 
 const Work = () => (
   <Layout
+    image={posterEcomdyOffice}
     title="Ecomdy Office 3D"
     description="Ecomdy Office 3D, a personal project: an interactive 3D model of the Ecomdy Media office in Da Nang with floors, rooftop, night mode and event layouts."
   >

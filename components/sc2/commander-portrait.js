@@ -1,14 +1,8 @@
-import NextLink from 'next/link'
 import { Box, Flex, Heading, Link, Text } from '@chakra-ui/react'
 import CommanderFrame, { PortraitSlot } from './commander-portrait-frame'
 import { IoDocumentText, IoLogoLinkedin, IoMail } from 'react-icons/io5'
 import Sc2Button from './sc2-button'
-import { PROTOSS_LABELS } from '../../lib/protoss-terminology'
-import {
-  CV_URL,
-  EMAIL_URL,
-  LINKEDIN_URL
-} from '../../lib/social-profile-urls'
+import { CV_URL, EMAIL_URL, LINKEDIN_URL } from '../../lib/social-profile-urls'
 import {
   PALETTES,
   KHALA_GOLD,
@@ -155,7 +149,7 @@ const CommanderPortrait = () => (
       </Flex>
     </CommanderFrame>
 
-    {/* Primary CTA = contact; portfolio + blog are secondary */}
+    {/* Contact CTAs; Works and Blog live in the top menu */}
     <Flex mt={6} gap={3} wrap="wrap" justify="center">
       <Sc2Button
         as="a"
@@ -167,12 +161,7 @@ const CommanderPortrait = () => (
       >
         Connect on LinkedIn
       </Sc2Button>
-      <Sc2Button
-        as="a"
-        href={EMAIL_URL}
-        variant="cyan"
-        leftIcon={<IoMail />}
-      >
+      <Sc2Button as="a" href={EMAIL_URL} variant="cyan" leftIcon={<IoMail />}>
         Email me
       </Sc2Button>
       <Sc2Button
@@ -184,12 +173,6 @@ const CommanderPortrait = () => (
         leftIcon={<IoDocumentText />}
       >
         Download CV
-      </Sc2Button>
-      <Sc2Button as={NextLink} href="/works" scroll={false} variant="cyan">
-        {PROTOSS_LABELS.viewPortfolio}
-      </Sc2Button>
-      <Sc2Button as={NextLink} href="/posts" scroll={false} variant="cyan">
-        Transmissions
       </Sc2Button>
     </Flex>
   </Box>

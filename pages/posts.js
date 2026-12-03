@@ -1,4 +1,5 @@
 import Parser from 'rss-parser'
+import { postExcerpt } from '../lib/post-excerpt'
 import { Container, Flex, Text } from '@chakra-ui/react'
 import Layout from '../components/layouts/article'
 import Section from '../components/section'
@@ -70,11 +71,7 @@ const Posts = ({ posts, error }) => (
         }
       >
         {/* status strip */}
-        <Flex
-          px={4}
-          py={2}
-          borderBottom="1px solid rgba(240, 192, 64, 0.12)"
-        >
+        <Flex px={4} py={2} borderBottom="1px solid rgba(240, 192, 64, 0.12)">
           <Text
             fontFamily="mono"
             fontSize="10px"
@@ -131,14 +128,12 @@ export async function getStaticProps() {
   try {
     const parser = new Parser({ timeout: 8000 })
     const feed = await parser.parseURL('https://coderhorizon.com/feed')
-    const posts = (feed.items || []).map(
-      ({ title, link, pubDate, contentSnippet }) => ({
-        title: title || '',
-        link: link || '',
-        pubDate: pubDate || null,
-        contentSnippet: contentSnippet ? contentSnippet.slice(0, 200) : ''
-      })
-    )
+    const posts = (feed.items || []).map(item => ({
+      title: item.title || '',
+      link: item.link || '',
+      pubDate: item.pubDate || null,
+      contentSnippet: postExcerpt(item)
+    }))
     return { props: { posts, error: false }, revalidate: 3600 } // refresh hourly
   } catch {
     return { props: { posts: [], error: true }, revalidate: 300 }

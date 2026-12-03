@@ -62,6 +62,7 @@ const Main = ({ children, router }) => {
           content="Building products that scale. Technical architect and AI agent builder, ex-CTO. Building with AI agents and LLM systems. Co-founder of GDG Mien Trung."
         />
         <meta
+          key="twitter:image"
           name="twitter:image"
           content="https://www.nguyenquangtin.com/social-card-v2.jpg"
         />
@@ -86,12 +87,14 @@ const Main = ({ children, router }) => {
           }`}
         />
         <meta
+          key="og:image"
           property="og:image"
           content="https://www.nguyenquangtin.com/social-card-v2.jpg"
         />
-        <meta property="og:image:width" content="1200" />
-        <meta property="og:image:height" content="630" />
+        <meta key="og:image:width" property="og:image:width" content="1200" />
+        <meta key="og:image:height" property="og:image:height" content="630" />
         <meta
+          key="og:image:alt"
           property="og:image:alt"
           content="Tony Tin Nguyen, technical architect and AI agent builder, ex-CTO"
         />
