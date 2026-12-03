@@ -4,9 +4,9 @@ import NavBar from '../navbar'
 import ProtossGlobal from '../sc2/protoss-global'
 import ProtossShieldLayer from '../protoss-shield-layer'
 import PlanetHorizon from '../planet-horizon'
-import { Box, Container } from '@chakra-ui/react'
+import { Box, Container, Link } from '@chakra-ui/react'
 import Footer from '../footer'
-import { useSiteTheme } from '../../lib/site-theme-context'
+import { useSiteTheme, PROTOSS_CYAN } from '../../lib/site-theme-context'
 import {
   LINKEDIN_URL,
   GITHUB_URL,
@@ -110,6 +110,32 @@ const Main = ({ children, router }) => {
               name: 'Tony Tin Nguyen',
               url: 'https://www.nguyenquangtin.com',
               jobTitle: 'Technical Architect & AI Agent Builder',
+              image: 'https://www.nguyenquangtin.com/images/tony.png',
+              description:
+                'Technical architect and AI agent builder, ex-CTO, based in Da Nang. 19+ years shipping web platforms; scaled three SaaS products to 80,000+ users and led 20+ engineers.',
+              knowsAbout: [
+                'Software architecture',
+                'AI agents',
+                'LLM systems',
+                'Claude Code',
+                'Multi-tenant SaaS',
+                'TikTok Marketing API',
+                'TypeScript',
+                'React',
+                'Node.js'
+              ],
+              alumniOf: [
+                'Ecomdy Media',
+                'NFQ Asia',
+                'Ylinkee',
+                'Dotmark Connect',
+                'Webpuppies Singapore'
+              ].map(name => ({ '@type': 'Organization', name })),
+              memberOf: {
+                '@type': 'Organization',
+                name: 'GDG Mien Trung',
+                url: 'https://gdgmientrung.com/'
+              },
               address: {
                 '@type': 'PostalAddress',
                 addressLocality: 'Da Nang',
@@ -134,9 +160,34 @@ const Main = ({ children, router }) => {
       {theme === 'sc2' && <LazyPsionicBackground />}
       {theme === 'sc2' && <ProtossShieldLayer />}
 
+      {/* Keyboard users can jump past the menu; hidden until focused */}
+      <Link
+        href="#main-content"
+        position="fixed"
+        left={4}
+        top="-60px"
+        zIndex={2000}
+        px={4}
+        py={2}
+        bg="#05080f"
+        color={PROTOSS_CYAN}
+        border={`2px solid ${PROTOSS_CYAN}`}
+        fontFamily="mono"
+        fontSize="sm"
+        _focus={{ top: 3 }}
+      >
+        Skip to content
+      </Link>
+
       <NavBar path={router.asPath} />
 
-      <Container maxW="container.xl" pt={{ base: '94px', md: '90px' }}>
+      <Container
+        id="main-content"
+        tabIndex={-1}
+        _focus={{ outline: 'none' }}
+        maxW="container.xl"
+        pt={{ base: '94px', md: '90px' }}
+      >
         {children}
 
         <Footer />

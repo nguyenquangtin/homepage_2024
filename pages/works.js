@@ -7,7 +7,7 @@ import { ProtossCrystalGem } from '../components/sc2/protoss-ornament'
 import { PROTOSS_LABELS, PLAIN_LABELS } from '../lib/protoss-terminology'
 import { KHALA_GOLD_RGB } from '../lib/site-theme-context'
 
-import thumbTTM from '../public/images/works/ttm.png'
+import thumbTTM from '../public/images/works/ttm.jpg'
 import thumbTTMW from '../public/images/works/ttm_w.png'
 import thumbLaravue from '../public/images/works/laravue.png'
 import thumbVtve from '../public/images/works/vtv_giaitri.png'

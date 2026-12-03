@@ -43,6 +43,8 @@ import PhaseSmithHeroBanner from '../components/sc2/phase-smith-hero-banner'
 import Sc2Panel from '../components/sc2/sc2-panel'
 import { PROTOSS_LABELS, PLAIN_LABELS } from '../lib/protoss-terminology'
 import Sc2SectionHeader from '../components/sc2/sc2-section-header'
+import ProofStatsRow from '../components/sc2/proof-stats-row'
+import HelpOffersPanel from '../components/sc2/help-offers-panel'
 import {
   useSiteTheme,
   PROTOSS_CYAN,
@@ -113,8 +115,16 @@ const socialLinks = [
 ]
 
 const SECTION_LABELS = {
-  ffix: { charSheet: 'Character Sheet', mognet: 'Mognet' },
-  sc2: { charSheet: 'Commander Profile', mognet: 'Khalai Comms' }
+  ffix: {
+    charSheet: 'Character Sheet',
+    mognet: 'Mognet',
+    help: 'How I can help'
+  },
+  sc2: {
+    charSheet: 'Commander Profile',
+    mognet: 'Khalai Comms',
+    help: 'How I can help'
+  }
 }
 
 const Home = () => {
@@ -228,6 +238,15 @@ const Home = () => {
                 Code workflows, LLM systems, and the TypeScript, React and
                 Node.js products around them.
               </Paragraph>
+              <ProofStatsRow />
+            </Section>
+
+            {/* HOW I CAN HELP — plain offers + email CTA */}
+            <Section delay={0.12}>
+              <Sc2SectionHeader subtitle={PLAIN_LABELS.help}>
+                {SECTION_LABELS[theme].help}
+              </Sc2SectionHeader>
+              <HelpOffersPanel />
             </Section>
 
             {/* FFIX CHARACTER SHEET */}
