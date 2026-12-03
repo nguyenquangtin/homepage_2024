@@ -9,9 +9,12 @@ const variants = {
   exit: { opacity: 0, x: -0, y: 20 }
 }
 
-// `title` and optional `description` override the site-wide defaults in
-// layouts/main.js; matching `key`s make next/head keep only these tags
-const Layout = ({ children, title, description }) => {
+const SITE_URL = 'https://www.nguyenquangtin.com'
+
+// `title`, optional `description` and optional `image` (a static image import)
+// override the site-wide defaults in layouts/main.js; matching `key`s make
+// next/head keep only these tags
+const Layout = ({ children, title, description, image }) => {
   const t = `${title} - Tony Tin Nguyen`
   return (
     <motion.article
@@ -42,6 +45,31 @@ const Layout = ({ children, title, description }) => {
               key="og:description"
               property="og:description"
               content={description}
+            />
+          </Head>
+        )}
+        {image && (
+          <Head>
+            <meta
+              key="og:image"
+              property="og:image"
+              content={`${SITE_URL}${image.src}`}
+            />
+            <meta
+              key="og:image:width"
+              property="og:image:width"
+              content={String(image.width)}
+            />
+            <meta
+              key="og:image:height"
+              property="og:image:height"
+              content={String(image.height)}
+            />
+            <meta key="og:image:alt" property="og:image:alt" content={title} />
+            <meta
+              key="twitter:image"
+              name="twitter:image"
+              content={`${SITE_URL}${image.src}`}
             />
           </Head>
         )}

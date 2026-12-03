@@ -13,6 +13,7 @@ import Layout from '../../components/layouts/article'
 
 const Work = () => (
   <Layout
+    image={imgShopware6}
     title="Shopware 6"
     description="Shopware 6, the open headless commerce platform on Symfony and Vue.js. Tony contributed to the Admin Panel and premium themes with the core team in Germany."
   >

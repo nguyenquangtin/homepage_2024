@@ -13,6 +13,7 @@ import Layout from '../../components/layouts/article'
 
 const Work = () => (
   <Layout
+    image={imgTTM}
     title="TikTok Management (TTM)"
     description="TikTok Management (TTM), a SaaS by Ecomdy Media for managing TikTok ad accounts and moving funds between them. Built with Node.js, Vue.js and the TikTok API."
   >

@@ -7,6 +7,7 @@ import Layout from '../../components/layouts/article'
 
 const Work = () => (
   <Layout
+    image={imgVtv}
     title="VTV Giải Trí"
     description="VTV Giải Trí (VTV Entertainment), the Vietnam Television app for exclusive entertainment content, later merged into VTV Go."
   >
