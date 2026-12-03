@@ -10,12 +10,12 @@ import {
 } from '@chakra-ui/react'
 import {
   IoLogoLinkedin,
-  IoLogoTwitter,
   IoLogoInstagram,
   IoLogoGithub,
   IoLogoRss,
   IoMail
 } from 'react-icons/io5'
+import { FaXTwitter } from 'react-icons/fa6'
 import {
   LINKEDIN_URL,
   GITHUB_URL,
@@ -95,7 +95,10 @@ const career = [
     role: 'Early career: Frontend & Interactive Web Dev',
     companies: [
       { name: 'Success Software', url: 'https://successsoftware.global/' },
-      { name: 'Clearpath Development', url: 'https://clearpathdevelopment.com/' }
+      {
+        name: 'Clearpath Development',
+        url: 'https://clearpathdevelopment.com/'
+      }
     ]
   }
 ]
@@ -103,7 +106,7 @@ const career = [
 const socialLinks = [
   { icon: <IoLogoLinkedin />, label: 'LinkedIn', href: LINKEDIN_URL },
   { icon: <IoLogoGithub />, label: '@nguyenquangtin', href: GITHUB_URL },
-  { icon: <IoLogoTwitter />, label: '@nguyenquangtin', href: TWITTER_URL },
+  { icon: <FaXTwitter />, label: '@nguyenquangtin', href: TWITTER_URL },
   { icon: <IoLogoInstagram />, label: '@tonytinnguyen', href: INSTAGRAM_URL },
   { icon: <IoLogoRss />, label: 'Blog · coderhorizon.com', href: BLOG_URL },
   { icon: <IoMail />, label: EMAIL, href: EMAIL_URL }
@@ -141,7 +144,12 @@ const Home = () => {
               {entry.year}
             </Text>
             {(entry.roles || [{ role: entry.role }]).map(r => (
-              <Text key={r.role} fontWeight={600} fontSize="sm" lineHeight={1.3}>
+              <Text
+                key={r.role}
+                fontWeight={600}
+                fontSize="sm"
+                lineHeight={1.3}
+              >
                 {r.role}
                 {r.years && (
                   <Text
@@ -209,7 +217,7 @@ const Home = () => {
 
             {/* WORK */}
             <Section delay={0.1}>
-              <Heading as="h3" variant="section-title">
+              <Heading as="h2" variant="section-title">
                 Work
               </Heading>
               <Paragraph>
@@ -224,7 +232,7 @@ const Home = () => {
 
             {/* FFIX CHARACTER SHEET */}
             <Section delay={0.15}>
-              <Sc2SectionHeader as="h3" subtitle={PLAIN_LABELS.charSheet}>
+              <Sc2SectionHeader subtitle={PLAIN_LABELS.charSheet}>
                 {SECTION_LABELS[theme].charSheet}
               </Sc2SectionHeader>
               <FfixStatusEffects />
@@ -248,7 +256,7 @@ const Home = () => {
 
             {/* TETRA MASTER CARDS */}
             <Section delay={0.25}>
-              <Sc2SectionHeader as="h3" subtitle={PLAIN_LABELS.featured}>
+              <Sc2SectionHeader subtitle={PLAIN_LABELS.featured}>
                 {PROTOSS_LABELS.featured}
               </Sc2SectionHeader>
               <AchievementsPanel />
@@ -257,7 +265,7 @@ const Home = () => {
             {/* CAREER — mobile only (shows inline in stack) */}
             <Box display={{ base: 'block', lg: 'none' }}>
               <Section delay={0.2}>
-                <Sc2SectionHeader as="h3" subtitle={PLAIN_LABELS.career}>
+                <Sc2SectionHeader subtitle={PLAIN_LABELS.career}>
                   {PROTOSS_LABELS.career}
                 </Sc2SectionHeader>
                 {CareerPanel}
@@ -266,7 +274,7 @@ const Home = () => {
 
             {/* WORLD MAP */}
             <Section delay={0.3}>
-              <Sc2SectionHeader as="h3" subtitle={PLAIN_LABELS.location}>
+              <Sc2SectionHeader subtitle={PLAIN_LABELS.location}>
                 {PROTOSS_LABELS.location}
               </Sc2SectionHeader>
               <FfixWorldMap />
@@ -274,7 +282,7 @@ const Home = () => {
 
             {/* SOCIAL LINKS */}
             <Section delay={0.35}>
-              <Sc2SectionHeader as="h3" subtitle={PLAIN_LABELS.onTheWeb}>
+              <Sc2SectionHeader subtitle={PLAIN_LABELS.onTheWeb}>
                 {PROTOSS_LABELS.onTheWeb}
               </Sc2SectionHeader>
               <Flex gap={3} wrap="wrap" mt={2}>
@@ -317,7 +325,7 @@ const Home = () => {
 
             {/* MOGNET — newsletter CTA */}
             <Section delay={0.4}>
-              <Sc2SectionHeader as="h3" subtitle={PLAIN_LABELS.mognet}>
+              <Sc2SectionHeader subtitle={PLAIN_LABELS.mognet}>
                 {SECTION_LABELS[theme].mognet}
               </Sc2SectionHeader>
               <FfixMognet />
@@ -334,7 +342,7 @@ const Home = () => {
             alignSelf="flex-start"
           >
             <Section delay={0.2}>
-              <Sc2SectionHeader as="h3" subtitle={PLAIN_LABELS.career}>
+              <Sc2SectionHeader subtitle={PLAIN_LABELS.career}>
                 {PROTOSS_LABELS.career}
               </Sc2SectionHeader>
               {CareerPanel}
