@@ -2,7 +2,6 @@ import Layout from '../components/layouts/main'
 import Fonts from '../components/fonts'
 import { AnimatePresence } from 'framer-motion'
 import Chakra from '../components/chakra'
-import { SiteThemeProvider } from '../lib/site-theme-context'
 import { useEffect } from 'react'
 import { markFirstLoadDone } from '../lib/first-load-flag'
 
@@ -16,22 +15,20 @@ function Website({ Component, pageProps, router }) {
 
   return (
     <Chakra>
-      <SiteThemeProvider>
-        <Fonts />
-        <Layout router={router}>
-          <AnimatePresence
-            mode="wait"
-            initial={true}
-            onExitComplete={() => {
-              if (typeof window !== 'undefined') {
-                window.scrollTo({ top: 0 })
-              }
-            }}
-          >
-            <Component {...pageProps} key={router.route} />
-          </AnimatePresence>
-        </Layout>
-      </SiteThemeProvider>
+      <Fonts />
+      <Layout router={router}>
+        <AnimatePresence
+          mode="wait"
+          initial={true}
+          onExitComplete={() => {
+            if (typeof window !== 'undefined') {
+              window.scrollTo({ top: 0 })
+            }
+          }}
+        >
+          <Component {...pageProps} key={router.route} />
+        </AnimatePresence>
+      </Layout>
     </Chakra>
   )
 }

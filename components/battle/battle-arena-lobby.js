@@ -2,9 +2,9 @@ import { Box, Flex, Text } from '@chakra-ui/react'
 import { motion } from 'framer-motion'
 import { BattleSprite } from './battle-sprites'
 import Sc2Button from '../sc2/sc2-button'
-import { PALETTES, PROTOSS_CYAN_RGB, KHALA_GOLD_RGB } from '../../lib/site-theme-context'
+import { PALETTE, PROTOSS_CYAN_RGB, KHALA_GOLD_RGB } from '../../lib/site-design-tokens'
 
-const sc2 = PALETTES.sc2
+const sc2 = PALETTE
 
 const WEAKNESS_LABEL = {
   phase: 'Phase Beam',

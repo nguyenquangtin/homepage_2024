@@ -10,7 +10,7 @@ import {
   CHAMFER,
   chamferClip,
   KHALA_GOLD_RGB
-} from '../lib/site-theme-context'
+} from '../lib/site-design-tokens'
 
 // Command-bar link primitives, split out of navbar.js to keep it small.
 // Reusable pseudo props — inset ring, clip-path clips outline (a11y §6)

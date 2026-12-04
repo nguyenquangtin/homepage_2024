@@ -19,9 +19,7 @@ import {
   CHAMFER,
   chamferClip,
   KHALA_GOLD_RGB
-} from '../lib/site-theme-context'
-// GameThemeToggle + ThemeToggleButton removed while FFIX is hidden (#7) —
-// site is locked to the SC2 dark console look. Components kept for re-enable.
+} from '../lib/site-design-tokens'
 
 const Navbar = props => {
   const { path } = props

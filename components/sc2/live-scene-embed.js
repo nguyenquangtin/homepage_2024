@@ -11,7 +11,7 @@ import {
   KHALA_GOLD_RGB,
   PROTOSS_CYAN_RGB,
   PROTOSS_PANEL_BG
-} from '../../lib/site-theme-context'
+} from '../../lib/site-design-tokens'
 
 // AspectRatio has no "fill" mode, so fullscreen swaps in a full-height box
 const Viewport = ({ isFullscreen, children }) =>

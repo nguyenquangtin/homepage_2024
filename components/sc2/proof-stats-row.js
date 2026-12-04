@@ -3,7 +3,7 @@ import {
   chamferClip,
   KHALA_GOLD,
   PROTOSS_CYAN_RGB
-} from '../../lib/site-theme-context'
+} from '../../lib/site-design-tokens'
 
 // Headline numbers from the CV (cv/tony-tin-nguyen-cv.html summary), shown
 // under the home intro so recruiters and partners see proof at a glance

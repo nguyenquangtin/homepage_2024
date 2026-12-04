@@ -6,7 +6,7 @@ import ProtossShieldLayer from '../protoss-shield-layer'
 import PlanetHorizon from '../planet-horizon'
 import { Box, Container, Link } from '@chakra-ui/react'
 import Footer from '../footer'
-import { useSiteTheme, PROTOSS_CYAN } from '../../lib/site-theme-context'
+import { PROTOSS_CYAN } from '../../lib/site-design-tokens'
 import {
   LINKEDIN_URL,
   GITHUB_URL,
@@ -18,13 +18,12 @@ import {
 // LotV pass: the 3D pylon/sword slot above the fold is retired — the hero
 // commander frame owns it now. Those component files stay on disk.
 
-// SC2-only animated psionic background layer (client-side canvas)
+// Animated psionic background layer (client-side canvas)
 const LazyPsionicBackground = dynamic(() => import('../psionic-background'), {
   ssr: false
 })
 
 const Main = ({ children, router }) => {
-  const { theme } = useSiteTheme()
   return (
     <Box as="main" pb={8}>
       {/* Tags with a `key` can be overridden per page (see layouts/article.js) */}
@@ -155,10 +154,10 @@ const Main = ({ children, router }) => {
         <title>Tony Tin Nguyen · Building products that scale.</title>
       </Head>
 
-      {theme === 'sc2' && <ProtossGlobal />}
-      {theme === 'sc2' && <PlanetHorizon />}
-      {theme === 'sc2' && <LazyPsionicBackground />}
-      {theme === 'sc2' && <ProtossShieldLayer />}
+      <ProtossGlobal />
+      <PlanetHorizon />
+      <LazyPsionicBackground />
+      <ProtossShieldLayer />
 
       {/* Keyboard users can jump past the menu; hidden until focused */}
       <Link

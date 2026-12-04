@@ -3,7 +3,7 @@ import {
   PROTOSS_CYAN_RGB,
   PROTOSS_TEAL_RGB,
   KHALA_GOLD_RGB
-} from '../lib/site-theme-context'
+} from '../lib/site-design-tokens'
 
 // Mission-briefing space backdrop (#19): planet seen from orbit with a
 // cyan atmosphere rim (ref: LotV challenges screen). Pure static CSS —

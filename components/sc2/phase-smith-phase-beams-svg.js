@@ -2,7 +2,7 @@ import {
   KHALA_GOLD,
   PROTOSS_CYAN,
   PROTOSS_CYAN_BRIGHT
-} from '../../lib/site-theme-context'
+} from '../../lib/site-design-tokens'
 import { ARMS } from './phase-smith-arms-energy-svg'
 
 // Engineering light in scene units (viewBox 1200x450): two straight phase

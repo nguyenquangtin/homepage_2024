@@ -133,35 +133,13 @@ Inspired by Vivi Ornitier (FFIX) — a quiet, deeply powerful mage who wins thro
 
 ---
 
-## 5. FFIX Design System (Homepage-specific)
+## 5. Homepage Design System
 
-The homepage uses a **Final Fantasy IX** aesthetic as a signature visual signature — not a gimmick. It reinforces the "Dragon Knight" archetype and creates a memorable, distinctive experience.
+The homepage is a **StarCraft II Protoss command console**: gold/bronze chamfered frames, cyan psionic energy, and Protoss terminology with plain-language subtitles. The earlier Final Fantasy IX theme has been removed. Next direction: cyberpunk + SC2.
 
-### FFIX UI Rules
-
-| Element | Style |
-|---|---|
-| Panels | `bg: rgba(8,14,40,0.97)`, `border: 1px solid rgba(200,168,0,0.3)`, rounded-xl |
-| Panel headers | `font: Share Tech Mono`, `color: #c8a800`, uppercase, `◆` prefix |
-| Stat bars | Gold fill on dark track, gradient glow |
-| Section titles | `Cinzel` font, gold border-left on dark, cream text |
-| Battle menu items | `▶` prefix, green hover, mono font |
-| Save Point (footer) | Pulsing blue crystal SVG |
-| Moogle | Flying animated SVG, cursor:pointer, triggers encounter |
-
-### Character Sheet Data Points
-
-| Stat | Value | Represents |
-|---|---|---|
-| LV | 39 | Age |
-| GIL | 8,888,888 | Lucky number aesthetic |
-| HP | 3780/5400 (70%) | Glass cannon — thinker, not tank |
-| MP | 663/720 (92%) | Nearly overflowing — high creative fuel |
-| MAG | 92 | Code mastery — primary weapon |
-| SPI | 85 | Architectural wisdom, 19 yrs intuition |
-| SPD | 76 | Shipping velocity |
-| VIT | 64 | Endurance — focused, not a grinder |
-| STR | 58 | Physical execution — not the main approach |
+- Design tokens: `lib/site-design-tokens.js` (palette, glow colors, chamfer helper)
+- Console primitives: `components/sc2/` (Sc2Panel, Sc2Button, section headers)
+- Labels: `lib/protoss-terminology.js`
 
 ---
 
@@ -201,7 +179,7 @@ The homepage uses a **Final Fantasy IX** aesthetic as a signature visual signatu
 - Substack: coderhorizon.com
 
 ### Favicon / OG Image
-- Keep consistent with dark FFIX aesthetic
+- Keep consistent with the dark SC2 console look
 - OG image should include name + role + dark bg
 
 ---
@@ -213,4 +191,4 @@ The homepage uses a **Final Fantasy IX** aesthetic as a signature visual signatu
 - Generic blue/white portfolio templates
 - Bright, startup-pink color palettes
 - Verbose bio text (keep bio under 3 sentences)
-- Breaking the FFIX immersion with mismatched UI
+- Breaking the console look with mismatched UI

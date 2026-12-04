@@ -4,18 +4,18 @@ import { IoDocumentText, IoLogoLinkedin, IoMail } from 'react-icons/io5'
 import Sc2Button from './sc2-button'
 import { CV_URL, EMAIL_URL, LINKEDIN_URL } from '../../lib/social-profile-urls'
 import {
-  PALETTES,
+  PALETTE,
   KHALA_GOLD,
   KHALA_GOLD_RGB,
   PROTOSS_CYAN,
   PROTOSS_CYAN_RGB,
   PROTOSS_GOLD_LIGHT,
   PROTOSS_PANEL_BG
-} from '../../lib/site-theme-context'
+} from '../../lib/site-design-tokens'
 
-const sc2 = PALETTES.sc2
+const sc2 = PALETTE
 
-// Status chip — same visual grammar as the STATUS row in ffix-status-effects
+// Status chip — same visual grammar as the STATUS row in status-effects-row
 const StatusChip = ({ color, label, dot = false }) => (
   <Flex
     align="center"

@@ -6,12 +6,12 @@ import PhaseSmithConsoleScene from './phase-smith-console-scene'
 import PhaseSmithTaskScreens, { TASKS, usePhaseSmithTaskCycle } from './phase-smith-task-screens'
 import {
   KHALA_GOLD_RGB,
-  PALETTES,
+  PALETTE,
   PROTOSS_CYAN,
   PROTOSS_CYAN_RGB
-} from '../../lib/site-theme-context'
+} from '../../lib/site-design-tokens'
 
-const sc2 = PALETTES.sc2
+const sc2 = PALETTE
 
 // Cinematic hero banner (Phase-Smith pass): the animated phase-smith scene in
 // the same gold commander frame as the portrait card below it, plus a mono

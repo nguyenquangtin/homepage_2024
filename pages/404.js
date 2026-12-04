@@ -3,7 +3,7 @@ import Head from 'next/head'
 import { Box, Heading, Text, Container } from '@chakra-ui/react'
 import Sc2Panel from '../components/sc2/sc2-panel'
 import Sc2Button from '../components/sc2/sc2-button'
-import { PROTOSS_CYAN_RGB, PALETTES } from '../lib/site-theme-context'
+import { PROTOSS_CYAN_RGB, PALETTE } from '../lib/site-design-tokens'
 
 // SC2 console error screen — signal lost
 const NotFound = () => {
@@ -32,7 +32,7 @@ const NotFound = () => {
         >
           404 — Sector Not Found
         </Heading>
-        <Text fontFamily="mono" fontSize="sm" color={PALETTES.sc2.muted} mb={6}>
+        <Text fontFamily="mono" fontSize="sm" color={PALETTE.muted} mb={6}>
           The coordinates you warped to do not exist in this sector. The Khala
           holds no memory of this place.
         </Text>

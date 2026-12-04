@@ -11,7 +11,7 @@ import {
   PROTOSS_GOLD_LIGHT_RGB,
   PROTOSS_PANEL_BG,
   PROTOSS_PANEL_RGB
-} from '../../lib/site-theme-context'
+} from '../../lib/site-design-tokens'
 import { ProtossFrameCorners, ProtossCrystalGem } from './protoss-ornament'
 
 const PORTRAIT = { base: '112px', md: '140px' }

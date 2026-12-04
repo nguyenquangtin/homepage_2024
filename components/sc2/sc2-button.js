@@ -2,14 +2,14 @@ import { forwardRef } from 'react'
 import { Button } from '@chakra-ui/react'
 import {
   CHAMFER,
-  PALETTES,
+  PALETTE,
   chamferClip,
   PROTOSS_CYAN_BRIGHT,
   PROTOSS_CYAN_RGB,
   PROTOSS_GOLD_LIGHT,
   PROTOSS_GOLD_LIGHT_RGB,
   KHALA_GOLD_RGB
-} from '../../lib/site-theme-context'
+} from '../../lib/site-design-tokens'
 
 // Beveled console button (SC2 lobby style): clipped corners, inner glow.
 // Variants: cyan (default action), gold (primary CTA), green (confirm/active).
@@ -18,7 +18,7 @@ const VARIANTS = {
   cyan: {
     rgb: PROTOSS_CYAN_RGB,
     fill: 0.12,
-    color: PALETTES.sc2.text,
+    color: PALETTE.text,
     hoverColor: PROTOSS_CYAN_BRIGHT
   },
   gold: {

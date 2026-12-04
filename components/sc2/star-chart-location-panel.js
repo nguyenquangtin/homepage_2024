@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react'
 import { Box, Flex, Text } from '@chakra-ui/react'
 import { useReducedMotion } from 'framer-motion'
-import { PALETTES, KHALA_GOLD, PROTOSS_CYAN } from '../lib/site-theme-context'
-import Sc2Panel from './sc2/sc2-panel'
-import GalaxyMapSvg from './sc2/galaxy-map-svg'
+import { PALETTE, KHALA_GOLD, PROTOSS_CYAN } from '../../lib/site-design-tokens'
+import Sc2Panel from './sc2-panel'
+import GalaxyMapSvg from './galaxy-map-svg'
 
-const sc2 = PALETTES.sc2
+const sc2 = PALETTE
 const TIME_ZONE = 'Asia/Ho_Chi_Minh'
 
 // "HH:MM" in Da Nang; null until mounted so SSR and hydration agree
@@ -45,7 +45,7 @@ const BaseFact = ({ label, children }) => (
 
 // Compact Star Chart: SC2-style galaxy map (home base at Sol / Earth)
 // beside plain location facts
-const FfixWorldMap = () => {
+const StarChartLocationPanel = () => {
   // useReducedMotion() disagrees between SSR and the first client render, so
   // it is read behind a post-mount flag (LotV pass).
   const prefersReduced = useReducedMotion()
@@ -82,4 +82,4 @@ const FfixWorldMap = () => {
   )
 }
 
-export default FfixWorldMap
+export default StarChartLocationPanel

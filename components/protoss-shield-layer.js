@@ -1,5 +1,5 @@
 import { Box } from '@chakra-ui/react'
-import { PROTOSS_CYAN_RGB } from '../lib/site-theme-context'
+import { PROTOSS_CYAN_RGB } from '../lib/site-design-tokens'
 
 // Protoss plasma-shield background layer (#16): translucent cyan hexagonal
 // energy field with a slow shimmer and occasional expanding ripples.

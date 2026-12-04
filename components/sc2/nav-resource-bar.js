@@ -1,9 +1,9 @@
 import { Flex, Text } from '@chakra-ui/react'
-import { KHALA_GOLD, PALETTES } from '../../lib/site-theme-context'
+import { KHALA_GOLD, PALETTE } from '../../lib/site-design-tokens'
 import { MineralIcon, GasIcon, SupplyIcon } from './sc2-resource-icons'
 
 const goldText = { color: KHALA_GOLD, fontWeight: 'bold' }
-const mutedText = { color: PALETTES.sc2.muted }
+const mutedText = { color: PALETTE.muted }
 
 // SC2 in-game top bar, transplanted to the command console: static commander
 // stats, desktop-only flavor text (LotV pass). Not real telemetry.

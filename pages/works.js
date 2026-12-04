@@ -5,7 +5,7 @@ import { GridItem, WorkGridItem } from '../components/grid-item'
 import Sc2SectionHeader from '../components/sc2/sc2-section-header'
 import { ProtossCrystalGem } from '../components/sc2/protoss-ornament'
 import { PROTOSS_LABELS, PLAIN_LABELS } from '../lib/protoss-terminology'
-import { KHALA_GOLD_RGB } from '../lib/site-theme-context'
+import { KHALA_GOLD_RGB } from '../lib/site-design-tokens'
 
 import thumbTTM from '../public/images/works/ttm.jpg'
 import thumbTTMW from '../public/images/works/ttm_w.png'
