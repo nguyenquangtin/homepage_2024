@@ -1,0 +1,76 @@
+import Head from 'next/head'
+import {
+  LINKEDIN_URL,
+  GITHUB_URL,
+  TWITTER_URL,
+  INSTAGRAM_URL,
+  BLOG_URL,
+  SUBSTACK_URL
+} from '../lib/social-profile-urls'
+
+// schema.org ProfilePage (Google-supported rich result type) wrapping the
+// Person entity. Rendered on the home page only: other routes are not
+// profile pages. Verify with https://search.google.com/test/rich-results
+const PROFILE_PAGE_SCHEMA = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  url: 'https://www.nguyenquangtin.com/',
+  mainEntity: {
+    '@type': 'Person',
+    name: 'Tony Tin Nguyen',
+    alternateName: 'Nguyễn Quang Tín',
+    url: 'https://www.nguyenquangtin.com/',
+    jobTitle: 'Technical Architect & AI Agent Builder',
+    image: 'https://www.nguyenquangtin.com/images/tony.png',
+    description:
+      'Technical architect and AI agent builder, ex-CTO, based in Da Nang. 19+ years shipping web platforms; scaled three SaaS products to 80,000+ users and led 20+ engineers.',
+    knowsAbout: [
+      'Software architecture',
+      'AI agents',
+      'LLM systems',
+      'Claude Code',
+      'Multi-tenant SaaS',
+      'TikTok Marketing API',
+      'TypeScript',
+      'React',
+      'Node.js'
+    ],
+    alumniOf: [
+      'Ecomdy Media',
+      'NFQ Asia',
+      'Ylinkee',
+      'Dotmark Connect',
+      'Webpuppies Singapore'
+    ].map(name => ({ '@type': 'Organization', name })),
+    memberOf: {
+      '@type': 'Organization',
+      name: 'GDG Mien Trung',
+      url: 'https://gdgmientrung.com/'
+    },
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: 'Da Nang',
+      addressCountry: 'VN'
+    },
+    sameAs: [
+      LINKEDIN_URL,
+      GITHUB_URL,
+      TWITTER_URL,
+      INSTAGRAM_URL,
+      BLOG_URL,
+      SUBSTACK_URL
+    ]
+  }
+}
+
+const ProfilePageJsonLd = () => (
+  <Head>
+    <script
+      key="profile-page-json-ld"
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(PROFILE_PAGE_SCHEMA) }}
+    />
+  </Head>
+)
+
+export default ProfilePageJsonLd
