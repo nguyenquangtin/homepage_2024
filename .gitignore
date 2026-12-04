@@ -7,3 +7,4 @@ dist
 .env*.local
 .omc/
 public/.omc/
+.DS_Store
