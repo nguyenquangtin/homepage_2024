@@ -43,6 +43,7 @@ import { PROTOSS_LABELS, PLAIN_LABELS } from '../lib/protoss-terminology'
 import Sc2SectionHeader from '../components/sc2/sc2-section-header'
 import ProofStatsRow from '../components/sc2/proof-stats-row'
 import HelpOffersPanel from '../components/sc2/help-offers-panel'
+import FaqPanel from '../components/sc2/faq-panel'
 import ProfilePageJsonLd from '../components/profile-page-json-ld'
 import { PROTOSS_CYAN, PROTOSS_CYAN_RGB } from '../lib/site-design-tokens'
 
@@ -112,7 +113,8 @@ const socialLinks = [
 const SECTION_LABELS = {
   charSheet: 'Commander Profile',
   newsletter: 'Khalai Comms',
-  help: 'How I can help'
+  help: 'How I can help',
+  faq: 'FAQ'
 }
 
 const Home = () => {
@@ -317,6 +319,14 @@ const Home = () => {
                   </Link>
                 ))}
               </Flex>
+            </Section>
+
+            {/* FAQ — plain answers + FAQPage JSON-LD */}
+            <Section delay={0.38}>
+              <Sc2SectionHeader subtitle={PLAIN_LABELS.faq}>
+                {SECTION_LABELS.faq}
+              </Sc2SectionHeader>
+              <FaqPanel />
             </Section>
 
             {/* NEWSLETTER CTA */}
