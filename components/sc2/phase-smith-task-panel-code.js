@@ -1,7 +1,7 @@
 import { useId } from 'react'
-import { KHALA_GOLD, PALETTES, PROTOSS_CYAN_BRIGHT } from '../../lib/site-theme-context'
+import { KHALA_GOLD, PALETTE, PROTOSS_CYAN_BRIGHT } from '../../lib/site-design-tokens'
 
-const sc2 = PALETTES.sc2
+const sc2 = PALETTE
 const LINE_H = 42
 const START_Y = 88
 

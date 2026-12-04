@@ -1,11 +1,11 @@
 import { useState } from 'react'
 import { Box, Text, Flex } from '@chakra-ui/react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { useSiteTheme, PALETTES } from '../../lib/site-theme-context'
+import { PALETTE } from '../../lib/site-design-tokens'
 
-// Theme-aware panel styling
+// Panel styling from the shared SC2 palette
 const usePanel = () => {
-  const { palette } = useSiteTheme()
+  const palette = PALETTE
   return {
     bg: palette.panelBg,
     border: `2px solid ${palette.accent}`,
@@ -16,10 +16,7 @@ const usePanel = () => {
   }
 }
 
-const PLAYER_LABELS = {
-  ffix: { name: 'BLACK MAGE TONY', mp: 'MP' },
-  sc2:  { name: 'PHASE-SMITH TONY', mp: 'NRG' },
-}
+const PLAYER_LABELS = { name: 'PHASE-SMITH TONY', mp: 'NRG' }
 
 // ── HP / MP Bar ──
 const StatBar = ({ value, max, color, label, w = '100%', textColor }) => (
@@ -38,9 +35,8 @@ const StatBar = ({ value, max, color, label, w = '100%', textColor }) => (
 
 // ── Battle HUD (player + enemy stats) ──
 export const BattleHud = ({ player, enemy }) => {
-  const { theme } = useSiteTheme()
   const p = usePanel()
-  const labels = PLAYER_LABELS[theme]
+  const labels = PLAYER_LABELS
   return (
     <Flex justify="space-between" w="100%" px={2} pt={2} position="absolute" top={0} left={0} zIndex={2}>
       <Box bg={p.bg} border={p.border} borderRadius="sm" px={3} py={2} minW="140px" boxShadow={p.shadow}>
@@ -54,7 +50,7 @@ export const BattleHud = ({ player, enemy }) => {
           {labels.name}
         </Text>
         <StatBar value={player.hp} max={player.maxHp} color="#33aa55" label="HP" textColor={p.text} />
-        <StatBar value={player.mp} max={player.maxMp} color={theme === 'sc2' ? '#00bbdd' : '#4488ff'} label={labels.mp} textColor={p.text} />
+        <StatBar value={player.mp} max={player.maxMp} color="#00bbdd" label={labels.mp} textColor={p.text} />
       </Box>
     </Flex>
   )
@@ -64,7 +60,6 @@ export const BattleHud = ({ player, enemy }) => {
 export const CommandMenu = ({ onAttack, onCast, onItem, onRun, player, spells }) => {
   const [sub, setSub] = useState(null)
   const p = usePanel()
-  const { theme } = useSiteTheme()
 
   const Btn = ({ label, onClick, disabled }) => (
     <Box
@@ -80,7 +75,7 @@ export const CommandMenu = ({ onAttack, onCast, onItem, onRun, player, spells })
     </Box>
   )
 
-  const mpLabel = theme === 'sc2' ? 'nrg' : 'mp'
+  const mpLabel = 'nrg'
 
   if (sub === 'magic') {
     return (
@@ -98,9 +93,9 @@ export const CommandMenu = ({ onAttack, onCast, onItem, onRun, player, spells })
   return (
     <Box bg={p.bg} border={p.border} borderRadius="sm" p={2} boxShadow={p.shadow} minW="110px">
       <Btn label="Attack" onClick={onAttack} />
-      <Btn label={theme === 'sc2' ? 'Abilities ▸' : 'Magic ▸'} onClick={() => setSub('magic')} />
-      <Btn label={theme === 'sc2' ? 'Battery' : 'Item'} onClick={onItem} disabled={player.itemUsed} />
-      <Btn label={theme === 'sc2' ? 'Retreat' : 'Run'} onClick={onRun} />
+      <Btn label="Abilities ▸" onClick={() => setSub('magic')} />
+      <Btn label="Battery" onClick={onItem} disabled={player.itemUsed} />
+      <Btn label="Retreat" onClick={onRun} />
     </Box>
   )
 }
@@ -139,7 +134,6 @@ export const DamageNumber = ({ value, position }) => (
 
 // ── Victory Screen ──
 export const VictoryScreen = ({ enemyName, onClose }) => {
-  const { theme } = useSiteTheme()
   const p = usePanel()
   return (
     <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}
@@ -147,7 +141,7 @@ export const VictoryScreen = ({ enemyName, onClose }) => {
       onClick={onClose}>
       <Box bg={p.bg} border={p.border} borderRadius="md" px={8} py={6} textAlign="center" boxShadow={`0 0 30px ${p.accent}44`}>
         <Text fontFamily="monospace" fontSize="xl" color={p.accent} fontWeight="bold" letterSpacing="0.2em" mb={2}>
-          {theme === 'sc2' ? '⚡ VICTORY ⚡' : '★ VICTORY ★'}
+          ⚡ VICTORY ⚡
         </Text>
         <Text fontFamily="monospace" fontSize="sm" color={p.text}>{enemyName} was defeated!</Text>
         <Text fontFamily="monospace" fontSize="xs" color={p.muted} mt={3}>(click to close)</Text>
@@ -158,19 +152,18 @@ export const VictoryScreen = ({ enemyName, onClose }) => {
 
 // ── Defeat Screen ──
 export const DefeatScreen = ({ onClose }) => {
-  const { theme } = useSiteTheme()
   return (
     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }}
       style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 20, background: 'rgba(80,0,0,0.3)', cursor: 'pointer' }}
       onClick={onClose}>
-      <Box bg={PALETTES[theme].panelBg} border="2px solid #882222" borderRadius="md" px={8} py={6} textAlign="center">
+      <Box bg={PALETTE.panelBg} border="2px solid #882222" borderRadius="md" px={8} py={6} textAlign="center">
         <Text fontFamily="monospace" fontSize="xl" color="#ff4444" fontWeight="bold" letterSpacing="0.2em" mb={2}>
-          {theme === 'sc2' ? 'DEFEAT' : 'GAME OVER'}
+          DEFEAT
         </Text>
-        <Text fontFamily="monospace" fontSize="sm" color={PALETTES[theme].muted}>
-          {theme === 'sc2' ? 'The Swarm prevails...' : 'The darkness prevails...'}
+        <Text fontFamily="monospace" fontSize="sm" color={PALETTE.muted}>
+          The Swarm prevails...
         </Text>
-        <Text fontFamily="monospace" fontSize="xs" color={PALETTES[theme].muted} mt={3}>(click to close)</Text>
+        <Text fontFamily="monospace" fontSize="xs" color={PALETTE.muted} mt={3}>(click to close)</Text>
       </Box>
     </motion.div>
   )

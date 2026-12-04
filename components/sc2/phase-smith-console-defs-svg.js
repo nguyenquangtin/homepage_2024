@@ -4,7 +4,7 @@ import {
   PROTOSS_CYAN,
   PROTOSS_CYAN_BRIGHT,
   PROTOSS_PANEL_RGB
-} from '../../lib/site-theme-context'
+} from '../../lib/site-design-tokens'
 import { SCENE_HEX } from './phase-smith-scene-style'
 
 // Gradients, scanline pattern and screen clip for the holo-console.

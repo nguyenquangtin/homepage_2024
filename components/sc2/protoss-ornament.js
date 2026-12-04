@@ -3,7 +3,7 @@ import {
   KHALA_GOLD,
   PROTOSS_CYAN,
   PROTOSS_DEEP_GOLD
-} from '../../lib/site-theme-context'
+} from '../../lib/site-design-tokens'
 
 // Corner transforms: mirror the top-left wing into each corner
 const CORNERS = {

@@ -1,32 +1,18 @@
 import { useReducer, useCallback } from 'react'
 
-// Theme-specific player configs and spell sets
-const THEME_CONFIG = {
-  ffix: {
-    player: { hp: 380, maxHp: 380, mp: 72, maxMp: 72, atk: 12, def: 10, mag: 28, itemUsed: false },
-    spells: {
-      fire:    { mp: 12, element: 'fire',    label: 'Fire' },
-      ice:     { mp: 12, element: 'ice',     label: 'Ice' },
-      thunder: { mp: 14, element: 'thunder', label: 'Thunder' },
-    },
-    playerName: 'Tony',
-    itemName: 'Potion',
-    mpLabel: 'mp',
+// Player config and spell set: Master Phase-Smith Tony, Khalai engineer
+const CONFIG = {
+  player: { hp: 200, maxHp: 200, mp: 200, maxMp: 200, atk: 8, def: 8, mag: 32, itemUsed: false },
+  spells: {
+    phaseBeam:  { mp: 75, element: 'phase', label: 'Phase Beam' },
+    solarLance: { mp: 50, element: 'solar', label: 'Solar Lance' },
+    deployProbe: { mp: 75, element: 'probe', label: 'Deploy Probe' },
   },
-  sc2: {
-    // Master Phase-Smith Tony — Khalai engineer, Karax-flavored loadout
-    player: { hp: 200, maxHp: 200, mp: 200, maxMp: 200, atk: 8, def: 8, mag: 32, itemUsed: false },
-    spells: {
-      phaseBeam:  { mp: 75, element: 'phase', label: 'Phase Beam' },
-      solarLance: { mp: 50, element: 'solar', label: 'Solar Lance' },
-      deployProbe: { mp: 75, element: 'probe', label: 'Deploy Probe' },
-    },
-    playerName: 'Tony',
-    itemName: 'Shield Battery',
-    mpLabel: 'nrg',
-    // +NRG at the start of each player turn — keeps Brood Lord / Ultralisk winnable
-    mpRegen: 15,
-  },
+  playerName: 'Tony',
+  itemName: 'Shield Battery',
+  mpLabel: 'nrg',
+  // +NRG at the start of each player turn — keeps Brood Lord / Ultralisk winnable
+  mpRegen: 15,
 }
 
 const rand = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min
@@ -80,8 +66,8 @@ function battleReducer(state, action) {
     }
     case 'RUN': {
       const escaped = Math.random() < 0.7
-      if (escaped) return { ...state, phase: 'escaped', log: [...state.log, 'Got away safely!'].slice(-3) }
-      return { ...state, phase: 'enemy_turn', log: [...state.log, "Can't escape!"].slice(-3) }
+      if (escaped) return { ...state, phase: 'escaped', log: [...state.log, 'Retreated safely!'].slice(-3) }
+      return { ...state, phase: 'enemy_turn', log: [...state.log, "Can't retreat!"].slice(-3) }
     }
     case 'ANIM_DONE': {
       if (state.enemy.hp <= 0) return { ...state, phase: 'victory', log: [...state.log, `${state.enemy.name} defeated!`].slice(-3) }
@@ -106,8 +92,8 @@ function battleReducer(state, action) {
   }
 }
 
-export function useBattleEngine(enemy, theme = 'ffix') {
-  const config = THEME_CONFIG[theme] || THEME_CONFIG.ffix
+export function useBattleEngine(enemy) {
+  const config = CONFIG
   const initialState = {
     phase: 'player_turn',
     player: { ...config.player },
@@ -126,4 +112,4 @@ export function useBattleEngine(enemy, theme = 'ffix') {
   return { state, attack, castSpell, useItem, run, animDone, enemyAttack }
 }
 
-export { THEME_CONFIG }
+export { CONFIG as BATTLE_CONFIG }

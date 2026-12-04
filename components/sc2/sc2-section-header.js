@@ -2,11 +2,11 @@ import { Flex, Heading, Text } from '@chakra-ui/react'
 import {
   CHAMFER,
   chamferClip,
-  PALETTES,
+  PALETTE,
   PROTOSS_CYAN_RGB,
   KHALA_GOLD,
   KHALA_GOLD_RGB
-} from '../../lib/site-theme-context'
+} from '../../lib/site-design-tokens'
 
 // Single source for the angular tab-style section heading (SC2 research
 // screen header tab). Spread onto <Heading> here and reused verbatim by the
@@ -19,7 +19,7 @@ export const sectionTabStyle = {
   fontWeight: 700,
   textTransform: 'uppercase',
   letterSpacing: '0.18em',
-  color: PALETTES.sc2.text,
+  color: PALETTE.text,
   textShadow: `0 0 10px rgba(${PROTOSS_CYAN_RGB}, 0.5)`,
   background: `rgba(${KHALA_GOLD_RGB}, 0.08)`,
   border: `1px solid rgba(${KHALA_GOLD_RGB}, 0.45)`,
@@ -46,7 +46,7 @@ const Sc2SectionHeader = ({ children, subtitle, as = 'h2', ...rest }) => (
       {children}
     </Heading>
     {subtitle && (
-      <Text fontSize="xs" color={PALETTES.sc2.muted} letterSpacing="0.04em">
+      <Text fontSize="xs" color={PALETTE.muted} letterSpacing="0.04em">
         {subtitle}
       </Text>
     )}

@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Box, Text, Flex } from '@chakra-ui/react'
-import { useSiteTheme } from '../lib/site-theme-context'
-import Sc2Panel from './sc2/sc2-panel'
+import { PALETTE } from '../../lib/site-design-tokens'
+import Sc2Panel from './sc2-panel'
 
 const TECH_ITEMS = [
   { label: 'Architecture', desc: 'ex-CTO'   },
@@ -22,11 +22,6 @@ const INTEREST_ITEMS = [
   { label: 'Open Source', desc: '◈' },
   { label: 'Community',   desc: '◎' },
 ]
-
-const TITLES = {
-  ffix: { tech: 'Tech Arsenal', interests: 'Interests' },
-  sc2:  { tech: 'Core Skills', interests: 'Interests' },
-}
 
 const MenuItem = ({ label, desc, selected, onClick, accent, text, muted }) => (
   <Flex
@@ -56,10 +51,9 @@ const MenuItem = ({ label, desc, selected, onClick, accent, text, muted }) => (
 // Self-contained panel — owns its own selection state
 const MenuPanel = ({ title, items, footer }) => {
   const [selected, setSelected] = useState(0)
-  const { palette } = useSiteTheme()
-  const { accent, text, muted } = palette
+  const { accent, text, muted } = PALETTE
 
-  // LotV pass: shared gold frame outside, palette-driven list inside
+  // Shared gold frame outside, palette-driven list inside
   return (
     <Sc2Panel tone="cyan" title={title} unpadded dense h="100%">
       <Box p={2} fontFamily="monospace">
@@ -83,8 +77,7 @@ const MenuPanel = ({ title, items, footer }) => {
 // Interests folded into the skills panel as one compact "off-duty" line
 // (replaces the separate full-width interests panel)
 const OffDutyLine = () => {
-  const { palette } = useSiteTheme()
-  const { accent, muted } = palette
+  const { accent, muted } = PALETTE
   return (
     <Box mt={2} pt={2} px={2} borderTop={`1px solid ${accent}33`}>
       <Text fontSize="10px" color={muted} letterSpacing="0.12em" mb={1}>
@@ -102,12 +95,8 @@ const OffDutyLine = () => {
   )
 }
 
-export const FfixTechMenu = () => {
-  const { theme } = useSiteTheme()
-  return <MenuPanel title={TITLES[theme].tech} items={TECH_ITEMS} footer={<OffDutyLine />} />
-}
+const TechArsenalMenu = () => (
+  <MenuPanel title="Core Skills" items={TECH_ITEMS} footer={<OffDutyLine />} />
+)
 
-export const FfixInterestMenu = () => {
-  const { theme } = useSiteTheme()
-  return <MenuPanel title={TITLES[theme].interests} items={INTEREST_ITEMS} />
-}
+export default TechArsenalMenu

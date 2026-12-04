@@ -1,7 +1,7 @@
 import { useId } from 'react'
-import { KHALA_GOLD, KHALA_GOLD_RGB, PALETTES, PROTOSS_CYAN, PROTOSS_CYAN_BRIGHT } from '../../lib/site-theme-context'
+import { KHALA_GOLD, KHALA_GOLD_RGB, PALETTE, PROTOSS_CYAN, PROTOSS_CYAN_BRIGHT } from '../../lib/site-design-tokens'
 
-const sc2 = PALETTES.sc2
+const sc2 = PALETTE
 const Y = 150
 const NODES = [
   { x: 35, label: 'INTAKE' },

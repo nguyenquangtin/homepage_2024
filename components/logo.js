@@ -2,7 +2,7 @@ import Link from 'next/link'
 import { Text } from '@chakra-ui/react'
 import CodeBracketIcon from './icons/code-bracket'
 import styled from '@emotion/styled'
-import { PALETTES, PROTOSS_CYAN_BRIGHT, PROTOSS_CYAN_RGB } from '../lib/site-theme-context'
+import { PALETTE, PROTOSS_CYAN_BRIGHT, PROTOSS_CYAN_RGB } from '../lib/site-design-tokens'
 
 // LotV pass: Orbitron chrome wordmark, dark-only (no useColorModeValue —
 // the site is locked to the SC2 console look, see navbar.js note).
@@ -36,7 +36,7 @@ const Logo = () => {
         <CodeBracketIcon />
         <Text
           className="logo-wordmark"
-          color={PALETTES.sc2.text}
+          color={PALETTE.text}
           fontFamily="heading"
           fontWeight="600"
           fontSize="13px"

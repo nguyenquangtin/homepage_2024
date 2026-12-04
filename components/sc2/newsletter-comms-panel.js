@@ -1,9 +1,9 @@
 import { Box, Text, Flex } from '@chakra-ui/react'
 import { motion } from 'framer-motion'
 import { EmailIcon } from '@chakra-ui/icons'
-import { useSiteTheme } from '../lib/site-theme-context'
-import Sc2Panel from './sc2/sc2-panel'
-import Sc2Button from './sc2/sc2-button'
+import { PALETTE } from '../../lib/site-design-tokens'
+import Sc2Panel from './sc2-panel'
+import Sc2Button from './sc2-button'
 
 // Animated envelope icon (bobs gently)
 const EnvelopeSVG = ({ color }) => (
@@ -13,29 +13,18 @@ const EnvelopeSVG = ({ color }) => (
   </svg>
 )
 
-const THEME_DATA = {
-  ffix: {
-    header: 'Mognet Delivery',
-    greeting: 'Dear Kupo,',
-    body: 'Mog has a new dispatch waiting — tips, builds, and things Tony ships along the way.',
-    sender: 'FROM: TONY · VIA SUBSTACK',
-    cta: 'READ MESSAGE →',
-  },
-  sc2: {
-    header: 'Khalai Transmission',
-    greeting: 'Commander,',
-    body: 'A new transmission from the Forge Archives — tech insights, builds, and dispatches from the field.',
-    sender: 'FROM: TONY · VIA SUBSTACK',
-    cta: 'OPEN CHANNEL →',
-  },
+const COPY = {
+  header: 'Khalai Transmission',
+  greeting: 'Commander,',
+  body: 'A new transmission from the Forge Archives — tech insights, builds, and dispatches from the field.',
+  sender: 'FROM: TONY · VIA SUBSTACK',
+  cta: 'OPEN CHANNEL →',
 }
 
-const FfixMognet = () => {
-  const { theme, palette } = useSiteTheme()
-  const d = THEME_DATA[theme]
-  const { accent, text, muted } = palette
+const NewsletterCommsPanel = () => {
+  const d = COPY
+  const { accent, text, muted } = PALETTE
 
-  // LotV pass: shared gold frame + Sc2Button CTA; body still palette-driven
   return (
     <Sc2Panel tone="cyan" title={d.header} unpadded>
       <Flex p={4} gap={4} align="center" fontFamily="monospace" direction={{ base: 'column', sm: 'row' }}>
@@ -82,4 +71,4 @@ const FfixMognet = () => {
   )
 }
 
-export default FfixMognet
+export default NewsletterCommsPanel

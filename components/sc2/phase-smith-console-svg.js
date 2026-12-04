@@ -5,7 +5,7 @@ import {
   PROTOSS_DEEP_GOLD,
   PROTOSS_GOLD_LIGHT,
   PROTOSS_PANEL_RGB
-} from '../../lib/site-theme-context'
+} from '../../lib/site-design-tokens'
 import PhaseSmithConsoleDefs from './phase-smith-console-defs-svg'
 
 // SCREEN CONTRACT — the holographic display, in scene units (viewBox

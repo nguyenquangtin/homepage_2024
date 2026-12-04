@@ -1,4 +1,4 @@
-import { KHALA_GOLD, PROTOSS_CYAN } from '../../lib/site-theme-context'
+import { KHALA_GOLD, PROTOSS_CYAN } from '../../lib/site-design-tokens'
 
 // Tiny inline SC2 resource glyphs (LotV pass), shared by the nav resource
 // bar and the Commander card's service record. Decorative only (aria-hidden).

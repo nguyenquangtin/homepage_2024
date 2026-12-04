@@ -13,7 +13,7 @@ import {
   PROTOSS_CYAN_RGB,
   PROTOSS_DEEP_GOLD,
   PROTOSS_PANEL_BG
-} from '../lib/site-theme-context'
+} from '../lib/site-design-tokens'
 
 // Tier accent colors — one-off, not part of the shared token table (LotV pass)
 const TIER_COLORS = {

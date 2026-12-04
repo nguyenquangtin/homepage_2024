@@ -3,14 +3,14 @@ import { motion } from 'framer-motion'
 import {
   PROTOSS_CYAN_RGB,
   KHALA_GOLD,
-  PALETTES
-} from '../lib/site-theme-context'
+  PALETTE
+} from '../lib/site-design-tokens'
 import Sc2Panel from './sc2/sc2-panel'
 
 // Career relics as an SC2 achievements panel (#19): icon medallion, role,
 // and one real accomplishment per tile (replaces the old made-up points and
 // progress bars).
-const MUTED = PALETTES.sc2.muted
+const MUTED = PALETTE.muted
 
 const ACHIEVEMENTS = [
   {
@@ -113,7 +113,7 @@ const AchievementTile = ({ a }) => (
       <Text
         fontSize="11px"
         fontFamily="body"
-        color={PALETTES.sc2.text}
+        color={PALETTE.text}
         lineHeight={1.4}
       >
         {a.feat}

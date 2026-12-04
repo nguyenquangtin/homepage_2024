@@ -28,15 +28,13 @@ import {
 import Paragraph from '../components/paragraph'
 import Layout from '../components/layouts/article'
 import Section from '../components/section'
-import { FfixMoogleFlying } from '../components/ffix-moogle'
-import FfixCharSheet from '../components/ffix-char-sheet'
-import { FfixTechMenu } from '../components/ffix-battle-menu'
-import FfixEquipment from '../components/ffix-equipment'
-import FfixStatusEffects from '../components/ffix-status-effects'
-import FfixMognet from '../components/ffix-mognet'
+import CommanderProfileSheet from '../components/sc2/commander-profile-sheet'
+import TechArsenalMenu from '../components/sc2/tech-arsenal-menu'
+import EquipmentLoadoutPanel from '../components/sc2/equipment-loadout-panel'
+import StatusEffectsRow from '../components/sc2/status-effects-row'
+import NewsletterCommsPanel from '../components/sc2/newsletter-comms-panel'
 import AchievementsPanel from '../components/achievements-panel'
-import FfixEncounter from '../components/ffix-encounter'
-import FfixWorldMap from '../components/ffix-world-map'
+import StarChartLocationPanel from '../components/sc2/star-chart-location-panel'
 import ProtossWarpIn from '../components/protoss-warp-in'
 import CommanderPortrait from '../components/sc2/commander-portrait'
 import PhaseSmithHeroBanner from '../components/sc2/phase-smith-hero-banner'
@@ -45,11 +43,7 @@ import { PROTOSS_LABELS, PLAIN_LABELS } from '../lib/protoss-terminology'
 import Sc2SectionHeader from '../components/sc2/sc2-section-header'
 import ProofStatsRow from '../components/sc2/proof-stats-row'
 import HelpOffersPanel from '../components/sc2/help-offers-panel'
-import {
-  useSiteTheme,
-  PROTOSS_CYAN,
-  PROTOSS_CYAN_RGB
-} from '../lib/site-theme-context'
+import { PROTOSS_CYAN, PROTOSS_CYAN_RGB } from '../lib/site-design-tokens'
 
 // Resume timeline entries — keeps JSX clean
 const career = [
@@ -115,20 +109,12 @@ const socialLinks = [
 ]
 
 const SECTION_LABELS = {
-  ffix: {
-    charSheet: 'Character Sheet',
-    mognet: 'Mognet',
-    help: 'How I can help'
-  },
-  sc2: {
-    charSheet: 'Commander Profile',
-    mognet: 'Khalai Comms',
-    help: 'How I can help'
-  }
+  charSheet: 'Commander Profile',
+  newsletter: 'Khalai Comms',
+  help: 'How I can help'
 }
 
 const Home = () => {
-  const { theme } = useSiteTheme()
   const cardBg = useColorModeValue('white', 'whiteAlpha.50')
   const cardBorder = useColorModeValue('gray.200', 'whiteAlpha.100')
   const mutedText = useColorModeValue('gray.500', 'gray.400')
@@ -200,13 +186,6 @@ const Home = () => {
 
   return (
     <>
-      {/* FFIX sprites are dormant under the SC2 theme (LotV pass) */}
-      {theme === 'ffix' && (
-        <>
-          <FfixMoogleFlying />
-          <FfixEncounter />
-        </>
-      )}
       <Layout>
         {/* ── TWO-COLUMN DESKTOP LAYOUT ─────────────────── */}
         <Flex
@@ -216,9 +195,9 @@ const Home = () => {
         >
           {/* ── LEFT COLUMN — main content ─────────────── */}
           <Box flex={3} minW={0}>
-            {/* HERO — warp-in reveal replays on theme switch via key */}
+            {/* HERO — Protoss warp-in reveal */}
             <Section delay={0}>
-              <ProtossWarpIn key={theme}>
+              <ProtossWarpIn>
                 {/* Phase-smith cinematic banner sits above the commander card */}
                 <PhaseSmithHeroBanner />
                 <CommanderPortrait />
@@ -244,17 +223,17 @@ const Home = () => {
             {/* HOW I CAN HELP — plain offers + email CTA */}
             <Section delay={0.12}>
               <Sc2SectionHeader subtitle={PLAIN_LABELS.help}>
-                {SECTION_LABELS[theme].help}
+                {SECTION_LABELS.help}
               </Sc2SectionHeader>
               <HelpOffersPanel />
             </Section>
 
-            {/* FFIX CHARACTER SHEET */}
+            {/* COMMANDER PROFILE */}
             <Section delay={0.15}>
               <Sc2SectionHeader subtitle={PLAIN_LABELS.charSheet}>
-                {SECTION_LABELS[theme].charSheet}
+                {SECTION_LABELS.charSheet}
               </Sc2SectionHeader>
-              <FfixStatusEffects />
+              <StatusEffectsRow />
               {/* 3-column row: CharSheet | Tech | Equipment */}
               <SimpleGrid
                 columns={{ base: 1, sm: 2 }}
@@ -267,13 +246,13 @@ const Home = () => {
                   }
                 }}
               >
-                <FfixCharSheet />
-                <FfixTechMenu />
-                <FfixEquipment />
+                <CommanderProfileSheet />
+                <TechArsenalMenu />
+                <EquipmentLoadoutPanel />
               </SimpleGrid>
             </Section>
 
-            {/* TETRA MASTER CARDS */}
+            {/* RELICS — companies & milestones */}
             <Section delay={0.25}>
               <Sc2SectionHeader subtitle={PLAIN_LABELS.featured}>
                 {PROTOSS_LABELS.featured}
@@ -291,12 +270,12 @@ const Home = () => {
               </Section>
             </Box>
 
-            {/* WORLD MAP */}
+            {/* STAR CHART — location */}
             <Section delay={0.3}>
               <Sc2SectionHeader subtitle={PLAIN_LABELS.location}>
                 {PROTOSS_LABELS.location}
               </Sc2SectionHeader>
-              <FfixWorldMap />
+              <StarChartLocationPanel />
             </Section>
 
             {/* SOCIAL LINKS */}
@@ -324,12 +303,8 @@ const Home = () => {
                       fontSize="sm"
                       fontWeight={500}
                       _hover={{
-                        borderColor:
-                          theme === 'sc2' ? PROTOSS_CYAN : 'blue.400',
-                        boxShadow:
-                          theme === 'sc2'
-                            ? `0 0 14px rgba(${PROTOSS_CYAN_RGB}, 0.35)`
-                            : 'none'
+                        borderColor: PROTOSS_CYAN,
+                        boxShadow: `0 0 14px rgba(${PROTOSS_CYAN_RGB}, 0.35)`
                       }}
                       transition="border-color 0.2s, box-shadow 0.2s"
                       cursor="pointer"
@@ -342,12 +317,12 @@ const Home = () => {
               </Flex>
             </Section>
 
-            {/* MOGNET — newsletter CTA */}
+            {/* NEWSLETTER CTA */}
             <Section delay={0.4}>
-              <Sc2SectionHeader subtitle={PLAIN_LABELS.mognet}>
-                {SECTION_LABELS[theme].mognet}
+              <Sc2SectionHeader subtitle={PLAIN_LABELS.newsletter}>
+                {SECTION_LABELS.newsletter}
               </Sc2SectionHeader>
-              <FfixMognet />
+              <NewsletterCommsPanel />
             </Section>
           </Box>
 

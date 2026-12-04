@@ -1,18 +1,17 @@
 import { useEffect, useCallback, useRef, useState } from 'react'
 import { Box, Flex, useBreakpointValue } from '@chakra-ui/react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { useBattleEngine, THEME_CONFIG } from './battle-engine'
+import { useBattleEngine, BATTLE_CONFIG } from './battle-engine'
 import { BattleSprite } from './battle-sprites'
 import { BattleHud, CommandMenu, BattleLog, DamageNumber, VictoryScreen, DefeatScreen } from './battle-ui'
 import { BattleEffect } from './battle-effects'
-import { useSiteTheme } from '../../lib/site-theme-context'
+import { PALETTE as palette } from '../../lib/site-design-tokens'
 
 const BattleScene = ({ enemy, onClose }) => {
-  const { theme, palette } = useSiteTheme()
-  const config = THEME_CONFIG[theme] || THEME_CONFIG.ffix
-  const playerSpriteKey = theme === 'sc2' ? 'phaseSmith' : 'blackMage'
+  const config = BATTLE_CONFIG
+  const playerSpriteKey = 'phaseSmith'
 
-  const { state, attack, castSpell, useItem, run, animDone, enemyAttack } = useBattleEngine(enemy, theme)
+  const { state, attack, castSpell, useItem, run, animDone, enemyAttack } = useBattleEngine(enemy)
   const { phase, player, enemy: foe, log, animType, lastDmg } = state
   const [dmgDisplay, setDmgDisplay] = useState(null)
   const autoCloseRef = useRef(null)
@@ -139,7 +138,7 @@ const BattleScene = ({ enemy, onClose }) => {
             onClick={handleClose}>
             <Box bg={palette.panelBg} border={`2px solid ${palette.accent}`} borderRadius="md"
               px={8} py={6} textAlign="center" fontFamily="monospace" color={palette.text} fontSize="lg" letterSpacing="0.15em">
-              {theme === 'sc2' ? 'Retreated safely!' : 'Got away safely!'}
+              Retreated safely!
             </Box>
           </motion.div>
         )}

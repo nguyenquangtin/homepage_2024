@@ -11,7 +11,7 @@ import {
   PROTOSS_CYAN_RGB as CYAN,
   PROTOSS_TEAL_RGB as TEAL,
   KHALA_GOLD_RGB as GOLD
-} from '../lib/site-theme-context'
+} from '../lib/site-design-tokens'
 
 function createMotes(w, h) {
   const count = Math.min(80, Math.max(24, Math.floor((w * h) / 26000)))

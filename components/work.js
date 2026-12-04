@@ -7,7 +7,7 @@ import {
   PROTOSS_CYAN,
   PROTOSS_CYAN_RGB,
   KHALA_GOLD_RGB
-} from '../lib/site-theme-context'
+} from '../lib/site-design-tokens'
 
 // Breadcrumb: mono "WORKS ▸" console trail + Orbitron unit name (LotV pass)
 export const Title = ({ children }) => (

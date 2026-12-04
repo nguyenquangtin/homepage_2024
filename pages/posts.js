@@ -11,11 +11,11 @@ import {
   TransmissionRow,
   formatDate
 } from '../components/sc2/transmission-row'
-import { PALETTES } from '../lib/site-theme-context'
+import { PALETTE } from '../lib/site-design-tokens'
 import { PROTOSS_LABELS, PLAIN_LABELS } from '../lib/protoss-terminology'
 import { BLOG_URL, NEWSLETTER_SUBSCRIBE_URL } from '../lib/social-profile-urls'
 
-const MUTED = PALETTES.sc2.muted
+const MUTED = PALETTE.muted
 const NEW_COUNT = 3
 
 const SubscribeButton = () => (

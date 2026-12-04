@@ -1,5 +1,5 @@
 import { Box, Text } from '@chakra-ui/react'
-import { chamferClip, PROTOSS_PANEL_RGB } from '../../lib/site-theme-context'
+import { chamferClip, PROTOSS_PANEL_RGB } from '../../lib/site-design-tokens'
 
 // Console status chip for an embedded live scene: standby / warping / online.
 // The dot breathes (protoss-gem-core) while warping; it is disabled under

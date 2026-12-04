@@ -2,7 +2,7 @@ import { Box, Flex, Text } from '@chakra-ui/react'
 import {
   CHAMFER,
   chamferClip,
-  PALETTES,
+  PALETTE,
   PROTOSS_CYAN,
   PROTOSS_CYAN_BRIGHT,
   PROTOSS_CYAN_RGB,
@@ -11,10 +11,10 @@ import {
   KHALA_GOLD_RGB,
   PROTOSS_PANEL_BG,
   PROTOSS_PANEL_RGB
-} from '../../lib/site-theme-context'
+} from '../../lib/site-design-tokens'
 import { ProtossFrameCorners, ProtossCrystalGem } from './protoss-ornament'
 
-const sc2 = PALETTES.sc2
+const sc2 = PALETTE
 
 // Four corner brackets — SC2 selection frame (white angles on the active
 // card). Render inside a position:relative parent. With `hoverReveal` the

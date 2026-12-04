@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
-import { KHALA_GOLD, KHALA_GOLD_RGB, PROTOSS_CYAN, PROTOSS_CYAN_BRIGHT } from '../../lib/site-theme-context'
+import { KHALA_GOLD, KHALA_GOLD_RGB, PROTOSS_CYAN, PROTOSS_CYAN_BRIGHT } from '../../lib/site-design-tokens'
 import { SCREEN } from './phase-smith-console-svg'
 import PhaseSmithTaskPanelCode from './phase-smith-task-panel-code'
 import PhaseSmithTaskPanelAdSpend from './phase-smith-task-panel-ad-spend'

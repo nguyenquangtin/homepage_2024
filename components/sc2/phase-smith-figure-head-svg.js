@@ -4,7 +4,7 @@ import {
   PROTOSS_CYAN,
   PROTOSS_CYAN_BRIGHT,
   PROTOSS_GOLD_LIGHT
-} from '../../lib/site-theme-context'
+} from '../../lib/site-design-tokens'
 import * as P from './phase-smith-figure-paths'
 
 // Head of the phase-smith: open crested helm over a bare protoss face, a

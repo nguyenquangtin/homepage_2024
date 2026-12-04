@@ -3,7 +3,7 @@ import {
   PROTOSS_CYAN,
   PROTOSS_CYAN_BRIGHT,
   PROTOSS_CYAN_RGB
-} from '../../lib/site-theme-context'
+} from '../../lib/site-design-tokens'
 
 const ORBITRON = "'Orbitron', sans-serif"
 const BAR_BASE_Y = 274

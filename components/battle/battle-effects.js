@@ -311,13 +311,10 @@ export const ItemEffect = ({ onComplete }) => (
   </motion.div>
 )
 
-// Effect dispatcher — SC2 spells map to visually similar FFIX effects
+// Effect dispatcher: each SC2 ability reuses one of the base visuals
 export const BattleEffect = ({ animType, onComplete }) => {
   switch (animType) {
     case 'attack':       return <AttackEffect onComplete={onComplete} />
-    case 'fire':         return <FireEffect onComplete={onComplete} />
-    case 'ice':          return <IceEffect onComplete={onComplete} />
-    case 'thunder':      return <ThunderEffect onComplete={onComplete} />
     case 'phaseBeam':    return <ThunderEffect onComplete={onComplete} />
     case 'solarLance':   return <FireEffect onComplete={onComplete} />
     case 'deployProbe':  return <IceEffect onComplete={onComplete} />

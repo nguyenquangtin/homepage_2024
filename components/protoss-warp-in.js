@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
-import { useSiteTheme, PROTOSS_CYAN_RGB } from '../lib/site-theme-context'
+import { PROTOSS_CYAN_RGB } from '../lib/site-design-tokens'
 import { isFirstLoad } from '../lib/first-load-flag'
 
 // Resting state of the warp-in — also what reduced-motion users land on.
@@ -18,13 +18,9 @@ const SETTLED = {
 // values change, read behind a post-mount flag so SSR and the first client
 // render agree (LotV pass).
 const ProtossWarpIn = ({ children, delay = 0 }) => {
-  const { theme } = useSiteTheme()
   const reduceMotion = useReducedMotion()
   const [mounted, setMounted] = useState(false)
   useEffect(() => setMounted(true), [])
-
-  // theme is SSR-stable (see site-theme-context), so it may gate the DOM
-  if (theme !== 'sc2') return <>{children}</>
 
   const still = mounted && reduceMotion
   const instant = { duration: 0 }

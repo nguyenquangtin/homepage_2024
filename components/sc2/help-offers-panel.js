@@ -5,7 +5,7 @@ import {
   chamferClip,
   PROTOSS_CYAN,
   PROTOSS_CYAN_RGB
-} from '../../lib/site-theme-context'
+} from '../../lib/site-design-tokens'
 import { EMAIL_URL } from '../../lib/social-profile-urls'
 
 // What Tony can be hired or partnered for, built on the strengths he leads

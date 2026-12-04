@@ -5,7 +5,7 @@ import {
   PROTOSS_TEAL_RGB,
   PROTOSS_CYAN_RGB,
   KHALA_GOLD_RGB
-} from '../../lib/site-theme-context'
+} from '../../lib/site-design-tokens'
 
 // One-off decorative constant — scrollbar rail; darker than any panel token
 const TRACK_BG = '#05040c'

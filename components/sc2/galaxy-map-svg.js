@@ -3,7 +3,7 @@ import {
   PROTOSS_CYAN,
   PROTOSS_CYAN_RGB,
   KHALA_GOLD
-} from '../../lib/site-theme-context'
+} from '../../lib/site-design-tokens'
 
 // SC2-style galaxy star chart: a tilted two-arm spiral galaxy, the Koprulu
 // Sector bracketed on one arm and the home base at Sol / Earth on the other,

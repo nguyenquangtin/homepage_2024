@@ -3,7 +3,7 @@ import {
   PROTOSS_BRONZE,
   PROTOSS_CYAN,
   PROTOSS_CYAN_BRIGHT
-} from '../../lib/site-theme-context'
+} from '../../lib/site-design-tokens'
 import { SCENE_HEX } from './phase-smith-scene-style'
 
 // Arm geometry in scene units (viewBox 1200x450). The far arm crosses the

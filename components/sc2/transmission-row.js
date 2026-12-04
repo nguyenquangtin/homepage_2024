@@ -2,13 +2,13 @@ import { Box, Flex, Grid, LinkBox, LinkOverlay, Text } from '@chakra-ui/react'
 import {
   KHALA_GOLD,
   KHALA_GOLD_RGB,
-  PALETTES,
+  PALETTE,
   PROTOSS_CYAN,
   PROTOSS_CYAN_BRIGHT,
   PROTOSS_CYAN_RGB
-} from '../../lib/site-theme-context'
+} from '../../lib/site-design-tokens'
 
-const sc2 = PALETTES.sc2
+const sc2 = PALETTE
 
 // ISO date -> "Mon YYYY" (also used for the panel's LAST SYNC line)
 export const formatDate = iso => {

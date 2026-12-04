@@ -5,7 +5,7 @@ import {
   PROTOSS_CYAN_BRIGHT,
   PROTOSS_DEEP_GOLD,
   PROTOSS_GOLD_LIGHT
-} from '../../lib/site-theme-context'
+} from '../../lib/site-design-tokens'
 import { SCENE_HEX } from './phase-smith-scene-style'
 
 // Gradients for the phase-smith figure (suit, gold plating, skin, visor,

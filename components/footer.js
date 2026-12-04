@@ -5,9 +5,9 @@ import {
   KHALA_GOLD,
   KHALA_GOLD_RGB,
   PROTOSS_CYAN,
-  PALETTES,
+  PALETTE,
   chamferClip
-} from '../lib/site-theme-context'
+} from '../lib/site-design-tokens'
 
 const Footer = () => {
   return (
@@ -99,7 +99,7 @@ const Footer = () => {
         <Text
           fontFamily="monospace"
           fontSize="9px"
-          color={PALETTES.sc2.muted}
+          color={PALETTE.muted}
           letterSpacing="0.08em"
         >
           &copy; {new Date().getFullYear()} Tony Tin Nguyen — All rights

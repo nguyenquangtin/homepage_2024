@@ -12,7 +12,7 @@ My personal homepage built with Next.js, styled as a **StarCraft II Protoss comm
 - **LotV Capsule Menu** — Navigation styled after the Legacy of the Void menu system
 - **Khala Transmissions** — Blog feed via RSS from [Coder Horizon](https://coderhorizon.com) in a console archive panel
 - **Protoss Terminology** — Chronicles of the Khala (works), Path of the Templar (career), Relics (featured), Star Chart (location)
-- **Hidden FFIX Theme** — The previous Final Fantasy IX skin (battle system, Moogles, Tetra Master) lives on dormant in the codebase, toggleable by re-enabling one flag
+- **Proving Grounds** — `/battle` mini-game: Phase-Smith Tony against the Zerg in a turn-based fight
 - **Accessibility** — Full `prefers-reduced-motion` support; keyboard-visible focus on all interactive elements
 
 ## Stack
@@ -30,11 +30,10 @@ $PROJECT_ROOT
 ├── pages              # Routes (index, works, posts, 404)
 │   └── works          # Individual project detail pages
 ├── components
-│   ├── sc2            # Protoss console primitives (panel, button, ornaments, global chrome)
-│   ├── battle         # Dormant FFIX battle system
-│   ├── layouts        # Main layout and article layout wrappers
-│   └── ffix-*         # Theme-aware components (char sheet, world map, etc.)
-├── lib                # Theme config, color tokens, Protoss terminology map
+│   ├── sc2            # Protoss console primitives and home panels (profile, skills, star chart)
+│   ├── battle         # /battle mini-game (engine, sprites, effects, UI)
+│   └── layouts        # Main layout and article layout wrappers
+├── lib                # Chakra theme, SC2 design tokens, Protoss terminology map
 └── public
     ├── images         # Profile photo, work thumbnails
     ├── *.glb          # 3D models
