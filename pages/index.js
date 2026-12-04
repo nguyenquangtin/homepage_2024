@@ -43,6 +43,7 @@ import { PROTOSS_LABELS, PLAIN_LABELS } from '../lib/protoss-terminology'
 import Sc2SectionHeader from '../components/sc2/sc2-section-header'
 import ProofStatsRow from '../components/sc2/proof-stats-row'
 import HelpOffersPanel from '../components/sc2/help-offers-panel'
+import ProfilePageJsonLd from '../components/profile-page-json-ld'
 import { PROTOSS_CYAN, PROTOSS_CYAN_RGB } from '../lib/site-design-tokens'
 
 // Resume timeline entries — keeps JSX clean
@@ -186,6 +187,7 @@ const Home = () => {
 
   return (
     <>
+      <ProfilePageJsonLd />
       <Layout>
         {/* ── TWO-COLUMN DESKTOP LAYOUT ─────────────────── */}
         <Flex

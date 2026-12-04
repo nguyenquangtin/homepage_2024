@@ -7,13 +7,6 @@ import PlanetHorizon from '../planet-horizon'
 import { Box, Container, Link } from '@chakra-ui/react'
 import Footer from '../footer'
 import { PROTOSS_CYAN } from '../../lib/site-design-tokens'
-import {
-  LINKEDIN_URL,
-  GITHUB_URL,
-  TWITTER_URL,
-  INSTAGRAM_URL,
-  BLOG_URL
-} from '../../lib/social-profile-urls'
 
 // LotV pass: the 3D pylon/sword slot above the fold is retired — the hero
 // commander frame owns it now. Those component files stay on disk.
@@ -98,58 +91,6 @@ const Main = ({ children, router }) => {
           content="Tony Tin Nguyen, technical architect and AI agent builder, ex-CTO"
         />
         <meta property="og:locale" content="en_US" />
-
-        {/* JSON-LD Person schema */}
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              '@context': 'https://schema.org',
-              '@type': 'Person',
-              name: 'Tony Tin Nguyen',
-              url: 'https://www.nguyenquangtin.com',
-              jobTitle: 'Technical Architect & AI Agent Builder',
-              image: 'https://www.nguyenquangtin.com/images/tony.png',
-              description:
-                'Technical architect and AI agent builder, ex-CTO, based in Da Nang. 19+ years shipping web platforms; scaled three SaaS products to 80,000+ users and led 20+ engineers.',
-              knowsAbout: [
-                'Software architecture',
-                'AI agents',
-                'LLM systems',
-                'Claude Code',
-                'Multi-tenant SaaS',
-                'TikTok Marketing API',
-                'TypeScript',
-                'React',
-                'Node.js'
-              ],
-              alumniOf: [
-                'Ecomdy Media',
-                'NFQ Asia',
-                'Ylinkee',
-                'Dotmark Connect',
-                'Webpuppies Singapore'
-              ].map(name => ({ '@type': 'Organization', name })),
-              memberOf: {
-                '@type': 'Organization',
-                name: 'GDG Mien Trung',
-                url: 'https://gdgmientrung.com/'
-              },
-              address: {
-                '@type': 'PostalAddress',
-                addressLocality: 'Da Nang',
-                addressCountry: 'VN'
-              },
-              sameAs: [
-                LINKEDIN_URL,
-                GITHUB_URL,
-                TWITTER_URL,
-                INSTAGRAM_URL,
-                BLOG_URL
-              ]
-            })
-          }}
-        />
 
         <title>Tony Tin Nguyen · Building products that scale.</title>
       </Head>
