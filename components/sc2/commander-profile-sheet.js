@@ -3,10 +3,8 @@ import { PALETTE } from '../../lib/site-design-tokens'
 import Sc2Panel from './sc2-panel'
 import {
   MineralIcon,
-  GasIcon,
   SupplyIcon,
-  AlliedIcon,
-  PylonIcon
+  AlliedIcon
 } from './sc2-resource-icons'
 
 // SC2 resource-bar rows over real career numbers: icon + themed label + value,
@@ -28,13 +26,12 @@ const RecordRows = ({ rows, muted }) => (
   </Box>
 )
 
-// SC2 resource framing over real numbers; `caption` is the plain reading
+// SC2 resource framing over real facts; `caption` is the plain reading.
+// Only facts the proof stats, intro and Relics panel don't already show.
 const RECORD = [
-      { icon: MineralIcon, label: 'MINERALS MINED', value: '19+ YRS', caption: 'years shipping since 2007', color: '#ffcc00' },
-      { icon: GasIcon, label: 'VESPENE HARVESTED', value: '8-FIGURE/YR', caption: 'ad spend scaled', color: '#00ddff' },
-      { icon: SupplyIcon, label: 'SUPPLY COMMANDED', value: '3+ YRS', caption: 'CTO, Ecomdy Media', color: '#ffcc00' },
-      { icon: AlliedIcon, label: 'ALLIED FORCES', value: 'BREADTALK · COOPERVISION', caption: 'global brand clients', color: '#00ddff' },
-      { icon: PylonIcon, label: 'PYLON RAISED', value: 'GDG MIEN TRUNG', caption: 'community co-founder', color: '#ffcc00' },
+      { icon: MineralIcon, label: 'ACADEMY RANK', value: 'FIRST CLASS HONS', caption: 'BTech Computer Science, University of Greenwich', color: '#ffcc00' },
+      { icon: SupplyIcon, label: 'BASES HELD', value: 'SINGAPORE · VIETNAM', caption: 'worked across both markets', color: '#00ddff' },
+      { icon: AlliedIcon, label: 'ALLIED FORCES', value: 'BREADTALK · COOPERVISION', caption: 'global brand clients', color: '#ffcc00' },
 ]
 
 const CommanderProfileSheet = () => {
