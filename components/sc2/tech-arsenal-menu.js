@@ -4,13 +4,13 @@ import { PALETTE } from '../../lib/site-design-tokens'
 import Sc2Panel from './sc2-panel'
 
 const TECH_ITEMS = [
-  { label: 'Architecture', desc: 'ex-CTO'   },
+  { label: 'System design', desc: 'ex-CTO'  },
   { label: 'AI agents',    desc: 'building' },
   { label: 'Claude Code',  desc: 'daily'    },
   { label: 'LLM systems',  desc: 'building' },
   { label: 'TypeScript',   desc: '5+ yrs'   },
   { label: 'Node.js',      desc: '10+ yrs'  },
-  { label: 'React',        desc: '8+ yrs'   },
+  { label: 'React / Next.js', desc: '8+ yrs' },
   { label: 'TikTok API',   desc: 'expert'   },
 ]
 
@@ -96,7 +96,7 @@ const OffDutyLine = () => {
 }
 
 const TechArsenalMenu = () => (
-  <MenuPanel title="Core Skills" items={TECH_ITEMS} footer={<OffDutyLine />} />
+  <MenuPanel title="Skills & Stack" items={TECH_ITEMS} footer={<OffDutyLine />} />
 )
 
 export default TechArsenalMenu

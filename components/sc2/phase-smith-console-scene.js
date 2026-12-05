@@ -10,14 +10,14 @@ import PhaseSmithConsole, { SCREEN } from './phase-smith-console-svg'
 
 export { SCREEN }
 
-// Scene units: 1200x450 (16:6). Phones get a 4:3 crop of the same drawing
+// Scene units: 1200x450 (16:6). Phones get a short 2:1 crop of the same drawing
 // centred on phase-smith + console; the backdrop is painted well past the
 // viewBox so the crop never shows a hard edge.
 export const VIEWBOX = {
   desktop: '0 0 1200 450',
-  mobile: '300 -10 780 585'
+  mobile: '300 40 780 390'
 }
-const ASPECT = { base: '4 / 3', md: '8 / 3' }
+const ASPECT = { base: '2 / 1', md: '8 / 3' }
 
 const ARIA_LABEL =
   'Tony as a Protoss master phase-smith in engineer armor, visor glowing, using phase-beam gauntlets at a floating khaydarin console while a holographic screen shows his current work.'

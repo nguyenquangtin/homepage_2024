@@ -138,7 +138,7 @@ const AchievementsPanel = () => (
     dense
   >
     <Box fontFamily="monospace">
-      <SimpleGrid columns={{ base: 1, sm: 2, md: 4 }} gap={3} p={3}>
+      <SimpleGrid columns={{ base: 2, md: 4 }} gap={3} p={3}>
         {ACHIEVEMENTS.map(a => (
           <AchievementTile key={a.name} a={a} />
         ))}

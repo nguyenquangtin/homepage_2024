@@ -30,7 +30,6 @@ import Layout from '../components/layouts/article'
 import Section from '../components/section'
 import CommanderProfileSheet from '../components/sc2/commander-profile-sheet'
 import TechArsenalMenu from '../components/sc2/tech-arsenal-menu'
-import EquipmentLoadoutPanel from '../components/sc2/equipment-loadout-panel'
 import StatusEffectsRow from '../components/sc2/status-effects-row'
 import NewsletterCommsPanel from '../components/sc2/newsletter-comms-panel'
 import AchievementsPanel from '../components/achievements-panel'
@@ -44,6 +43,7 @@ import Sc2SectionHeader from '../components/sc2/sc2-section-header'
 import ProofStatsRow from '../components/sc2/proof-stats-row'
 import HelpOffersPanel from '../components/sc2/help-offers-panel'
 import FaqPanel from '../components/sc2/faq-panel'
+import MobileEmailDock from '../components/sc2/mobile-email-dock'
 import ProfilePageJsonLd from '../components/profile-page-json-ld'
 import { PROTOSS_CYAN, PROTOSS_CYAN_RGB } from '../lib/site-design-tokens'
 
@@ -237,8 +237,11 @@ const Home = () => {
               <Sc2SectionHeader subtitle={PLAIN_LABELS.charSheet}>
                 {SECTION_LABELS.charSheet}
               </Sc2SectionHeader>
-              <StatusEffectsRow />
-              {/* 3-column row: CharSheet | Tech | Equipment */}
+              {/* Decorative status chips: desktop only, phones skip them */}
+              <Box display={{ base: 'none', md: 'block' }}>
+                <StatusEffectsRow />
+              </Box>
+              {/* 2-column row: CharSheet | Skills & Stack */}
               <SimpleGrid
                 columns={{ base: 1, sm: 2 }}
                 gap={4}
@@ -246,13 +249,12 @@ const Home = () => {
                 mt={3}
                 sx={{
                   '@media (min-width: 48em)': {
-                    gridTemplateColumns: '2fr 1.4fr 1.4fr'
+                    gridTemplateColumns: '2fr 1.4fr'
                   }
                 }}
               >
                 <CommanderProfileSheet />
                 <TechArsenalMenu />
-                <EquipmentLoadoutPanel />
               </SimpleGrid>
             </Section>
 
@@ -274,13 +276,16 @@ const Home = () => {
               </Section>
             </Box>
 
-            {/* STAR CHART — location */}
-            <Section delay={0.3}>
-              <Sc2SectionHeader subtitle={PLAIN_LABELS.location}>
-                {PROTOSS_LABELS.location}
-              </Sc2SectionHeader>
-              <StarChartLocationPanel />
-            </Section>
+            {/* STAR CHART — location; desktop only (Da Nang is in the header,
+                pitch and FAQ, so phones skip the map) */}
+            <Box display={{ base: 'none', md: 'block' }}>
+              <Section delay={0.3}>
+                <Sc2SectionHeader subtitle={PLAIN_LABELS.location}>
+                  {PROTOSS_LABELS.location}
+                </Sc2SectionHeader>
+                <StarChartLocationPanel />
+              </Section>
+            </Box>
 
             {/* SOCIAL LINKS */}
             <Section delay={0.35}>
@@ -356,6 +361,7 @@ const Home = () => {
           </Box>
         </Flex>
       </Layout>
+      <MobileEmailDock />
     </>
   )
 }
