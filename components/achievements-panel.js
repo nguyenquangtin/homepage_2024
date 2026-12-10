@@ -145,7 +145,7 @@ const AchievementsPanel = () => (
       </SimpleGrid>
       <Box px={3} pb={2}>
         <Text fontSize="9px" color={MUTED} letterSpacing="0.08em">
-          COMPANIES AND COMMUNITIES ACROSS 18+ YEARS
+          COMPANIES AND COMMUNITIES ACROSS 19+ YEARS
         </Text>
       </Box>
     </Box>

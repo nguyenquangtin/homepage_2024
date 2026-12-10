@@ -229,7 +229,7 @@ const Home = () => {
                 Work
               </Heading>
               <Paragraph>
-                18+ years shipping web products for global brands (BreadTalk,
+                19+ years shipping web products for global brands (BreadTalk,
                 CooperVision) and fast-growing startups, including 3+ years as
                 CTO of an ad tech platform built on TikTok APIs. These days I
                 design platform architecture and build with AI agents: Claude

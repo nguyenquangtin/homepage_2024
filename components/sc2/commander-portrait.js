@@ -92,7 +92,7 @@ const IdentityBlock = () => (
       color={PROTOSS_CYAN}
       textShadow={`0 0 10px rgba(${PROTOSS_CYAN_RGB}, 0.6)`}
     >
-      &#9656; MASTER PHASE-SMITH · LV 39 · EXP 18 YRS
+      &#9656; MASTER PHASE-SMITH · LV 39 · EXP 19 YRS
     </Text>
 
     <Text mt={3} fontSize={{ base: '13px', md: '14px' }} color={sc2.text}>

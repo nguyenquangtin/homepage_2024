@@ -14,7 +14,7 @@ import { BLOG_URL, EMAIL_URL } from '../../lib/social-profile-urls'
 const FAQS = [
   {
     q: 'Who is Tony Nguyen?',
-    a: 'Tony Tin Nguyen (Nguyễn Quang Tín) is a Technical Architect and AI Applied Engineer based in Da Nang, Vietnam. He is a former CTO with 18+ years in software, shipping web products for global brands and startups. He is open to full-time Technical Architect, Tech Lead, Forward Deployed Engineer and AI Applied Engineer roles from January 2027, remote or in Da Nang.'
+    a: 'Tony Tin Nguyen (Nguyễn Quang Tín) is a Technical Architect and AI Applied Engineer based in Da Nang, Vietnam. He is a former CTO with 19+ years in software, shipping web products for global brands and startups. He is open to full-time Technical Architect, Tech Lead, Forward Deployed Engineer and AI Applied Engineer roles from January 2027, remote or in Da Nang.'
   },
   {
     q: 'What does Coder Horizon cover?',

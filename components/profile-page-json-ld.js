@@ -23,7 +23,7 @@ const PROFILE_PAGE_SCHEMA = {
     jobTitle: 'Technical Architect & AI Applied Engineer',
     image: 'https://www.nguyenquangtin.com/images/tony.png',
     description:
-      'Technical Architect and AI Applied Engineer with 18+ years in software, based in Da Nang. Ex-CTO of Ecomdy (TikTok Premier Partner): scaled three SaaS products to 80,000+ users and led 20+ engineers. Multi-tenant SaaS, LLM agents, API platforms.',
+      'Technical Architect and AI Applied Engineer with 19+ years in software, based in Da Nang. Ex-CTO of Ecomdy (TikTok Premier Partner): scaled three SaaS products to 80,000+ users and led 20+ engineers. Multi-tenant SaaS, LLM agents, API platforms.',
     knowsAbout: [
       'Software architecture',
       'LLM agents',

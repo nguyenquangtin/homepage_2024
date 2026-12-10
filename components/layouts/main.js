@@ -27,7 +27,7 @@ const Main = ({ children, router }) => {
         <meta
           key="description"
           name="description"
-          content="Technical Architect and AI Applied Engineer, ex-CTO. 18+ years in software. Builds production LLM agents, RAG and MCP systems with evals and guardrails, plus multi-tenant SaaS and API platforms. Da Nang, Vietnam."
+          content="Technical Architect and AI Applied Engineer, ex-CTO. 19+ years in software. Builds production LLM agents, RAG and MCP systems with evals and guardrails, plus multi-tenant SaaS and API platforms. Da Nang, Vietnam."
         />
         <meta name="author" content="Tony Tin Nguyen" />
         <meta name="robots" content="index, follow" />
