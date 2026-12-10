@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "prettier": "prettier --write .",
-    "lint": "next lint"
+    "lint": "next lint",
+    "sitemap": "node scripts/sitemap-lastmod.js"
   },
   "keywords": [],
   "author": "Tony Tin Nguyen",
