@@ -80,7 +80,7 @@ const IdentityBlock = () => (
       letterSpacing="0.1em"
       color={sc2.muted}
     >
-      technical architect · AI agent builder · ex-CTO
+      Technical Architect · AI Applied Engineer · ex-CTO
     </Text>
 
     <Text
@@ -106,7 +106,7 @@ const IdentityBlock = () => (
       <Link href="https://gdgmientrung.com/" isExternal color={KHALA_GOLD}>
         GDG Mien Trung
       </Link>
-      . Open to new roles and partnerships.
+      . Open to full-time roles from January 2027.
     </Text>
 
     <Text
@@ -127,8 +127,8 @@ const IdentityBlock = () => (
       justify={{ base: 'center', md: 'flex-start' }}
     >
       {/* Availability first: what recruiters and partners scan for */}
-      <StatusChip color="#30d860" label="OPEN TO ROLES" dot />
-      <StatusChip color={PROTOSS_CYAN} label="DANANG, VIETNAM" />
+      <StatusChip color="#30d860" label="OPEN TO ROLES · JAN 2027" dot />
+      <StatusChip color={PROTOSS_CYAN} label="REMOTE OR DA NANG" />
     </Flex>
   </Box>
 )

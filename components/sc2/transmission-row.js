@@ -12,7 +12,7 @@ const sc2 = PALETTE
 
 // ISO date -> "Mon YYYY" (also used for the panel's LAST SYNC line)
 export const formatDate = iso => {
-  if (!iso) return '—'
+  if (!iso) return '-'
   return new Date(iso).toLocaleDateString('en-US', {
     month: 'short',
     year: 'numeric'

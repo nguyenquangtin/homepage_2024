@@ -30,7 +30,7 @@ const NotFound = () => {
           textShadow={`0 0 16px rgba(${PROTOSS_CYAN_RGB}, 0.6)`}
           mb={3}
         >
-          404 — Sector Not Found
+          404 · Sector Not Found
         </Heading>
         <Text fontFamily="mono" fontSize="sm" color={PALETTE.muted} mb={6}>
           The coordinates you warped to do not exist in this sector. The Khala

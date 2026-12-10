@@ -51,7 +51,7 @@ const Battle = () => {
           letterSpacing="0.02em"
         >
           Master Phase-Smith Tony, Khalai engineer, answers the Swarm&apos;s
-          call once more — a scouting report on today&apos;s threat, then
+          call once more: a scouting report on today&apos;s threat, then
           engage at will.
         </Text>
 
