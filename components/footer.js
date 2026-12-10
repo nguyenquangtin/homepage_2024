@@ -1,5 +1,5 @@
 import { Box, Text, Flex, Link } from '@chakra-ui/react'
-import { EMAIL, EMAIL_URL } from '../lib/social-profile-urls'
+import { EMAIL, EMAIL_URL, ABOUT_PAGE_URL } from '../lib/social-profile-urls'
 import { motion } from 'framer-motion'
 import {
   KHALA_GOLD,
@@ -95,6 +95,18 @@ const Footer = () => {
           _hover={{ color: PROTOSS_CYAN }}
         >
           ✉ {EMAIL}
+        </Link>
+        {/* Bilingual About page on Coder Horizon (Substack) */}
+        <Link
+          href={ABOUT_PAGE_URL}
+          isExternal
+          fontFamily="monospace"
+          fontSize="10px"
+          color={KHALA_GOLD}
+          letterSpacing="0.08em"
+          _hover={{ color: PROTOSS_CYAN }}
+        >
+          About Tony Tin Nguyen (EN/VI)
         </Link>
         <Text
           fontFamily="monospace"
