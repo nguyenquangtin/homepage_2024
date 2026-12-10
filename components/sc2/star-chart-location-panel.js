@@ -55,7 +55,7 @@ const StarChartLocationPanel = () => {
   const localTime = useBaseLocalTime(mounted)
 
   return (
-    <Sc2Panel title="Galaxy Map — Sol System: Earth" unpadded dense>
+    <Sc2Panel title="Galaxy Map · Sol System: Earth" unpadded dense>
       <Flex align="center">
         <Box flexShrink={0} w="46%" borderRight={`1px solid ${PROTOSS_CYAN}22`}>
           <GalaxyMapSvg reduceMotion={reduceMotion} />

@@ -20,14 +20,16 @@ const PROFILE_PAGE_SCHEMA = {
     name: 'Tony Tin Nguyen',
     alternateName: 'Nguyễn Quang Tín',
     url: 'https://www.nguyenquangtin.com/',
-    jobTitle: 'Technical Architect & AI Agent Builder',
+    jobTitle: 'Technical Architect & AI Applied Engineer',
     image: 'https://www.nguyenquangtin.com/images/tony.png',
     description:
-      'Technical architect and AI agent builder, ex-CTO, based in Da Nang. 19+ years shipping web platforms; scaled three SaaS products to 80,000+ users and led 20+ engineers.',
+      'Technical Architect and AI Applied Engineer with 18+ years in software, based in Da Nang. Ex-CTO of Ecomdy (TikTok Premier Partner): scaled three SaaS products to 80,000+ users and led 20+ engineers. Multi-tenant SaaS, LLM agents, API platforms.',
     knowsAbout: [
       'Software architecture',
-      'AI agents',
-      'LLM systems',
+      'LLM agents',
+      'RAG',
+      'Model Context Protocol (MCP)',
+      'API platforms',
       'Claude Code',
       'Multi-tenant SaaS',
       'TikTok Marketing API',
@@ -41,7 +43,13 @@ const PROFILE_PAGE_SCHEMA = {
       'Ylinkee',
       'Dotmark Connect',
       'Webpuppies Singapore'
-    ].map(name => ({ '@type': 'Organization', name })),
+    ]
+      .map(name => ({ '@type': 'Organization', name }))
+      .concat({
+        '@type': 'CollegeOrUniversity',
+        name: 'University of Greenwich'
+      }),
+    knowsLanguage: ['en', 'vi'],
     memberOf: {
       '@type': 'Organization',
       name: 'GDG Mien Trung',

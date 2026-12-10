@@ -16,7 +16,7 @@ const EnvelopeSVG = ({ color }) => (
 const COPY = {
   header: 'Khalai Transmission',
   greeting: 'Commander,',
-  body: 'A new transmission from the Forge Archives — tech insights, builds, and dispatches from the field.',
+  body: 'A new transmission from the Forge Archives: tech insights, builds, and dispatches from the field.',
   sender: 'FROM: TONY · VIA SUBSTACK',
   cta: 'OPEN CHANNEL →',
 }

@@ -128,7 +128,7 @@ const AchievementTile = ({ a }) => (
 // LotV pass: the service record wears the default gold Sc2Panel frame
 const AchievementsPanel = () => (
   <Sc2Panel
-    title="Achievements — Service Record"
+    title="Achievements · Service Record"
     meta={
       <Box as="span" color={KHALA_GOLD}>
         ⬢ {ACHIEVEMENTS.length} UNLOCKED
@@ -145,7 +145,7 @@ const AchievementsPanel = () => (
       </SimpleGrid>
       <Box px={3} pb={2}>
         <Text fontSize="9px" color={MUTED} letterSpacing="0.08em">
-          COMPANIES AND COMMUNITIES ACROSS 19+ YEARS
+          COMPANIES AND COMMUNITIES ACROSS 18+ YEARS
         </Text>
       </Box>
     </Box>

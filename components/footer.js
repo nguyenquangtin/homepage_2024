@@ -83,7 +83,7 @@ const Footer = () => {
           letterSpacing="0.18em"
           opacity={0.8}
         >
-          ⟡ PYLON BEACON — EN TARO ADUN ⟡
+          ⟡ PYLON BEACON · EN TARO ADUN ⟡
         </Text>
         {/* Direct contact line (mailto) */}
         <Link
@@ -102,8 +102,8 @@ const Footer = () => {
           color={PALETTE.muted}
           letterSpacing="0.08em"
         >
-          &copy; {new Date().getFullYear()} Tony Tin Nguyen — All rights
-          reserved
+          &copy; {new Date().getFullYear()} Tony Tin Nguyen. All rights
+          reserved.
         </Text>
       </Flex>
     </Box>

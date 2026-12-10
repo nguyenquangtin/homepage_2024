@@ -27,7 +27,7 @@ const Main = ({ children, router }) => {
         <meta
           key="description"
           name="description"
-          content="Building products that scale. Technical architect and AI agent builder, ex-CTO. 19+ years shipping web platforms, now building with AI agents (Claude Code, LLM systems). Co-founder of GDG Mien Trung. Da Nang, Vietnam."
+          content="Technical Architect and AI Applied Engineer, ex-CTO. 18+ years in software. Builds production LLM agents, RAG and MCP systems with evals and guardrails, plus multi-tenant SaaS and API platforms. Da Nang, Vietnam."
         />
         <meta name="author" content="Tony Tin Nguyen" />
         <meta name="robots" content="index, follow" />
@@ -51,7 +51,7 @@ const Main = ({ children, router }) => {
         <meta
           key="twitter:description"
           name="twitter:description"
-          content="Building products that scale. Technical architect and AI agent builder, ex-CTO. Building with AI agents and LLM systems. Co-founder of GDG Mien Trung."
+          content="Technical Architect and AI Applied Engineer, ex-CTO. Builds production LLM agents, RAG and MCP systems with evals and guardrails. Da Nang, Vietnam."
         />
         <meta
           key="twitter:image"
@@ -69,7 +69,7 @@ const Main = ({ children, router }) => {
         <meta
           key="og:description"
           property="og:description"
-          content="Building products that scale. Technical architect and AI agent builder, ex-CTO. Building with AI agents and LLM systems. Co-founder of GDG Mien Trung."
+          content="Technical Architect and AI Applied Engineer, ex-CTO. Builds production LLM agents, RAG and MCP systems with evals and guardrails. Da Nang, Vietnam."
         />
         <meta property="og:type" content="website" />
         <meta
@@ -88,7 +88,7 @@ const Main = ({ children, router }) => {
         <meta
           key="og:image:alt"
           property="og:image:alt"
-          content="Tony Tin Nguyen, technical architect and AI agent builder, ex-CTO"
+          content="Tony Tin Nguyen, Technical Architect and AI Applied Engineer, ex-CTO"
         />
         <meta property="og:locale" content="en_US" />
 

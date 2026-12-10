@@ -62,7 +62,7 @@ const Posts = ({ posts, error }) => (
         tone="cyan"
         unpadded
         mb={6}
-        title="KHALAI ARCHIVE — coderhorizon.com"
+        title="KHALAI ARCHIVE · coderhorizon.com"
         meta={
           <Flex as="span" display="inline-flex" align="center" gap={2}>
             <Text as="span">{posts.length} TRANSMISSIONS</Text>
@@ -80,18 +80,18 @@ const Posts = ({ posts, error }) => (
             textTransform="uppercase"
           >
             &#9656; CHANNEL: SUBSTACK &middot; ENCRYPTION: KHALA &middot; LAST
-            SYNC: {posts[0] ? formatDate(posts[0].pubDate) : '—'}
+            SYNC: {posts[0] ? formatDate(posts[0].pubDate) : '-'}
           </Text>
         </Flex>
 
         {error && (
           <Text fontFamily="mono" fontSize="sm" color="#ff6666" p={4}>
-            &#9671; Could not load posts — visit coderhorizon.com directly
+            &#9671; Could not load posts. Visit coderhorizon.com directly
           </Text>
         )}
         {!error && posts.length === 0 && (
           <Text fontFamily="mono" fontSize="sm" color={MUTED} p={4}>
-            &#9671; No transmissions yet — check back soon
+            &#9671; No transmissions yet. Check back soon
           </Text>
         )}
         {posts.map((post, i) => (

@@ -110,12 +110,27 @@ const socialLinks = [
   { icon: <IoMail />, label: EMAIL, href: EMAIL_URL }
 ]
 
-const SECTION_LABELS = {
-  charSheet: 'Commander Profile',
-  newsletter: 'Khalai Comms',
-  help: 'How I can help',
-  faq: 'FAQ'
+// Home section headings: plain name first so a recruiter skimming for 30
+// seconds can read the page; the Protoss name stays as the subtitle.
+const HEADINGS = {
+  help: { title: 'How I can help', subtitle: PLAIN_LABELS.help },
+  charSheet: { title: 'About', subtitle: 'Commander Profile' },
+  featured: {
+    title: 'Experience highlights',
+    subtitle: PROTOSS_LABELS.featured
+  },
+  career: { title: 'Experience', subtitle: PROTOSS_LABELS.career },
+  location: { title: 'Location', subtitle: PROTOSS_LABELS.location },
+  onTheWeb: { title: 'Links & contact', subtitle: PROTOSS_LABELS.onTheWeb },
+  faq: { title: 'FAQ', subtitle: PLAIN_LABELS.faq },
+  newsletter: { title: 'Newsletter', subtitle: 'Khalai Comms' }
 }
+
+const SectionHeading = ({ id }) => (
+  <Sc2SectionHeader subtitle={HEADINGS[id].subtitle}>
+    {HEADINGS[id].title}
+  </Sc2SectionHeader>
+)
 
 const Home = () => {
   const cardBg = useColorModeValue('white', 'whiteAlpha.50')
@@ -214,7 +229,7 @@ const Home = () => {
                 Work
               </Heading>
               <Paragraph>
-                19+ years shipping web products for global brands (BreadTalk,
+                18+ years shipping web products for global brands (BreadTalk,
                 CooperVision) and fast-growing startups, including 3+ years as
                 CTO of an ad tech platform built on TikTok APIs. These days I
                 design platform architecture and build with AI agents: Claude
@@ -226,17 +241,13 @@ const Home = () => {
 
             {/* HOW I CAN HELP — plain offers + email CTA */}
             <Section delay={0.12}>
-              <Sc2SectionHeader subtitle={PLAIN_LABELS.help}>
-                {SECTION_LABELS.help}
-              </Sc2SectionHeader>
+              <SectionHeading id="help" />
               <HelpOffersPanel />
             </Section>
 
             {/* COMMANDER PROFILE */}
             <Section delay={0.15}>
-              <Sc2SectionHeader subtitle={PLAIN_LABELS.charSheet}>
-                {SECTION_LABELS.charSheet}
-              </Sc2SectionHeader>
+              <SectionHeading id="charSheet" />
               {/* Decorative status chips: desktop only, phones skip them */}
               <Box display={{ base: 'none', md: 'block' }}>
                 <StatusEffectsRow />
@@ -260,18 +271,14 @@ const Home = () => {
 
             {/* RELICS — companies & milestones */}
             <Section delay={0.25}>
-              <Sc2SectionHeader subtitle={PLAIN_LABELS.featured}>
-                {PROTOSS_LABELS.featured}
-              </Sc2SectionHeader>
+              <SectionHeading id="featured" />
               <AchievementsPanel />
             </Section>
 
             {/* CAREER — mobile only (shows inline in stack) */}
             <Box display={{ base: 'block', lg: 'none' }}>
               <Section delay={0.2}>
-                <Sc2SectionHeader subtitle={PLAIN_LABELS.career}>
-                  {PROTOSS_LABELS.career}
-                </Sc2SectionHeader>
+                <SectionHeading id="career" />
                 {CareerPanel}
               </Section>
             </Box>
@@ -280,18 +287,14 @@ const Home = () => {
                 pitch and FAQ, so phones skip the map) */}
             <Box display={{ base: 'none', md: 'block' }}>
               <Section delay={0.3}>
-                <Sc2SectionHeader subtitle={PLAIN_LABELS.location}>
-                  {PROTOSS_LABELS.location}
-                </Sc2SectionHeader>
+                <SectionHeading id="location" />
                 <StarChartLocationPanel />
               </Section>
             </Box>
 
             {/* SOCIAL LINKS */}
             <Section delay={0.35}>
-              <Sc2SectionHeader subtitle={PLAIN_LABELS.onTheWeb}>
-                {PROTOSS_LABELS.onTheWeb}
-              </Sc2SectionHeader>
+              <SectionHeading id="onTheWeb" />
               <Flex gap={3} wrap="wrap" mt={2}>
                 {socialLinks.map(({ icon, label, href }) => (
                   <Link
@@ -328,17 +331,13 @@ const Home = () => {
 
             {/* FAQ — plain answers + FAQPage JSON-LD */}
             <Section delay={0.38}>
-              <Sc2SectionHeader subtitle={PLAIN_LABELS.faq}>
-                {SECTION_LABELS.faq}
-              </Sc2SectionHeader>
+              <SectionHeading id="faq" />
               <FaqPanel />
             </Section>
 
             {/* NEWSLETTER CTA */}
             <Section delay={0.4}>
-              <Sc2SectionHeader subtitle={PLAIN_LABELS.newsletter}>
-                {SECTION_LABELS.newsletter}
-              </Sc2SectionHeader>
+              <SectionHeading id="newsletter" />
               <NewsletterCommsPanel />
             </Section>
           </Box>
@@ -353,9 +352,7 @@ const Home = () => {
             alignSelf="flex-start"
           >
             <Section delay={0.2}>
-              <Sc2SectionHeader subtitle={PLAIN_LABELS.career}>
-                {PROTOSS_LABELS.career}
-              </Sc2SectionHeader>
+              <SectionHeading id="career" />
               {CareerPanel}
             </Section>
           </Box>

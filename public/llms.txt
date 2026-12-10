@@ -1,10 +1,10 @@
 # Tony Tin Nguyen
 
-> Tony Tin Nguyen (Nguyễn Quang Tín) is a technical architect and AI agent builder based in Da Nang, Vietnam. Former CTO with 19+ years shipping web products for global brands (BreadTalk, CooperVision) and startups. Independent since November 2026 and open to new roles and partnerships. He writes Coder Horizon, a Vietnamese newsletter on developer careers, AI tools and building software products.
+> Tony Tin Nguyen (Nguyễn Quang Tín) is a Technical Architect and AI Applied Engineer based in Da Nang, Vietnam. Former CTO with 18+ years in software, shipping web products for global brands (BreadTalk, CooperVision) and startups. Open to full-time Technical Architect, Tech Lead, Forward Deployed Engineer and AI Applied Engineer roles from January 2027, remote or in Da Nang. He writes Coder Horizon, a Vietnamese newsletter on developer careers, AI tools and building software products.
 
 Key facts:
 
-- Focus: software architecture, technical requirements, AI-agent products (Claude Code, LLM systems), multi-tenant partner and API platforms
+- Focus: software architecture, technical requirements, production LLM agents (RAG, MCP, evals and guardrails), multi-tenant partner and API platforms (TikTok, Google, Meta, Amazon, Shopify)
 - Stack: TypeScript, React, Node.js, TikTok Marketing API
 - Past roles: CTO then Head of Tech Partnership at Ecomdy Media (2022 to 2026); Technical Leader at NFQ Asia on Shopware (2020 to 2022); Technical Leader at Ylinkee (2019 to 2020); Tech Lead / Product Manager at Dotmark Connect, ADT Group (2017 to 2019); Branch Manager Vietnam and Senior Interactive Developer at Webpuppies Singapore (2010 to 2017)
 - Results: 80,000+ users across three SaaS products, 8-figure annual ad spend, 20+ engineers led, 298K peak concurrent viewers on ZAZU internet TV
