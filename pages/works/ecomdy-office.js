@@ -8,6 +8,12 @@ import posterEcomdyOffice from '../../public/images/works/ecomdy-office.png'
 
 const Work = () => (
   <Layout
+    work={{
+      role: 'creator',
+      dateCreated: '2026',
+      externalUrl: 'https://ecomdy-office.vercel.app/',
+      keywords: ['Three.js', 'WebGL', '3D']
+    }}
     image={posterEcomdyOffice}
     title="Ecomdy Office 3D"
     description="Ecomdy Office 3D, a personal project: an interactive 3D model of the Ecomdy Media office in Da Nang with floors, rooftop, night mode and event layouts."

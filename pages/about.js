@@ -14,6 +14,8 @@ import SocialLinksRow from '../components/social-links-row'
 import { PERSON_REF } from '../components/profile-page-json-ld'
 import { PROTOSS_LABELS } from '../lib/protoss-terminology'
 import { CV_URL, EMAIL_URL } from '../lib/social-profile-urls'
+import { ABOUT_UPDATED } from '../lib/page-updated-dates'
+import LastUpdatedNote from '../components/last-updated-note'
 
 const DESCRIPTION =
   'About Tony Tin Nguyen: Technical Architect and AI Applied Engineer in Da Nang, Vietnam. Ex-CTO with 19+ years in software, profile, skills, location and contact links.'
@@ -25,6 +27,7 @@ const ABOUT_PAGE_SCHEMA = {
   url: 'https://www.nguyenquangtin.com/about',
   name: 'About Tony Tin Nguyen',
   description: DESCRIPTION,
+  dateModified: ABOUT_UPDATED,
   mainEntity: PERSON_REF
 }
 
@@ -117,6 +120,8 @@ const About = () => (
         </Sc2SectionHeader>
         <SocialLinksRow />
       </Section>
+
+      <LastUpdatedNote date={ABOUT_UPDATED} />
     </Container>
   </Layout>
 )

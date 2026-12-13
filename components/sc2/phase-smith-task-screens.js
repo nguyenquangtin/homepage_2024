@@ -6,8 +6,9 @@ import PhaseSmithTaskPanelCode from './phase-smith-task-panel-code'
 import PhaseSmithTaskPanelAdSpend from './phase-smith-task-panel-ad-spend'
 import PhaseSmithTaskPanelPipeline from './phase-smith-task-panel-pipeline'
 import PhaseSmithTaskPanelPartnerLink from './phase-smith-task-panel-partner-link'
+import { shareTechMono } from '../../lib/site-fonts'
 
-const MONO = "'Share Tech Mono', monospace"
+const MONO = `${shareTechMono.style.fontFamily}, monospace`
 const HEADER_H = 34
 const PANEL_MS = 4500
 // Mobile crops the screen — everything meaningful stays inside local

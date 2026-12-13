@@ -13,6 +13,20 @@ import Layout from '../../components/layouts/article'
 
 const Work = () => (
   <Layout
+    work={{
+      role: 'contributor',
+      publisher: 'Ecomdy Media',
+      dateCreated: '2022',
+      keywords: [
+        'Node.js',
+        'Vue.js',
+        'Stripe',
+        'TikTok API',
+        'Docker',
+        'Kubernetes',
+        'White label'
+      ]
+    }}
     image={imgTTMW}
     title="TikTok Management White Label"
     description="TTM White Label: the TikTok ads management system from Ecomdy Media, rebranded for marketing agencies that run TikTok ads for their own clients."

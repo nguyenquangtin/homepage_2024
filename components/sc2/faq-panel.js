@@ -6,6 +6,7 @@ import {
   PROTOSS_CYAN_RGB
 } from '../../lib/site-design-tokens'
 import { FAQ_GROUPS } from '../../lib/faq-content'
+import { FAQ_UPDATED } from '../../lib/page-updated-dates'
 import Sc2SectionHeader from './sc2-section-header'
 import { PERSON_REF } from '../profile-page-json-ld'
 
@@ -16,6 +17,7 @@ const FAQ_SCHEMA = {
   '@type': 'FAQPage',
   url: 'https://www.nguyenquangtin.com/faq',
   about: PERSON_REF,
+  dateModified: FAQ_UPDATED,
   mainEntity: FAQ_GROUPS.flatMap(group => group.items).map(({ q, a }) => ({
     '@type': 'Question',
     name: q,

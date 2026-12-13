@@ -1,5 +1,5 @@
 // Baseline security headers for every route (HSTS already comes from Vercel).
-// No CSP for now: Cloudflare-injected scripts, Google Fonts and the Substack
+// No CSP for now: Cloudflare-injected scripts and the Substack
 // feed make a strict policy fiddly for little gain on a static homepage.
 const securityHeaders = [
   { key: 'X-Content-Type-Options', value: 'nosniff' },
