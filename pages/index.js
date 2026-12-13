@@ -1,51 +1,29 @@
 import { Fragment } from 'react'
+import NextLink from 'next/link'
 import {
   Link,
   Heading,
   Box,
-  SimpleGrid,
   Text,
   Flex,
   useColorModeValue
 } from '@chakra-ui/react'
-import {
-  IoLogoLinkedin,
-  IoLogoInstagram,
-  IoLogoGithub,
-  IoLogoRss,
-  IoMail
-} from 'react-icons/io5'
-import { FaXTwitter } from 'react-icons/fa6'
-import {
-  LINKEDIN_URL,
-  GITHUB_URL,
-  TWITTER_URL,
-  INSTAGRAM_URL,
-  BLOG_URL,
-  EMAIL,
-  EMAIL_URL
-} from '../lib/social-profile-urls'
 import Paragraph from '../components/paragraph'
 import Layout from '../components/layouts/article'
 import Section from '../components/section'
-import CommanderProfileSheet from '../components/sc2/commander-profile-sheet'
-import TechArsenalMenu from '../components/sc2/tech-arsenal-menu'
-import StatusEffectsRow from '../components/sc2/status-effects-row'
 import NewsletterCommsPanel from '../components/sc2/newsletter-comms-panel'
 import AchievementsPanel from '../components/achievements-panel'
-import StarChartLocationPanel from '../components/sc2/star-chart-location-panel'
 import ProtossWarpIn from '../components/protoss-warp-in'
 import CommanderPortrait from '../components/sc2/commander-portrait'
 import PhaseSmithHeroBanner from '../components/sc2/phase-smith-hero-banner'
 import Sc2Panel from '../components/sc2/sc2-panel'
+import Sc2Button from '../components/sc2/sc2-button'
 import { PROTOSS_LABELS, PLAIN_LABELS } from '../lib/protoss-terminology'
 import Sc2SectionHeader from '../components/sc2/sc2-section-header'
 import ProofStatsRow from '../components/sc2/proof-stats-row'
 import HelpOffersPanel from '../components/sc2/help-offers-panel'
-import FaqPanel from '../components/sc2/faq-panel'
 import MobileEmailDock from '../components/sc2/mobile-email-dock'
 import ProfilePageJsonLd from '../components/profile-page-json-ld'
-import { PROTOSS_CYAN, PROTOSS_CYAN_RGB } from '../lib/site-design-tokens'
 
 // Resume timeline entries — keeps JSX clean
 const career = [
@@ -101,28 +79,15 @@ const career = [
   }
 ]
 
-const socialLinks = [
-  { icon: <IoLogoLinkedin />, label: 'LinkedIn', href: LINKEDIN_URL },
-  { icon: <IoLogoGithub />, label: '@nguyenquangtin', href: GITHUB_URL },
-  { icon: <FaXTwitter />, label: '@nguyenquangtin', href: TWITTER_URL },
-  { icon: <IoLogoInstagram />, label: '@tonytinnguyen', href: INSTAGRAM_URL },
-  { icon: <IoLogoRss />, label: 'Blog · coderhorizon.com', href: BLOG_URL },
-  { icon: <IoMail />, label: EMAIL, href: EMAIL_URL }
-]
-
 // Home section headings: plain name first so a recruiter skimming for 30
 // seconds can read the page; the Protoss name stays as the subtitle.
 const HEADINGS = {
   help: { title: 'How I can help', subtitle: PLAIN_LABELS.help },
-  charSheet: { title: 'About', subtitle: 'Commander Profile' },
   featured: {
     title: 'Experience highlights',
     subtitle: PROTOSS_LABELS.featured
   },
   career: { title: 'Experience', subtitle: PROTOSS_LABELS.career },
-  location: { title: 'Location', subtitle: PROTOSS_LABELS.location },
-  onTheWeb: { title: 'Links & contact', subtitle: PROTOSS_LABELS.onTheWeb },
-  faq: { title: 'FAQ', subtitle: PLAIN_LABELS.faq },
   newsletter: { title: 'Newsletter', subtitle: 'Khalai Comms' }
 }
 
@@ -133,8 +98,6 @@ const SectionHeading = ({ id }) => (
 )
 
 const Home = () => {
-  const cardBg = useColorModeValue('white', 'whiteAlpha.50')
-  const cardBorder = useColorModeValue('gray.200', 'whiteAlpha.100')
   const mutedText = useColorModeValue('gray.500', 'gray.400')
   const timelineLine = useColorModeValue('blue.400', 'blue.500')
 
@@ -245,30 +208,6 @@ const Home = () => {
               <HelpOffersPanel />
             </Section>
 
-            {/* COMMANDER PROFILE */}
-            <Section delay={0.15}>
-              <SectionHeading id="charSheet" />
-              {/* Decorative status chips: desktop only, phones skip them */}
-              <Box display={{ base: 'none', md: 'block' }}>
-                <StatusEffectsRow />
-              </Box>
-              {/* 2-column row: CharSheet | Skills & Stack */}
-              <SimpleGrid
-                columns={{ base: 1, sm: 2 }}
-                gap={4}
-                alignItems="stretch"
-                mt={3}
-                sx={{
-                  '@media (min-width: 48em)': {
-                    gridTemplateColumns: '2fr 1.4fr'
-                  }
-                }}
-              >
-                <CommanderProfileSheet />
-                <TechArsenalMenu />
-              </SimpleGrid>
-            </Section>
-
             {/* RELICS — companies & milestones */}
             <Section delay={0.25}>
               <SectionHeading id="featured" />
@@ -283,56 +222,16 @@ const Home = () => {
               </Section>
             </Box>
 
-            {/* STAR CHART — location; desktop only (Da Nang is in the header,
-                pitch and FAQ, so phones skip the map) */}
-            <Box display={{ base: 'none', md: 'block' }}>
-              <Section delay={0.3}>
-                <SectionHeading id="location" />
-                <StarChartLocationPanel />
-              </Section>
-            </Box>
-
-            {/* SOCIAL LINKS */}
-            <Section delay={0.35}>
-              <SectionHeading id="onTheWeb" />
-              <Flex gap={3} wrap="wrap" mt={2}>
-                {socialLinks.map(({ icon, label, href }) => (
-                  <Link
-                    key={href}
-                    href={href}
-                    isExternal={!href.startsWith('mailto:')}
-                    _hover={{ textDecoration: 'none' }}
-                  >
-                    <Flex
-                      align="center"
-                      gap={2}
-                      px={3}
-                      py={2}
-                      borderRadius="lg"
-                      border="1px solid"
-                      borderColor={cardBorder}
-                      bg={cardBg}
-                      fontSize="sm"
-                      fontWeight={500}
-                      _hover={{
-                        borderColor: PROTOSS_CYAN,
-                        boxShadow: `0 0 14px rgba(${PROTOSS_CYAN_RGB}, 0.35)`
-                      }}
-                      transition="border-color 0.2s, box-shadow 0.2s"
-                      cursor="pointer"
-                    >
-                      {icon}
-                      <Text>{label}</Text>
-                    </Flex>
-                  </Link>
-                ))}
+            {/* MORE — profile, skills and FAQ live on their own pages */}
+            <Section delay={0.3}>
+              <Flex gap={3} wrap="wrap">
+                <Sc2Button as={NextLink} href="/about" variant="cyan" size="sm">
+                  Full profile & skills →
+                </Sc2Button>
+                <Sc2Button as={NextLink} href="/faq" variant="cyan" size="sm">
+                  Common questions →
+                </Sc2Button>
               </Flex>
-            </Section>
-
-            {/* FAQ — plain answers + FAQPage JSON-LD */}
-            <Section delay={0.38}>
-              <SectionHeading id="faq" />
-              <FaqPanel />
             </Section>
 
             {/* NEWSLETTER CTA */}

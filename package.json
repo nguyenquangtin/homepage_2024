@@ -4,10 +4,12 @@
   "description": "Tony Tin Nguyen's personal homepage — StarCraft II Protoss themed",
   "scripts": {
     "dev": "next dev -H 0.0.0.0",
+    "prebuild": "node scripts/generate-sitemap.js",
     "build": "next build",
     "start": "next start",
     "prettier": "prettier --write .",
-    "lint": "next lint"
+    "lint": "next lint",
+    "sitemap": "node scripts/generate-sitemap.js"
   },
   "keywords": [],
   "author": "Tony Tin Nguyen",

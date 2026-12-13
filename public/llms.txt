@@ -12,7 +12,9 @@ Key facts:
 
 ## Site
 
-- [Home](https://www.nguyenquangtin.com/): profile, skills, career timeline and FAQ
+- [Home](https://www.nguyenquangtin.com/): summary, proof points, how Tony can help and career timeline
+- [About](https://www.nguyenquangtin.com/about): full profile, service record, skills and location
+- [FAQ](https://www.nguyenquangtin.com/faq): answers on background, results, availability, time zone, tech stack and Coder Horizon
 - [Works](https://www.nguyenquangtin.com/works): projects including TikTok Management (TTM), TTM White Label, Shopware 6, VTV Giải Trí and Laravue
 - [Posts](https://www.nguyenquangtin.com/posts): latest Coder Horizon issues with summaries
 - [CV (PDF)](https://www.nguyenquangtin.com/tony-tin-nguyen-cv.pdf): one-page résumé
