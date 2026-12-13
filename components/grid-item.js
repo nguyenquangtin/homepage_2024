@@ -22,13 +22,16 @@ const TIER_COLORS = {
   rare: PROTOSS_CYAN
 }
 
+// One title size for every card (link-out and project cards alike) so the
+// grid reads evenly; long names wrap at the same rhythm
 const cardTitleProps = {
   mt: 2,
   fontFamily: 'heading',
-  fontSize: 'sm',
+  fontSize: '15px',
   fontWeight: 600,
+  lineHeight: 1.35,
   textTransform: 'uppercase',
-  letterSpacing: '0.08em',
+  letterSpacing: '0.06em',
   color: '#c0e8ff'
 }
 
@@ -61,12 +64,13 @@ const UnitCardFrame = ({
   // brackets, which sit at -2px and were being cut away inside the card's
   // clip-path, and carries role="group" for every hover reveal (LotV pass).
   return (
-    <Box w="100%" position="relative" role="group" textAlign="center">
+    <Box w="100%" h="100%" position="relative" role="group" textAlign="center">
       <Sc2CornerBrackets hoverReveal />
       <LinkBox
         className="protoss-scan-host"
         position="relative"
         display="block"
+        h="100%"
         cursor="pointer"
         clipPath={chamferClip(CHAMFER.md)}
         bg={frame(0.4)}
@@ -87,6 +91,7 @@ const UnitCardFrame = ({
           position="relative"
           clipPath={chamferClip(CHAMFER.md - 1)}
           bg={PROTOSS_PANEL_BG}
+          h="100%"
           overflow="hidden"
           pl={4}
           pr={3}
@@ -220,9 +225,7 @@ export const WorkGridItem = ({
     tags={tags}
     titleOverlay={
       <LinkOverlay as="div" href={`/${category}/${id}`}>
-        <Text {...cardTitleProps} fontSize="md">
-          {title}
-        </Text>
+        <Text {...cardTitleProps}>{title}</Text>
       </LinkOverlay>
     }
   >
