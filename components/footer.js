@@ -12,11 +12,23 @@ import {
 
 const FOOTER_LINK_STYLE = {
   fontFamily: 'monospace',
-  fontSize: '10px',
+  fontSize: '12px',
   color: KHALA_GOLD,
   letterSpacing: '0.08em',
   _hover: { color: PROTOSS_CYAN }
 }
+
+const FooterDot = () => (
+  <Text
+    as="span"
+    display={{ base: 'none', sm: 'inline' }}
+    fontSize="12px"
+    color={PALETTE.muted}
+    aria-hidden
+  >
+    ·
+  </Text>
+)
 
 const Footer = () => {
   return (
@@ -87,7 +99,7 @@ const Footer = () => {
 
         <Text
           fontFamily="monospace"
-          fontSize="9px"
+          fontSize="11px"
           color={PROTOSS_CYAN}
           letterSpacing="0.18em"
           opacity={0.8}
@@ -98,28 +110,37 @@ const Footer = () => {
         <Link
           href={EMAIL_URL}
           fontFamily="monospace"
-          fontSize="10px"
+          fontSize="12px"
           color={KHALA_GOLD}
           letterSpacing="0.08em"
           _hover={{ color: PROTOSS_CYAN }}
         >
           ✉ {EMAIL}
         </Link>
-        {/* On-site profile, plus the bilingual bio on Coder Horizon */}
-        <Flex gap={3} wrap="wrap" justify="center">
+        {/* On-site profile, the bilingual bio on Coder Horizon, and the
+            mini-game (moved out of the main menu to keep it hire-focused) */}
+        <Flex
+          direction={{ base: 'column', sm: 'row' }}
+          gap={{ base: 1.5, sm: 3 }}
+          wrap="wrap"
+          align="center"
+          justify="center"
+        >
           <Link as={NextLink} href="/about" {...FOOTER_LINK_STYLE}>
             About Tony
           </Link>
-          <Text as="span" fontSize="10px" color={PALETTE.muted} aria-hidden>
-            ·
-          </Text>
+          <FooterDot />
           <Link href={ABOUT_PAGE_URL} isExternal {...FOOTER_LINK_STYLE}>
             Bilingual bio (EN/VI) on Coder Horizon
+          </Link>
+          <FooterDot />
+          <Link as={NextLink} href="/battle" {...FOOTER_LINK_STYLE}>
+            Play the mini-game
           </Link>
         </Flex>
         <Text
           fontFamily="monospace"
-          fontSize="9px"
+          fontSize="11px"
           color={PALETTE.muted}
           letterSpacing="0.08em"
         >

@@ -6,10 +6,12 @@ import Sc2SectionHeader from '../components/sc2/sc2-section-header'
 import FaqPanel from '../components/sc2/faq-panel'
 import LastUpdatedNote from '../components/last-updated-note'
 import { FAQ_UPDATED } from '../lib/page-updated-dates'
+import shareImage from '../public/images/og/faq.jpg'
 
 const Faq = () => (
   <Layout
     title="FAQ"
+    image={shareImage}
     description="Common questions about Tony Tin Nguyen: background, results, availability for hire, time zone, tech stack and the Coder Horizon newsletter."
   >
     <Container>
