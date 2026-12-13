@@ -13,6 +13,12 @@ import Layout from '../../components/layouts/article'
 
 const Work = () => (
   <Layout
+    work={{
+      role: 'contributor',
+      dateCreated: '2020',
+      externalUrl: 'https://github.com/tuandm/laravue',
+      keywords: ['Laravel', 'Vue.js', 'Element UI', 'Open source']
+    }}
     image={imgLaravue}
     title="Laravue"
     description="Laravue, an open-source admin dashboard combining Laravel, Vue.js and the Element UI toolkit as a full-stack starting point."

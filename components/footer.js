@@ -1,3 +1,4 @@
+import NextLink from 'next/link'
 import { Box, Text, Flex, Link } from '@chakra-ui/react'
 import { EMAIL, EMAIL_URL, ABOUT_PAGE_URL } from '../lib/social-profile-urls'
 import { motion } from 'framer-motion'
@@ -8,6 +9,14 @@ import {
   PALETTE,
   chamferClip
 } from '../lib/site-design-tokens'
+
+const FOOTER_LINK_STYLE = {
+  fontFamily: 'monospace',
+  fontSize: '10px',
+  color: KHALA_GOLD,
+  letterSpacing: '0.08em',
+  _hover: { color: PROTOSS_CYAN }
+}
 
 const Footer = () => {
   return (
@@ -96,18 +105,18 @@ const Footer = () => {
         >
           ✉ {EMAIL}
         </Link>
-        {/* Bilingual About page on Coder Horizon (Substack) */}
-        <Link
-          href={ABOUT_PAGE_URL}
-          isExternal
-          fontFamily="monospace"
-          fontSize="10px"
-          color={KHALA_GOLD}
-          letterSpacing="0.08em"
-          _hover={{ color: PROTOSS_CYAN }}
-        >
-          About Tony Tin Nguyen (EN/VI)
-        </Link>
+        {/* On-site profile, plus the bilingual bio on Coder Horizon */}
+        <Flex gap={3} wrap="wrap" justify="center">
+          <Link as={NextLink} href="/about" {...FOOTER_LINK_STYLE}>
+            About Tony
+          </Link>
+          <Text as="span" fontSize="10px" color={PALETTE.muted} aria-hidden>
+            ·
+          </Text>
+          <Link href={ABOUT_PAGE_URL} isExternal {...FOOTER_LINK_STYLE}>
+            Bilingual bio (EN/VI) on Coder Horizon
+          </Link>
+        </Flex>
         <Text
           fontFamily="monospace"
           fontSize="9px"

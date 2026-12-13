@@ -4,8 +4,9 @@ import {
   PROTOSS_CYAN_BRIGHT,
   PROTOSS_CYAN_RGB
 } from '../../lib/site-design-tokens'
+import { orbitron } from '../../lib/site-fonts'
 
-const ORBITRON = "'Orbitron', sans-serif"
+const ORBITRON = `${orbitron.style.fontFamily}, sans-serif`
 const BAR_BASE_Y = 274
 const BAR_MAX_H = 150
 const BAR_W = 34

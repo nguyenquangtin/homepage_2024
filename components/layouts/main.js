@@ -91,6 +91,13 @@ const Main = ({ children, router }) => {
           content="Tony Tin Nguyen, Technical Architect and AI Applied Engineer, ex-CTO"
         />
         <meta property="og:locale" content="en_US" />
+        {/* Lets feed readers and crawlers discover the Coder Horizon feed */}
+        <link
+          rel="alternate"
+          type="application/rss+xml"
+          title="Coder Horizon"
+          href="https://coderhorizon.com/feed"
+        />
 
         <title>Tony Tin Nguyen · Building products that scale.</title>
       </Head>

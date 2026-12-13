@@ -1,5 +1,5 @@
 import Layout from '../components/layouts/main'
-import Fonts from '../components/fonts'
+import { FONT_CSS_VARIABLES } from '../lib/site-fonts'
 import { AnimatePresence } from 'framer-motion'
 import Chakra from '../components/chakra'
 import { useEffect } from 'react'
@@ -15,7 +15,10 @@ function Website({ Component, pageProps, router }) {
 
   return (
     <Chakra>
-      <Fonts />
+      {/* next/font families as CSS variables, read by lib/theme.js */}
+      <style jsx global>
+        {FONT_CSS_VARIABLES}
+      </style>
       <Layout router={router}>
         <AnimatePresence
           mode="wait"

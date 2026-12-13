@@ -4,6 +4,8 @@ import Section from '../components/section'
 import Paragraph from '../components/paragraph'
 import Sc2SectionHeader from '../components/sc2/sc2-section-header'
 import FaqPanel from '../components/sc2/faq-panel'
+import LastUpdatedNote from '../components/last-updated-note'
+import { FAQ_UPDATED } from '../lib/page-updated-dates'
 
 const Faq = () => (
   <Layout
@@ -20,6 +22,7 @@ const Faq = () => (
           Anything else, just email me.
         </Paragraph>
         <FaqPanel />
+        <LastUpdatedNote date={FAQ_UPDATED} />
       </Section>
     </Container>
   </Layout>
