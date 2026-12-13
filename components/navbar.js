@@ -94,9 +94,6 @@ const Navbar = props => {
           <LinkItem href="/faq" path={path}>
             FAQ
           </LinkItem>
-          <LinkItem href="/battle" path={path}>
-            Battle
-          </LinkItem>
         </Stack>
 
         <Flex align="center" ml="auto" pb={2} gap={4}>
@@ -136,9 +133,6 @@ const Navbar = props => {
                 </MobileMenuItem>
                 <MobileMenuItem href="/faq" path={path}>
                   FAQ
-                </MobileMenuItem>
-                <MobileMenuItem href="/battle" path={path}>
-                  Battle
                 </MobileMenuItem>
               </MenuList>
             </Menu>

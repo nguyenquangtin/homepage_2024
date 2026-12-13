@@ -16,6 +16,7 @@ import { PROTOSS_LABELS } from '../lib/protoss-terminology'
 import { CV_URL, EMAIL_URL } from '../lib/social-profile-urls'
 import { ABOUT_UPDATED } from '../lib/page-updated-dates'
 import LastUpdatedNote from '../components/last-updated-note'
+import shareImage from '../public/images/og/about.jpg'
 
 const DESCRIPTION =
   'About Tony Tin Nguyen: Technical Architect and AI Applied Engineer in Da Nang, Vietnam. Ex-CTO with 19+ years in software, profile, skills, location and contact links.'
@@ -32,7 +33,7 @@ const ABOUT_PAGE_SCHEMA = {
 }
 
 const About = () => (
-  <Layout title="About" description={DESCRIPTION}>
+  <Layout title="About" description={DESCRIPTION} image={shareImage}>
     <Head>
       <script
         key="about-page-json-ld"
