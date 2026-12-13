@@ -82,11 +82,17 @@ const Navbar = props => {
           mb={{ base: 2, md: 0 }}
           spacing={1}
         >
+          <LinkItem href="/about" path={path}>
+            About
+          </LinkItem>
           <LinkItem href="/works" path={path}>
             Works
           </LinkItem>
           <LinkItem href="/posts" path={path}>
             Blog
+          </LinkItem>
+          <LinkItem href="/faq" path={path}>
+            FAQ
           </LinkItem>
           <LinkItem href="/battle" path={path}>
             Battle
@@ -117,6 +123,9 @@ const Navbar = props => {
                 py={1}
               >
                 <MobileMenuItem href="/" path={path}>
+                  Home
+                </MobileMenuItem>
+                <MobileMenuItem href="/about" path={path}>
                   About
                 </MobileMenuItem>
                 <MobileMenuItem href="/works" path={path}>
@@ -124,6 +133,9 @@ const Navbar = props => {
                 </MobileMenuItem>
                 <MobileMenuItem href="/posts" path={path}>
                   Blog
+                </MobileMenuItem>
+                <MobileMenuItem href="/faq" path={path}>
+                  FAQ
                 </MobileMenuItem>
                 <MobileMenuItem href="/battle" path={path}>
                   Battle

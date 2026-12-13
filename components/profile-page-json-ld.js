@@ -8,6 +8,16 @@ import {
   SUBSTACK_URL
 } from '../lib/social-profile-urls'
 
+// Stable id for Tony's Person entity: /about and /faq point at it so search
+// engines and AI tools merge every page into one profile.
+const PERSON_ID = 'https://www.nguyenquangtin.com/#person'
+export const PERSON_REF = {
+  '@type': 'Person',
+  '@id': PERSON_ID,
+  name: 'Tony Tin Nguyen',
+  url: 'https://www.nguyenquangtin.com/'
+}
+
 // schema.org ProfilePage (Google-supported rich result type) wrapping the
 // Person entity. Rendered on the home page only: other routes are not
 // profile pages. Verify with https://search.google.com/test/rich-results
@@ -17,6 +27,7 @@ const PROFILE_PAGE_SCHEMA = {
   url: 'https://www.nguyenquangtin.com/',
   mainEntity: {
     '@type': 'Person',
+    '@id': PERSON_ID,
     name: 'Tony Tin Nguyen',
     alternateName: 'Nguyễn Quang Tín',
     url: 'https://www.nguyenquangtin.com/',
